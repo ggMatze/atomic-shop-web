@@ -1350,7 +1350,11 @@
     "itemNameShort": "Tracking Collar (Dog)",
     "desc": "Smart tracking for smart pups. The collar is decorative only.",
     "disclaimer": "APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES.",
-    "primaryImage": null,
+    "primaryImage": 
+    {
+      "imageName": "atx_apparel_camppets_dog_neckwear_trackingcollar.webp",
+      "directory": "/textures/atx/storefront/player/outfit/"
+    },
     "carouselImages": []
   },
   {
@@ -1537,7 +1541,11 @@
     "itemNameShort": "\"Zoo\"",
     "desc": "Unlocks the C.A.M.P. Title Suffix \"Zoo\".",
     "disclaimer": "C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP",
-    "primaryImage": null,
+    "primaryImage": 
+    {
+      "imageName": "atx_camptitles_suffix_zoo_l.webp",
+      "directory": "/textures/atx/storefront/camp/camptitles/"
+    },
     "carouselImages": []
   },
   {
@@ -17976,7 +17984,11 @@
     "EDID": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_MrFuzzyChewToy",
     "desc": "Every dog needs a good chew toy.",
     "disclaimer": "C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE.",
-    "primaryImage": null,
+    "primaryImage": 
+    {
+      "imageName": "atx_camp_camppets_idlefurniture_mrfuzzychewtoy_l.webp",
+      "directory": "/textures/atx/storefront/camp/floordecoration/"
+    },
     "carouselImages": [],
     "itemName": "Mr. Fuzzy Chew Toy",
     "itemNameShort": "Mr. Fuzzy Chew Toy",
@@ -35311,9 +35323,9 @@
       "directory": "/textures/atx/storefront/camp/floordecoration/"
     },
     "carouselImages": [],
-    "itemName": "Dog Dirt Pile",
+    "itemName": "Dog Dirt Mound",
     "highPriceOriginal": 500,
-    "itemNameShort": "Dirt Pile"
+    "itemNameShort": "Dirt Mound"
   },
   {
     "EDID": "SCORE_S19_ENTM_CAMP_Stashbox_OrbitalDropCrate",
@@ -38312,7 +38324,10 @@
     "EDID": "ATX_ENTM_CAMP_CAMPPets_Emote_Cat_HighFive",
     "desc": "I think someone wants to say hello.",
     "disclaimer": "UNLOCKS A PET COMMAND OPTION.",
-    "primaryImage": null,
+    "primaryImage": {
+      "imageName": "worldpets_playericon_petcat02_l.webp",
+      "directory": "/textures/atx/storefront/player/playericons/"
+    },
     "carouselImages": [],
     "itemName": "Wave Command (Cat)",
     "itemNameShort": "Wave Command (Cat)"
