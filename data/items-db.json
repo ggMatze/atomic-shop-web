@@ -52125,6 +52125,34 @@
     "highPriceOriginal": 250
   },
   {
+  "EDID": "ATX_SET_Military_Huddle_Poses",
+  "desc": "Huddle up your suqad and take a photo!",
+  "disclaimer": "UNLOCKS A SET OF PHOTOMODE POSES.",
+  "customdesc": "",
+  "customdisclaimer": "",
+  "itemName": "Military Huddle Pose Set",
+  "primaryImage": {
+    "imageName": "DEV_ATX_SET_Military_Huddle_Poses.webp",
+    "directory": "/textures/atomic_shop_media/"
+  },
+  "carouselImages": [],
+  "highPriceOriginal": 300,
+  "dynamicBundleItems": [
+    {
+      "szItemName": "Military Huddle Cheer Pose",
+      "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Cheer"
+    },
+    {
+      "szItemName": "Military Huddle Love Pose",
+      "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love"
+    },
+    {
+      "szItemName": "Military Huddle Kneel Pose",
+      "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Kneel"
+    }
+  ]
+  },
+  {
     "EDID": "ATX_ENTM_CAMP_Furniture_Instrument_ResonatorGuitar",
     "desc": "Take a seat and play the blues in your C.A.M.P. with this Resonator Guitar.",
     "disclaimer": "C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE.",

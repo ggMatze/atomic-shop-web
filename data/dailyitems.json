@@ -1142,48 +1142,48 @@
           "directory": "/textures/atomic_shop_media/",
           "imageName": "87ad149cdc9c13064abfd72ff64d361d.webp"
         },
-		"dynamicBundleItems": [
-		  {
-			"szItemName": "Written in Blood Billboard",
-			"entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_01"
-		  },
-		  {
-			"szItemName": "Modern Sales Billboard",
-			"entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_02"
-		  },
-		  {
-			"szItemName": "Rustic Sales Billboard",
-			"entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_03"
-		  },
-		  {
-			"szItemName": "(Probably) Trustworthy Billboard",
-			"entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_04"
-		  },
-		  {
-			"szItemName": "Slocum's Joe Neon Billboard",
-			"entmName": "ATX_ENTM_CAMP_Lights_NeonBillboards_SlocumsJoe"
-		  },
-		  {
-			"szItemName": "Nuka-Cola Neon Billboard",
-			"entmName": "ATX_ENTM_CAMP_Lights_NeonBillboards_NukaCola"
-		  },
-		  {
-			"szItemName": "Mothman Neon Billboard",
-			"entmName": "ATX_ENTM_CAMP_Lights_NeonBillboards_MothmanGround"
-		  },
-		  {
-			"szItemName": "Nuka-Cola Thermometer Billboard",
-			"entmName": "ATX_ENTM_CAMP_FloorDecor_NukaColaThermometerBillboard"
-		  },
-		  {
-			"szItemName": "Clean Solid Billboard",
-			"entmName": "ATX_ENTM_CAMP_Sign_BillboardSm01"
-		  },
-		  {
-			"szItemName": "Giant Letters Set",
-			"entmName": "ATX_ENTM_CAMP_WallDeco_Letters_Giant"
-		  }
-		],
+        "dynamicBundleItems": [
+          {
+            "szItemName": "Written in Blood Billboard",
+            "entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_01"
+          },
+          {
+            "szItemName": "Modern Sales Billboard",
+            "entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_02"
+          },
+          {
+            "szItemName": "Rustic Sales Billboard",
+            "entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_03"
+          },
+          {
+            "szItemName": "(Probably) Trustworthy Billboard",
+            "entmName": "ATX_ENTM_CAMP_Sign_Billboard_Shop_04"
+          },
+          {
+            "szItemName": "Slocum's Joe Neon Billboard",
+            "entmName": "ATX_ENTM_CAMP_Lights_NeonBillboards_SlocumsJoe"
+          },
+          {
+            "szItemName": "Nuka-Cola Neon Billboard",
+            "entmName": "ATX_ENTM_CAMP_Lights_NeonBillboards_NukaCola"
+          },
+          {
+            "szItemName": "Mothman Neon Billboard",
+            "entmName": "ATX_ENTM_CAMP_Lights_NeonBillboards_MothmanGround"
+          },
+          {
+            "szItemName": "Nuka-Cola Thermometer Billboard",
+            "entmName": "ATX_ENTM_CAMP_FloorDecor_NukaColaThermometerBillboard"
+          },
+          {
+            "szItemName": "Clean Solid Billboard",
+            "entmName": "ATX_ENTM_CAMP_Sign_BillboardSm01"
+          },
+          {
+            "szItemName": "Giant Letters Set",
+            "entmName": "ATX_ENTM_CAMP_WallDeco_Letters_Giant"
+          }
+        ],
         "carouselImages": []
       },
       {
@@ -1216,12 +1216,12 @@
     "Week5": [
       {
         "itemID": 501,
-        "EDID": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love",
+        "EDID": "ATX_SET_Military_Huddle_Poses",
         "replaceItemID": 101,
         "isZeus": false,
-        "itemName": "Military Huddle Love Pose",
-        "itemNameShort": "Military Huddle Love Pose",
-        "itemDesc": "Show your love with your trusted squad members together for a photo!\n\nUNLOCKS A PHOTOMODE POSE.",
+        "itemName": "Military Huddle Pose Set",
+        "itemNameShort": "Military Huddle Pose Set",
+        "itemDesc": "Huddle up your suqad and take a photo!\n\nUNLOCKS A SET OF PHOTOMODE POSES.",
         "lowestPurchasablePrice": {
           "Amount": 150
         },
@@ -1230,15 +1230,29 @@
         },
         "lowPrice": {
           "ltoTimer": "2026-12-30T12:00:00.000Z",
-          "isLto": false
+          "isLto": true
         },
         "startTime": "2026-12-29T12:00:00.000Z",
         "endTime": "2026-12-30T12:00:00.000Z",
         "primaryImage": {
-          "imageName": "atx_photomode_pose_militaryhuddle_love.webp",
-          "directory": "/textures/atx/storefront/player/photopose/"
+          "imageName": "dev_atx_set_military_huddle_poses.webp",
+          "directory": "/textures/atomic_shop_media/"
         },
-        "carouselImages": []
+        "carouselImages": [],
+        "dynamicBundleItems": [
+          {
+            "szItemName": "Military Huddle Cheer Pose",
+            "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Cheer"
+          },
+          {
+            "szItemName": "Military Huddle Love Pose",
+            "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love"
+          },
+          {
+            "szItemName": "Military Huddle Kneel Pose",
+            "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Kneel"
+          }
+        ]
       },
       {
         "itemID": 502,
