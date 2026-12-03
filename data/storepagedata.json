@@ -24,7 +24,7 @@
             "dynamicBundleItems": [
               {
                 "szItemName": "Mr. Fuzzy Pet Daycare",
-                "entmName": "ATX_ENTM_CAMP_Structure_PetDayCare"
+                "entmName": "atx_entm_camp_structure_pet"
               },
               {
                 "szItemName": "Mr. Fuzzy Pet Daycare Neon Sign",
@@ -531,12 +531,16 @@
             "EDID": "ATX_ENTM_Apparel_Outfit_PoseidonOutfit",
             "itemName": "Poseidon Energy Uniform",
             "itemNameShort": "Poseidon Uniform",
-            "itemDesc": "If you want to bring the energy, you need the right uniform.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n[url=https://db.atomicshop.fyi/?item=a48a7c]Poseidon Energy Helmet     [/url][h] is not included![/h]",
+            "itemDesc": "If you want to bring the energy, you need the right uniform.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES.\nHelmet is now included and granted.",
             "primaryImage": {
               "imageName": "atx_apparel_outfit_poseidonoutfit_l.webp",
               "directory": "/textures/atx/storefront/player/outfit/"
             },
             "carouselImages": [
+              {
+                "imageName": "atx_apparel_headwear_poseidonoutfit.webp",
+                "directory": "/textures/atx/storefront/player/headwear/"
+              },
               {
                 "imageName": "atx_apparel_outfit_poseidonoutfit_c1.webp",
                 "directory": "/textures/atx/storefront/player/outfit/"
