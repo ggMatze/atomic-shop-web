@@ -105,7 +105,8 @@
       "imageName": "atx_playericon_wastelandcat_l.webp",
       "directory": "/textures/atx/storefront/player/playericons/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 0
   },
   {
     "EDID": "ATX_ENTM_PlayerTitles_Suffix_Supporter",
@@ -198,7 +199,8 @@
       "imageName": "atx_camp_defense_fence_armybarricade_l.webp",
       "directory": "/textures/atx/storefront/camp/defenses/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "SCORE_S27_ENTM_Weapons_Paint_Baton_VaultTec",
@@ -978,6 +980,37 @@
     "carouselImages": []
   },
   {
+    "EDID": "ATX_ENTM_BNDL_WASTELAND_HOLIDAY_BUNDLE",
+    "desc": "The holidays are everywhere, even in the Wasteland!",
+    "disclaimer": "- PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Wasteland Holiday Bundle",
+    "primaryImage": {
+      "imageName": "187e69887d903997f41622ec2624a71b.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1500,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Raider Snowman"
+      },
+      {
+        "szItemName": "Christmas Radstags"
+      },
+      {
+        "szItemName": "Tree of Spoils"
+      },
+      {
+        "szItemName": "\"Krampus\" Player Title Suffix"
+      },
+      {
+        "szItemName": "Christmas Raider Cages"
+      }
+    ]
+  },
+  {
     "EDID": "SCORE_S27_ENTM_CAMP_Wall_OverseerWindow",
     "itemName": "Overseer's Window Wall",
     "itemNameShort": "Overseer's Window Wall",
@@ -1361,7 +1394,8 @@
       "imageName": "atx_camp_collector_treeofspoils.webp",
       "directory": "/textures/atx/storefront/camp/utility/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 700
   },
   {
     "EDID": "ATX_ENTM_CAMP_FloorDecor_VelvetRopes",
@@ -1423,7 +1457,8 @@
       "imageName": "atx_camp_floordecor_xmasradstag.webp",
       "directory": "/textures/atx/storefront/camp/floordecoration/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_FloorDecor_RaiderSnowman",
@@ -1435,7 +1470,8 @@
       "imageName": "atx_camp_floordecor_raidersnowman.webp",
       "directory": "/textures/atx/storefront/camp/floordecoration/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_Lights_StringLights_BeerBottleLights",
@@ -1483,7 +1519,8 @@
       "imageName": "atx_camp_floordecor_xmascages_l.webp",
       "directory": "/textures/atx/storefront/camp/floordecoration/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_Lights_SunsetBottle_Lamp",
@@ -1567,7 +1604,8 @@
       "imageName": "shelters_shelterentrance_mountainbase.webp",
       "directory": "/textures/atx/storefront/camp/shelters/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 1500
   },
   {
     "EDID": "ATX_ENTM_CAMPTitles_Prefix_Fort",
@@ -1603,7 +1641,8 @@
       "imageName": "atx_camp_furniture_table_special_planningtable_l.webp",
       "directory": "/textures/atx/storefront/camp/furniture/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_Stashbox_PetToyBox",
@@ -2408,7 +2447,12 @@
       "imageName": "atx_apparel_outfit_poseidonoutfit_l.webp",
       "directory": "/textures/atx/storefront/player/outfit/"
     },
-    "carouselImages": [],
+    "carouselImages": [
+      {
+        "imageName": "atx_apparel_headwear_poseidonoutfit.webp",
+        "directory": "/textures/atx/storefront/player/headwear/"
+      }
+    ],
     "highPriceOriginal": 600
   },
   {
@@ -12277,10 +12321,6 @@
       {
         "szItemName": "Red Long Curtains",
         "entmName": "ATX_ENTM_CAMP_WallDeco_Curtain_Long_Red"
-      },
-      {
-        "szItemName": "Red Curtains",
-        "entmName": "ATX_ENTM_CAMP_WallDeco_Curtain_Single_Red"
       }
     ]
   },
@@ -13706,7 +13746,8 @@
     },
     "carouselImages": [],
     "itemName": "Candy Cane Skin (Walking Cane)",
-    "itemNameShort": "Candy Cane Skin"
+    "itemNameShort": "Candy Cane Skin",
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_Skin_WeaponModel_DeathTambo_SlayBells",
@@ -15115,7 +15156,18 @@
     "carouselImages": [],
     "itemName": "Raider Waster Outfit",
     "itemNameShort": "Raider Waster Outfit",
-    "highPriceOriginal": 800
+    "highPriceOriginal": 800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Raider Waster Underarmor"
+      },
+      {
+        "szItemName": "Waster Eyepiece"
+      },
+      {
+        "szItemName": "Raider Waster Outfit"
+      }
+    ]
   },
   {
     "EDID": "ATX_ENTM_CAMP_FloorDecor_Plushie_Alien",
@@ -38321,7 +38373,8 @@
     },
     "carouselImages": [],
     "itemName": "Leather Collar (Cat)",
-    "itemNameShort": "Leather Collar (Cat)"
+    "itemNameShort": "Leather Collar (Cat)",
+    "highPriceOriginal": 250
   },
   {
     "EDID": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_KnickKnackTable",
@@ -52112,32 +52165,32 @@
     "highPriceOriginal": 250
   },
   {
-  "EDID": "ATX_SET_Military_Huddle_Poses",
-  "desc": "Huddle up your suqad and take a photo!",
-  "disclaimer": "UNLOCKS A SET OF PHOTOMODE POSES.",
-  "customdesc": "",
-  "customdisclaimer": "",
-  "itemName": "Military Huddle Pose Set",
-  "primaryImage": {
-    "imageName": "DEV_ATX_SET_Military_Huddle_Poses.webp",
-    "directory": "/textures/atomic_shop_media/"
-  },
-  "carouselImages": [],
-  "highPriceOriginal": 300,
-  "dynamicBundleItems": [
-    {
-      "szItemName": "Military Huddle Cheer Pose",
-      "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Cheer"
+    "EDID": "ATX_SET_Military_Huddle_Poses",
+    "desc": "Huddle up your suqad and take a photo!",
+    "disclaimer": "UNLOCKS A SET OF PHOTOMODE POSES.",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Military Huddle Pose Set",
+    "primaryImage": {
+      "imageName": "DEV_ATX_SET_Military_Huddle_Poses.webp",
+      "directory": "/textures/atomic_shop_media/"
     },
-    {
-      "szItemName": "Military Huddle Love Pose",
-      "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love"
-    },
-    {
-      "szItemName": "Military Huddle Kneel Pose",
-      "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Kneel"
-    }
-  ]
+    "carouselImages": [],
+    "highPriceOriginal": 300,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Military Huddle Cheer Pose",
+        "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Cheer"
+      },
+      {
+        "szItemName": "Military Huddle Love Pose",
+        "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love"
+      },
+      {
+        "szItemName": "Military Huddle Kneel Pose",
+        "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Kneel"
+      }
+    ]
   },
   {
     "EDID": "ATX_ENTM_CAMP_Furniture_Instrument_ResonatorGuitar",
@@ -55676,7 +55729,8 @@
     },
     "carouselImages": [],
     "itemName": "Mounted Radhog Head",
-    "itemNameShort": "Mounted Radhog Head"
+    "itemNameShort": "Mounted Radhog Head",
+    "highPriceOriginal": 300
   },
   {
     "EDID": "ATX_ENTM_CAMP_FloorDecor_JustMarriedSwanCart",
@@ -72830,7 +72884,8 @@
     },
     "carouselImages": [],
     "itemName": "Stone Alotolotl Plushie",
-    "itemNameShort": "Stone Alotolotl"
+    "itemNameShort": "Stone Alotolotl",
+    "highPriceOriginal": 0
   },
   {
     "EDID": "ATX_ENTM_CAMP_FloorDecor_Plushie_SpeckledAxolotl",
@@ -87789,6 +87844,15 @@
       {
         "szItemName": "Quack Outfit",
         "entmName": "ATX_ENTM_Apparel_Outfit_TheQuack"
+      },
+      {
+        "szItemName": "The Quack Mask"
+      },
+      {
+        "szItemName": "Angry Fist Shake"
+      },
+      {
+        "szItemName": "The Quack Outfit"
       }
     ],
     "carouselImages": [
@@ -95978,6 +96042,12 @@
       {
         "szItemName": "Holiday Village People Set",
         "entmName": "ATX_ENTM_CAMP_FloorDecor_HolidayVillage_PeopleSet"
+      },
+      {
+        "szItemName": "Frosty Holiday Village House"
+      },
+      {
+        "szItemName": "Everglean Christmas Tree"
       }
     ],
     "carouselImages": [
@@ -104520,6 +104590,9 @@
       {
         "szItemName": "Enclave Signalman Hat",
         "entmName": "ATX_ENTM_Apparel_Headwear_EnclaveSignalmanAlternate"
+      },
+      {
+        "szItemName": "Enclave Data Center"
       }
     ],
     "carouselImages": [
@@ -106500,7 +106573,28 @@
       "imageName": "87c530b843e7ce18d2816f524c394439.webp",
       "directory": "/textures/atomic_shop_media/"
     },
-    "carouselImages": [],
+    "carouselImages": [
+      {
+        "imageName": "atx_camp_floordecor_pinetree_large_brown_l.webp",
+        "directory": "/textures/atx/storefront/camp/floordecoration/"
+      },
+      {
+        "imageName": "atx_camp_floordecor_pinetree_large_green_l.webp",
+        "directory": "/textures/atx/storefront/camp/floordecoration/"
+      },
+      {
+        "imageName": "atx_camp_floordecor_pinetree_medium_brown_l.webp",
+        "directory": "/textures/atx/storefront/camp/floordecoration/"
+      },
+      {
+        "imageName": "atx_camp_floordecor_pinetree_medium_green_l.webp",
+        "directory": "/textures/atx/storefront/camp/floordecoration/"
+      },
+      {
+        "imageName": "atx_camp_floordecor_pinetree_stumps_l.webp",
+        "directory": "/textures/atx/storefront/camp/floordecoration/"
+      }
+    ],
     "highPriceOriginal": 500,
     "cBadge": "Set",
     "dynamicBundleItems": [
@@ -111406,6 +111500,9 @@
       {
         "szItemName": "Rusted Brazier",
         "entmName": "ATX_ENTM_CAMP_Lights_FloorLamps_RustedBrazier"
+      },
+      {
+        "szItemName": "\"Rusty\" Player Title Prefix"
       }
     ]
   },
@@ -121966,6 +122063,254 @@
       {
         "szItemName": "Red Bow Collar (Cat)",
         "entmName": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarRedBow"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_CAT_SEASONS_BUNDLE",
+    "desc": "A collection of cats and accessories from Seasons.",
+    "disclaimer": "- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Cat Seasons Bundle",
+    "primaryImage": {
+      "imageName": "8350306f5a9b4d8dec0d510d2f78125c.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Lykoi Cat"
+      },
+      {
+        "szItemName": "Bombay Cat"
+      },
+      {
+        "szItemName": "Rusty Nails Collar (Cat)"
+      },
+      {
+        "szItemName": "Skeletal Scratching Post"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_DOG_SEASONS_BUNDLE",
+    "desc": "Here is a collection of dogs and accessories from Seasons.",
+    "disclaimer": "- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Dog Seasons Bundle",
+    "primaryImage": {
+      "imageName": "5348862ec608c0a12a4b7a1898e9c186.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Sable Shepherd"
+      },
+      {
+        "szItemName": "Rusty Nails Collar (Dog)"
+      },
+      {
+        "szItemName": "Dog Leaf Pile"
+      },
+      {
+        "szItemName": "White Shepherd"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_WHOLE_HOG_BUNDLE",
+    "desc": "If you love Radhogs, this is the bundle for you!",
+    "disclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Whole Hog Bundle",
+    "primaryImage": {
+      "imageName": "f02111a47ce620d9ad1eeb2f23a44857.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Gruyere"
+      },
+      {
+        "szItemName": "Radhog"
+      },
+      {
+        "szItemName": "Edelweiss Nose Ring (Radhog)"
+      },
+      {
+        "szItemName": "Feeding Trough"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_NIGHT_WATCH_BUNDLE",
+    "desc": "Make sure you are ready to blend into the dark with this bundle.",
+    "disclaimer": "- SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- BACKPACKS ARE CRAFTABLE AT ARMOR WORKBENCHES. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. --\n[h]This Bundle contains previously released items, packaged as \"NEW\".[/h]",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Night Watch Bundle",
+    "primaryImage": {
+      "imageName": "06d9d2ddc2a56dd52f02db3e4478fc2a.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1200,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Black Skull Military Beret"
+      },
+      {
+        "szItemName": "Tactical Ops Underarmor"
+      },
+      {
+        "szItemName": "Black Shovel Backpack"
+      },
+      {
+        "szItemName": "Black Paint"
+      },
+      {
+        "szItemName": "Matte Black Paint (Handmade Rifle)"
+      },
+      {
+        "szItemName": "Tactical Combat Dagger (Combat Knife Skin)"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_DEFENSES_ONLINE_BUNDLE",
+    "desc": "Make sure your C.A.M.P. has the proper defenses with this bundle.",
+    "disclaimer": "- APPEARS UNDER DEFENSES WHILE IN C.A.M.P. MODE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n[h]This Bundle contains previously released items, packaged as \"NEW\".[/h]",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Defenses Online Bundle",
+    "primaryImage": {
+      "imageName": "b278f8a14cb00af4b1f0af3fafe3703d.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Red Turret Pack"
+      },
+      {
+        "szItemName": "Concrete Hedgehog"
+      },
+      {
+        "szItemName": "Camo Turret Set"
+      },
+      {
+        "szItemName": "Concrete Dragon's Tooth"
+      },
+      {
+        "szItemName": "Communist Bunker"
+      },
+      {
+        "szItemName": "The Stronghold"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_MOUNTAIN_ARMY_BASE_BUNDLE",
+    "desc": "Every army could use a good base in the mountains.",
+    "disclaimer": "- APPEARS UNDER DEFENSES WHILE IN C.A.M.P. MODE. -\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -\n- C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Mountain Army Base Bundle",
+    "primaryImage": {
+      "imageName": "f9c381e0d9722ff1d7ca8beb4d68d6ad.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Mountain Base Shelter"
+      },
+      {
+        "szItemName": "Army Barricade"
+      },
+      {
+        "szItemName": "US Army Planning Table"
+      },
+      {
+        "szItemName": "\"Fort\" C.A.M.P. Title Prefix"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_TIS_THE_SEASON_BUNDLE",
+    "desc": "Make sure you are ready for the holidays and look the part.",
+    "disclaimer": "- BACKPACKS ARE CRAFTABLE AT ARMOR WORKBENCHES. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "'Tis The Season Bundle",
+    "primaryImage": {
+      "imageName": "913f423407740c5c4b891b2b382c6c2f.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 2000,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Mrs. Claus' Bonnet"
+      },
+      {
+        "szItemName": "Mr. Claus' Beard"
+      },
+      {
+        "szItemName": "Mr. Claus' Suit"
+      },
+      {
+        "szItemName": "Everglean Christmas Tree"
+      },
+      {
+        "szItemName": "Santa Bag Backpack"
+      },
+      {
+        "szItemName": "Mr. Claus' Hat"
+      },
+      {
+        "szItemName": "Mrs. Claus' Dress"
+      },
+      {
+        "szItemName": "Holiday Present Backpack"
+      },
+      {
+        "szItemName": "Majestic Santa Throne"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_WILD_CAT_BUNDLE",
+    "desc": "This cat is a bit wild, but it should be fine in your C.A.M.P.",
+    "disclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Wild Cat Bundle",
+    "primaryImage": {
+      "imageName": "0ac89432c799cd3d2d0fbd847cb5df0c.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1200,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Wild Cat"
+      },
+      {
+        "szItemName": "Wave Command (Cat)"
+      },
+      {
+        "szItemName": "Leather Collar (Cat)"
       }
     ]
   }
