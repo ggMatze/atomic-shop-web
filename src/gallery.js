@@ -25,6 +25,21 @@ function normalizeLookupValue(value) {
   return String(value).trim().toLowerCase();
 }
 
+function getImageDedupeKey(url) {
+  const value = typeof url === 'string' ? url.trim() : '';
+  if (!value) return '';
+
+  try {
+    const parsed = new URL(value, window.location.href);
+    return parsed.pathname
+      .replace(/\\/g, '/')
+      .replace(/\.(dds|png)$/i, '.webp')
+      .toLowerCase();
+  } catch {
+    return value.split(/[?#]/, 1)[0].toLowerCase();
+  }
+}
+
 function getGalleryCacheKey(item) {
   if (!item || typeof item !== 'object') return '';
 
@@ -217,10 +232,7 @@ function buildItemImageAssets(item, itemsDb = null) {
   resolvedImages.forEach((img) => {
     const normalizedValue = (img.explicit ? img.imageName : buildImageUrl(img.directory, img.imageName)) || '';
 
-    // Deduplicate by the rendered image URL regardless of whether the source
-    // image came from a bundle entry or a carousel item. A per-entmId key here
-    // is what allows shared bundle artwork to be repeated in the gallery.
-    const key = normalizedValue.toLowerCase();
+    const key = getImageDedupeKey(normalizedValue);
     console.log('[buildItemImageAssets] Dedup check:', { normalizedValue, isDuplicate: seen.has(key) });
     if (!normalizedValue || seen.has(key)) return;
     seen.add(key);
