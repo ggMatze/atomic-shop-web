@@ -19,7 +19,24 @@
               "imageName": "f9c381e0d9722ff1d7ca8beb4d68d6ad.dds",
               "directory": "/textures/atomic_shop_media/"
             },
-            "carouselImages": [],
+            "carouselImages": [
+              {
+                "imageName": "shelters_shelterentrance_mountainbase.dds",
+                "directory": "/textures/atx/storefront/camp/shelters/"
+              },
+              {
+                "imageName": "atx_camp_furniture_table_special_planningtable_l.dds",
+                "directory": "/textures/atx/storefront/camp/furniture/"
+              },
+              {
+                "imageName": "atx_camp_defense_fence_armybarricade_l.dds",
+                "directory": "/textures/atx/storefront/camp/defenses/"
+              },
+              {
+                "imageName": "atx_camptitles_prefix_fort_l.dds",
+                "directory": "/textures/atx/storefront/camp/camptitles/"
+              }
+            ],
             "dynamicBundleItems": [
               {
                 "szItemName": "Mountain Base Shelter",
@@ -720,6 +737,440 @@
               "amount": 0
             },
             "isZeus": true,
+            "isClown": false
+          }
+        ]
+      },
+      {
+        "name": "Weekend Sale \\n Weekend Picks & Deals!",
+        "tabid": "weekend-sale",
+        "isZeus": false,
+        "image": {
+          "directory": "textures/atomic_shop_media/",
+          "imageName": "020b201b3595dd4c555ce48cdc45a582.webp"
+        },
+        "items": [
+          {
+            "itemID": 2694175,
+            "EDID": "ATX_ENTM_BNDL_BOMBS_AWAY_BUNDLE",
+            "itemName": "Bombs Away Bundle",
+            "itemNameShort": "Bombs Away Bundle",
+            "itemDesc": "Be ready to drop some bombs with the Bombs Away Bundle.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- FLAIRS ARE APPLIED AT ARMOR WORKBENCHES. -\n- THIS ITEM APPEARS WHILE IN C.A.M.P. MODE UNDER THE RESOURCES CATEGORY. -\n\n[h]What a deal! Full price sales are the best.[/h]",
+            "primaryImage": {
+              "imageName": "b9eda6849ada3e8b3f79fb3a88769dba.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Flyboy Helmet",
+                "entmName": "ATX_ENTM_Apparel_Headwear_Flyboy"
+              },
+              {
+                "szItemName": "Aviator Paint (Fat Man)",
+                "entmName": "ATX_ENTM_Skin_WeaponSkin_FatMan_Aviator"
+              },
+              {
+                "szItemName": "Nuclear Test Bunker Shelter",
+                "entmName": "Shelters_ENTM_ShelterEntrance_NuclearTestBunker"
+              },
+              {
+                "szItemName": "Brass Nuke Backpack Flair",
+                "entmName": "ATX_ENTM_Skin_BackpackFlair_BrassNuke"
+              },
+              {
+                "szItemName": "Bombs Away Mobile",
+                "entmName": "ATX_ENTM_CAMP_WallDeco_Nuke_Mobile"
+              },
+              {
+                "szItemName": "The Flying Fortress",
+                "entmName": "ATX_ENTM_CAMP_Structure_FlyingFortress"
+              },
+              {
+                "szItemName": "Flyboy Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_Flyboy"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "originalAmount": 1800,
+              "amount": 1800
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1800
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": true
+          },
+          {
+            "itemID": 2694176,
+            "EDID": "ATX_ENTM_BNDL_NCR_TROOPER_BUNDLE",
+            "itemName": "NCR Trooper Bundle",
+            "itemNameShort": "NCR Trooper Bundle",
+            "itemDesc": "Be ready to defend the NCR with the NCR Trooper Bundle!\n\n- PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- UNLOCKS A PLAYER LOOT BAG SKIN FOR ALL CHARACTERS. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n\n[h]What a deal! Full price sales are the best.[/h]",
+            "primaryImage": {
+              "imageName": "1d61ca3d8d9c67d70c9d277bc4287d10.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "NCR Trooper Helmet",
+                "entmName": "ATX_ENTM_Apparel_Headwear_NCRTrooper"
+              },
+              {
+                "szItemName": "NCR Trooper Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_NCRTrooper"
+              },
+              {
+                "szItemName": "Paratrooper Loot Bag",
+                "entmName": "ATX_ENTM_Skin_LootBag_Paratrooper"
+              },
+              {
+                "szItemName": "Steel Backwoods Bungalow",
+                "entmName": "ATX_ENTM_CAMP_Structure_BackwoodsBungalow_Steel"
+              },
+              {
+                "szItemName": "Blue Corvega Trailer with Junk",
+                "entmName": "ATX_TP_ENTM_CAMP_Structure_Car_Blue_Gear"
+              },
+              {
+                "szItemName": "Caged Rabbit",
+                "entmName": "ATX_ENTM_CAMP_Collector_CagedRabbit"
+              },
+              {
+                "szItemName": "\"NCR Trooper\" Player Title Suffix",
+                "entmName": "ATX_ENTM_PlayerTitles_Suffix_Trooper"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "originalAmount": 1200,
+              "amount": 1200,
+              "ltoTimer": "2026-12-22T12:00:00.000Z"
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1200
+            },
+            "highPrice": {
+              "originalAmount": 1200,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": true
+          },
+          {
+            "itemID": 2694177,
+            "EDID": "ATX_ENTM_BNDL_ARMY_OF_ONE_BUNDLE",
+            "itemName": "Army of One Bundle",
+            "itemNameShort": "Army of One Bundle",
+            "itemDesc": "Show the Wasteland what a well equipped soldier can do!\n\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- UNLOCKS A PHOTOMODE POSE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "9b3a0e9a62b54eb2b6d95ce1f503790e.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Army Issue Paint (Shotgun)",
+                "entmName": "ATX_ENTM_Skin_WeaponSkin_Shotgun_ArmyIssue"
+              },
+              {
+                "szItemName": "Military Officer Uniform",
+                "entmName": "ATX_ENTM_Apparel_Outfit_MilitaryOfficerUniformClean"
+              },
+              {
+                "szItemName": "Military Officer Dress Hat",
+                "entmName": "ATX_ENTM_Apparel_Headwear_MilitaryOfficerHat01Clean"
+              },
+              {
+                "szItemName": "Black Skull Military Beret",
+                "entmName": "ATX_ENTM_Apparel_Headwear_Beret_BlackSkull"
+              },
+              {
+                "szItemName": "Black Eagle Military Beret",
+                "entmName": "ATX_ENTM_Apparel_Headwear_Beret_BlackEagle"
+              },
+              {
+                "szItemName": "US Army Power Armor Paint Set",
+                "entmName": "ATX_ENTM_Skin_PowerArmor_Paint_Army"
+              },
+              {
+                "szItemName": "Army Issue Plasma Caster Paint",
+                "entmName": "ATX_ENTM_Skin_WeaponSkin_PlasmaCasterRifle_ArmyIssue"
+              },
+              {
+                "szItemName": "Military Foot Locker Stash Box",
+                "entmName": "SCORE_S2_ENTM_CAMP_StashBox_MilitaryFootLocker"
+              },
+              {
+                "szItemName": "Military Huddle Love Pose",
+                "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love"
+              },
+              {
+                "szItemName": "Military Huddle Cheer Pose",
+                "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Cheer"
+              },
+              {
+                "szItemName": "Military Huddle Kneel Pose",
+                "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Kneel"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "originalAmount": 1050,
+              "amount": 1050
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1050
+            },
+            "highPrice": {
+              "originalAmount": 1500,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2694178,
+            "EDID": "ATX_ENTM_BNDL_MINE_RECLAMATION_BUNDLE",
+            "itemName": "Mine Reclamation Bundle",
+            "itemNameShort": "Mine Reclamation Bundle",
+            "itemDesc": "Reclaim that Abandoned Mine with the Mine Reclamation Bundle\n\n- UNLOCKS A PLAYER LOOT BAG SKIN FOR ALL CHARACTERS. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "90d9907cbf261edcab1a30fe07563581.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Abandoned Mine Shelter",
+                "entmName": "Shelters_ENTM_ShelterEntrance_AbandonedMine"
+              },
+              {
+                "szItemName": "Miner Lunch Pail Loot Bag",
+                "entmName": "ATX_ENTM_Skin_LootBag_Miner_LunchPail"
+              },
+              {
+                "szItemName": "Mole Miner Stash Box",
+                "entmName": "ATX_ENTM_CAMP_StashBox_MoleMiner"
+              },
+              {
+                "szItemName": "Pristine Moe the Mole Head",
+                "entmName": "ATX_ENTM_Apparel_Headwear_MoeDigs_Clean"
+              },
+              {
+                "szItemName": "Pristine Moe the Mole Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_MoeDigs_Clean"
+              },
+              {
+                "szItemName": "Cooking Stove - Minecart",
+                "entmName": "ATX_ENTM_CAMP_Machinery_Workbench_Cooking_Stove_MineCart"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "originalAmount": 900,
+              "amount": 900
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 0
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": true,
+            "isClown": false
+          },
+          {
+            "itemID": 2694179,
+            "EDID": "ATX_ENTM_BNDL_FORGED_RESISTANCE_BUNDLE",
+            "itemName": "Forged Resistance Bundle",
+            "itemNameShort": "Forged Resistance Bundle",
+            "itemDesc": "The Free States were forged in their resistance. You can assist with your trusty Tesla and Railway Rifles in this faction themed bundle!\n\n- APPEARS UNDER DEFENSES WHILE IN C.A.M.P. MODE. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "2986f02314c39bb9fd5f4f7c83adf2a1.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Free States - Do Not Enter Sign",
+                "entmName": "ATX_ENTM_CAMP_Sign_SignFreeStates_Small01"
+              },
+              {
+                "szItemName": "Free States Perimeter Wall Suite",
+                "entmName": "ATX_ENTM_CAMP_Defense_PerimeterWall_FreeStates"
+              },
+              {
+                "szItemName": "US Flag Paint (Railway Rifle)",
+                "entmName": "ATX_ENTM_Skin_WeaponSkin_RailwayRifle_USFlag"
+              },
+              {
+                "szItemName": "Free States Guard Post",
+                "entmName": "ATX_ENTM_CAMP_Defense_GuardPost_FreeStates"
+              },
+              {
+                "szItemName": "Free States Resistance Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_FreeStatesResistance"
+              },
+              {
+                "szItemName": "Freedom Forge Paint (Tesla Rifle)",
+                "entmName": "ATX_ENTM_Skin_WeaponSkin_TeslaRifle_FreedomForge"
+              },
+              {
+                "szItemName": "Free States Resistance Helmet",
+                "entmName": "ATX_ENTM_Apparel_Headwear_FreeStatesResistance"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "originalAmount": 1260,
+              "amount": 1260,
+              "ltoTimer": "2026-12-22T12:00:00.000Z"
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1260
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2693591,
+            "EDID": "ATX_ENTM_CAMP_Structure_SkullTower",
+            "itemName": "Skull Tower",
+            "itemNameShort": "Skull Tower",
+            "itemDesc": "Strike fear into your enemies with the Skull Tower.\n\nSkull Tower door is included and built separately.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_entm_camp_structure_skulltower_l.webp",
+              "directory": "/textures/atx/storefront/camp/structures/"
+            },
+            "carouselImages": [
+              {
+                "imageName": "atx_camp_door_skull_tower_l.webp",
+                "directory": "/textures/atx/storefront/camp/doors/"
+              }
+            ],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "originalAmount": 630,
+              "amount": 630,
+              "ltoTimer": "2026-12-22T12:00:00.000Z"
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 630
+            },
+            "highPrice": {
+              "originalAmount": 900,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2693622,
+            "EDID": "ATX_ENTM_Apparel_Outfit_CommunistOutfit_Basic",
+            "itemName": "Communist Spy Outfit",
+            "itemNameShort": "Communist Spy Outfit",
+            "itemDesc": "Learn the secrets of the bourgeoisie by going fashionably under cover. And rejoice: all styles have been approved as non-deviant by the Party.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "4f3c519cfa61ddcf1685c2204c86fe37.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "originalAmount": 490,
+              "amount": 490
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 490
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2693836,
+            "EDID": "ATX_ENTM_Apparel_Outfit_BlackIce",
+            "itemName": "Black Ice Outfit",
+            "itemNameShort": "Black Ice Outfit",
+            "itemDesc": "It's as black as night and twice as cold.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "06712dfcfd60e311260f868f935fe38a.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "originalAmount": 490,
+              "amount": 490
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 490
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2694115,
+            "EDID": "ATX_ENTM_Skin_WeaponSkin_M79_Patriotic",
+            "itemName": "Patriotic M79 Paint",
+            "itemNameShort": "Patriotic Paint",
+            "itemDesc": "Celebrate America's Independence with the Patriotic Paint for the M79.\n\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "atx_skin_weaponskin_m79_patriotic.webp",
+              "directory": "/textures/atx/storefront/player/weaponskin/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "originalAmount": 350,
+              "amount": 350
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 350
+            },
+            "highPrice": {
+              "originalAmount": 500,
+              "amount": 0
+            },
+            "isZeus": false,
             "isClown": false
           }
         ]
