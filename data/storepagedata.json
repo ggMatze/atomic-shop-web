@@ -2,6 +2,345 @@
   "StorePageData": {
     "pages": [
       {
+        "name": "Christmas with RobCo \\n A Robotic Holiday!",
+        "tabid": "christmas-with-robco",
+        "isZeus": false,
+        "image": {
+          "directory": "textures/atomic_shop_media/",
+          "imageName": "72dbade2c4ba6ce19ffd3d26774a4aa8.webp"
+        },
+        "items": [
+          {
+            "itemID": 2697133,
+            "EDID": "ATX_ENTM_BNDL_CHRISTMAS_SITTING_ROOM_BUNDLE",
+            "itemName": "RobCo Christmas Bundle",
+            "itemNameShort": "RobCo Christmas Bundle",
+            "itemDesc": "Happy holidays from your friends at RobCo.\n\n-C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP-\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "c27cf5e41bd1f8e560d962c9d36a5ef9.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "RobCo Mall Santa",
+                "entmName": "ATX_ENTM_CAMP_Collector_MallSanta"
+              },
+              {
+                "szItemName": "Christmas Presents",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_XmasPresents"
+              },
+              {
+                "szItemName": "Candy Cane Velvet Ropes",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_VelvetRopes"
+              },
+              {
+                "szItemName": "\"Festive\" C.A.M.P. Title Prefix",
+                "entmName": "ATX_ENTM_CAMPTitles_Prefix_Festive"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 1500,
+              "amount": 1500
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1500
+            },
+            "highPrice": {
+              "originalAmount": 1500,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isNew": 1,
+            "isClown": false
+          },
+          {
+            "itemID": 2696509,
+            "EDID": "ATX_ENTM_CAMP_Collector_MallSanta",
+            "itemName": "RobCo Mall Santa",
+            "itemNameShort": "RobCo Mall Santa",
+            "itemDesc": "Bring Santa to your C.A.M.P. with the help of your friends at RobCo.\n\nGenerates Black Titanium, Coal, Oil, Steel, and scrappable junk.\n\nThis item cannot be built inside of a Shelter.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_camp_collector_mallsanta.webp",
+              "directory": "/textures/atx/storefront/camp/utility/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 700,
+              "amount": 700
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 700
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isNew": 1,
+            "isClown": false
+          },
+          {
+            "itemID": 2696741,
+            "EDID": "ATX_ENTM_CAMP_FloorDecor_XmasPresents",
+            "itemName": "Christmas Presents",
+            "itemNameShort": "Christmas Presents",
+            "itemDesc": "Everyone needs to put something under the tree for Christmas.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_camp_floordecor_xmaspresents_l.webp",
+              "directory": "/textures/atx/storefront/camp/floordecoration/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 500,
+              "amount": 500
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 500
+            },
+            "highPrice": {
+              "originalAmount": 500,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isNew": 1,
+            "isClown": false
+          },
+          {
+            "itemID": 2696798,
+            "EDID": "ATX_ENTM_CAMP_FloorDecor_VelvetRopes",
+            "itemName": "Candy Cane Velvet Ropes",
+            "itemNameShort": "Candy Cane Velvet Ropes",
+            "itemDesc": "Setup a festive barrier for your visitors.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_camp_floordecor_velvetropes_l.webp",
+              "directory": "/textures/atx/storefront/camp/floordecoration/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 500,
+              "amount": 500
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 500
+            },
+            "highPrice": {
+              "originalAmount": 500,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isNew": 1,
+            "isClown": false
+          },
+          {
+            "itemID": 2697076,
+            "EDID": "ATX_ENTM_Skin_PowerArmor_Paint_SantasSlay",
+            "itemName": "Santa's Slay Power Armor Paint",
+            "itemNameShort": "Santa's Slay Paint",
+            "itemDesc": "Get ready to spread some Christmas cheer with this festive Santa's Slay paint for your Power Armor!\n\nThis is a unique skin that completely alters the appearance of your Power Armor. It can be equipped on all main Power Armors.\n\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
+            "primaryImage": {
+              "imageName": "atx_skin_powerarmor_paint_santasslay.webp",
+              "directory": "/textures/atx/storefront/player/powerarmor/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 960,
+              "amount": 960
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 960
+            },
+            "highPrice": {
+              "originalAmount": 1200,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_Skin_PowerArmor_Paint_SantasSlay",
+            "_dbOriginalDesc": "Get ready to spread some Christmas cheer with this festive Santa's Slay paint for your Power Armor! This is a unique skin that completely alters the appearance of your Power Armor. It can be equipped on all main Power Armors.",
+            "_dbOriginalDisclaimer": "SKIN IS CRAFTABLE AT POWER ARMOR STATIONS."
+          },
+          {
+            "itemID": 2697134,
+            "EDID": "ATX_ENTM_BNDL_ROBOT_SMASHER_BUNDLE",
+            "itemName": "Robot Enthusiast Bundle",
+            "itemNameShort": "Robot Enthusiast Bundle",
+            "itemDesc": "For the person who loves robots, take a look at this bundle!\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "ce0814362e5aeb4b8f9932f9533cce17.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Junkyard Dog Collectron Station",
+                "entmName": "ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog"
+              },
+              {
+                "szItemName": "RobCo Trucker Cap",
+                "entmName": "ATX_ENTM_Apparel_Headwear_TruckerHat_RobCo"
+              },
+              {
+                "szItemName": "RoboPaw Steel Dog",
+                "entmName": "ATX_ENTM_CAMP_CAMPPets_Dog_RoboPaw"
+              },
+              {
+                "szItemName": "Robot Beer Steins Display Case",
+                "entmName": "ATX_ENTM_CAMP_Displaycase_RobotBeerSteins"
+              },
+              {
+                "szItemName": "Street Corner Salesman",
+                "entmName": "ATX_ENTM_CAMP_Vendor_PlayerVendingMachine_StreetCornerSalesman"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 1800,
+              "amount": 1800
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1800
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isNew": 2,
+            "isClown": false
+          },
+          {
+            "itemID": 2697135,
+            "itemName": "Mechanical Feline Bundle",
+            "itemNameShort": "Mechanical Feline Bundle",
+            "itemDesc": "Some people like robotic cats more than the normal ones.\n\nC.A.M.P. PETS APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE.\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
+            "primaryImage": {
+              "imageName": "14de533043302afd1e80f15e62c1410f.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Mr. Fuzzy Power Armor Helmet",
+                "entmName": "ATX_ENTM_Skin_PowerArmor_Helmet_MrFuzzy"
+              },
+              {
+                "szItemName": "Mr. Fuzzy Balloon Station",
+                "entmName": "ATX_ENTM_CAMP_Utility_BalloonStation_MrFuzzy"
+              },
+              {
+                "szItemName": "Mr. Fuzzy Tinker's Workbench",
+                "entmName": "ATX_ENTM_CAMP_Machinery_Workbench_Tinkers_MrFuzzy"
+              },
+              {
+                "szItemName": "Mr. Fuzzy Kiddie Ride",
+                "entmName": "ATX_ENTM_CAMP_Furniture_CoinOp_MrFuzzy"
+              },
+              {
+                "szItemName": "RoboPaw Steel Cat",
+                "entmName": "ATX_ENTM_CAMP_CAMPPets_Cat_RoboPaw"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 1800,
+              "amount": 1800
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1800
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isNew": 2,
+            "isClown": false
+          },
+          {
+            "itemID": 2696767,
+            "EDID": "ATX_ENTM_CAMP_Utility_RepairBot_EmergencyTech",
+            "itemName": "Emergency Technician Repair Bot",
+            "itemNameShort": "Emergency Technician Repair Bot",
+            "itemDesc": "Every good C.A.M.P. needs their own Emergency Technician Repair Bot to keep things booming!\n\nRestores health to damaged C.A.M.P. objects. Does not repair destroyed C.A.M.P. objects.\n\nThis item cannot be built inside of a Shelter.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_camp_utility_repairbot_emergencytech_l.webp",
+              "directory": "/textures/atx/storefront/camp/utility/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 560,
+              "amount": 560
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 560
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2697002,
+            "EDID": "ATX_ENTM_Apparel_Outfit_CardboardRobot",
+            "itemName": "Cardboard Robot Costume",
+            "itemNameShort": "Cardboard Robot Costume",
+            "itemDesc": "Not all robots are made of metal.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "96d3ca807c5ae3cc16eb2d388191fbd4.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2027-01-12T12:00:00.000Z",
+              "originalAmount": 560,
+              "amount": 560
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 560
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          }
+        ]
+      },
+      {
         "name": "Battle for Anchorage \\n A Cold War!",
         "tabid": "battle-for-anchorage",
         "isZeus": false,
@@ -741,991 +1080,125 @@
           }
         ]
       },
-      {
-        "name": "Weekend Sale \\n Weekend Picks & Deals!",
-        "tabid": "weekend-sale",
-        "isZeus": false,
-        "image": {
-          "directory": "textures/atomic_shop_media/",
-          "imageName": "020b201b3595dd4c555ce48cdc45a582.webp"
-        },
-        "items": [
-          {
-            "itemID": 2694175,
-            "EDID": "ATX_ENTM_BNDL_BOMBS_AWAY_BUNDLE",
-            "itemName": "Bombs Away Bundle",
-            "itemNameShort": "Bombs Away Bundle",
-            "itemDesc": "Be ready to drop some bombs with the Bombs Away Bundle.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- FLAIRS ARE APPLIED AT ARMOR WORKBENCHES. -\n- THIS ITEM APPEARS WHILE IN C.A.M.P. MODE UNDER THE RESOURCES CATEGORY. -\n\n[h]What a deal! Full price sales are the best.[/h]",
-            "primaryImage": {
-              "imageName": "b9eda6849ada3e8b3f79fb3a88769dba.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Flyboy Helmet",
-                "entmName": "ATX_ENTM_Apparel_Headwear_Flyboy"
-              },
-              {
-                "szItemName": "Aviator Paint (Fat Man)",
-                "entmName": "ATX_ENTM_Skin_WeaponSkin_FatMan_Aviator"
-              },
-              {
-                "szItemName": "Nuclear Test Bunker Shelter",
-                "entmName": "Shelters_ENTM_ShelterEntrance_NuclearTestBunker"
-              },
-              {
-                "szItemName": "Brass Nuke Backpack Flair",
-                "entmName": "ATX_ENTM_Skin_BackpackFlair_BrassNuke"
-              },
-              {
-                "szItemName": "Bombs Away Mobile",
-                "entmName": "ATX_ENTM_CAMP_WallDeco_Nuke_Mobile"
-              },
-              {
-                "szItemName": "The Flying Fortress",
-                "entmName": "ATX_ENTM_CAMP_Structure_FlyingFortress"
-              },
-              {
-                "szItemName": "Flyboy Outfit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_Flyboy"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 1800,
-              "amount": 1800
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 1800
-            },
-            "highPrice": {
-              "originalAmount": 1800,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": true
-          },
-          {
-            "itemID": 2694176,
-            "EDID": "ATX_ENTM_BNDL_NCR_TROOPER_BUNDLE",
-            "itemName": "NCR Trooper Bundle",
-            "itemNameShort": "NCR Trooper Bundle",
-            "itemDesc": "Be ready to defend the NCR with the NCR Trooper Bundle!\n\n- PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- UNLOCKS A PLAYER LOOT BAG SKIN FOR ALL CHARACTERS. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n\n[h]What a deal! Full price sales are the best.[/h]",
-            "primaryImage": {
-              "imageName": "1d61ca3d8d9c67d70c9d277bc4287d10.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "NCR Trooper Helmet",
-                "entmName": "ATX_ENTM_Apparel_Headwear_NCRTrooper"
-              },
-              {
-                "szItemName": "NCR Trooper Outfit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_NCRTrooper"
-              },
-              {
-                "szItemName": "Paratrooper Loot Bag",
-                "entmName": "ATX_ENTM_Skin_LootBag_Paratrooper"
-              },
-              {
-                "szItemName": "Steel Backwoods Bungalow",
-                "entmName": "ATX_ENTM_CAMP_Structure_BackwoodsBungalow_Steel"
-              },
-              {
-                "szItemName": "Blue Corvega Trailer with Junk",
-                "entmName": "ATX_TP_ENTM_CAMP_Structure_Car_Blue_Gear"
-              },
-              {
-                "szItemName": "Caged Rabbit",
-                "entmName": "ATX_ENTM_CAMP_Collector_CagedRabbit"
-              },
-              {
-                "szItemName": "\"NCR Trooper\" Player Title Suffix",
-                "entmName": "ATX_ENTM_PlayerTitles_Suffix_Trooper"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 1200,
-              "amount": 1200,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 1200
-            },
-            "highPrice": {
-              "originalAmount": 1200,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": true
-          },
-          {
-            "itemID": 2694177,
-            "EDID": "ATX_ENTM_BNDL_ARMY_OF_ONE_BUNDLE",
-            "itemName": "Army of One Bundle",
-            "itemNameShort": "Army of One Bundle",
-            "itemDesc": "Show the Wasteland what a well equipped soldier can do!\n\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- UNLOCKS A PHOTOMODE POSE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "9b3a0e9a62b54eb2b6d95ce1f503790e.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Army Issue Paint (Shotgun)",
-                "entmName": "ATX_ENTM_Skin_WeaponSkin_Shotgun_ArmyIssue"
-              },
-              {
-                "szItemName": "Military Officer Uniform",
-                "entmName": "ATX_ENTM_Apparel_Outfit_MilitaryOfficerUniformClean"
-              },
-              {
-                "szItemName": "Military Officer Dress Hat",
-                "entmName": "ATX_ENTM_Apparel_Headwear_MilitaryOfficerHat01Clean"
-              },
-              {
-                "szItemName": "Black Skull Military Beret",
-                "entmName": "ATX_ENTM_Apparel_Headwear_Beret_BlackSkull"
-              },
-              {
-                "szItemName": "Black Eagle Military Beret",
-                "entmName": "ATX_ENTM_Apparel_Headwear_Beret_BlackEagle"
-              },
-              {
-                "szItemName": "US Army Power Armor Paint Set",
-                "entmName": "ATX_ENTM_Skin_PowerArmor_Paint_Army"
-              },
-              {
-                "szItemName": "Army Issue Plasma Caster Paint",
-                "entmName": "ATX_ENTM_Skin_WeaponSkin_PlasmaCasterRifle_ArmyIssue"
-              },
-              {
-                "szItemName": "Military Foot Locker Stash Box",
-                "entmName": "SCORE_S2_ENTM_CAMP_StashBox_MilitaryFootLocker"
-              },
-              {
-                "szItemName": "Military Huddle Love Pose",
-                "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Love"
-              },
-              {
-                "szItemName": "Military Huddle Cheer Pose",
-                "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Cheer"
-              },
-              {
-                "szItemName": "Military Huddle Kneel Pose",
-                "entmName": "ATX_ENTM_Photomode_Pose_MilitaryHuddle_Kneel"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 1050,
-              "amount": 1050
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 1050
-            },
-            "highPrice": {
-              "originalAmount": 1500,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          },
-          {
-            "itemID": 2694178,
-            "EDID": "ATX_ENTM_BNDL_MINE_RECLAMATION_BUNDLE",
-            "itemName": "Mine Reclamation Bundle",
-            "itemNameShort": "Mine Reclamation Bundle",
-            "itemDesc": "Reclaim that Abandoned Mine with the Mine Reclamation Bundle\n\n- UNLOCKS A PLAYER LOOT BAG SKIN FOR ALL CHARACTERS. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "90d9907cbf261edcab1a30fe07563581.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Abandoned Mine Shelter",
-                "entmName": "Shelters_ENTM_ShelterEntrance_AbandonedMine"
-              },
-              {
-                "szItemName": "Miner Lunch Pail Loot Bag",
-                "entmName": "ATX_ENTM_Skin_LootBag_Miner_LunchPail"
-              },
-              {
-                "szItemName": "Mole Miner Stash Box",
-                "entmName": "ATX_ENTM_CAMP_StashBox_MoleMiner"
-              },
-              {
-                "szItemName": "Pristine Moe the Mole Head",
-                "entmName": "ATX_ENTM_Apparel_Headwear_MoeDigs_Clean"
-              },
-              {
-                "szItemName": "Pristine Moe the Mole Outfit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_MoeDigs_Clean"
-              },
-              {
-                "szItemName": "Cooking Stove - Minecart",
-                "entmName": "ATX_ENTM_CAMP_Machinery_Workbench_Cooking_Stove_MineCart"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 900,
-              "amount": 900
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "highPrice": {
-              "originalAmount": 1800,
-              "amount": 0
-            },
-            "isZeus": true,
-            "isClown": false
-          },
-          {
-            "itemID": 2694179,
-            "EDID": "ATX_ENTM_BNDL_FORGED_RESISTANCE_BUNDLE",
-            "itemName": "Forged Resistance Bundle",
-            "itemNameShort": "Forged Resistance Bundle",
-            "itemDesc": "The Free States were forged in their resistance. You can assist with your trusty Tesla and Railway Rifles in this faction themed bundle!\n\n- APPEARS UNDER DEFENSES WHILE IN C.A.M.P. MODE. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "2986f02314c39bb9fd5f4f7c83adf2a1.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Free States - Do Not Enter Sign",
-                "entmName": "ATX_ENTM_CAMP_Sign_SignFreeStates_Small01"
-              },
-              {
-                "szItemName": "Free States Perimeter Wall Suite",
-                "entmName": "ATX_ENTM_CAMP_Defense_PerimeterWall_FreeStates"
-              },
-              {
-                "szItemName": "US Flag Paint (Railway Rifle)",
-                "entmName": "ATX_ENTM_Skin_WeaponSkin_RailwayRifle_USFlag"
-              },
-              {
-                "szItemName": "Free States Guard Post",
-                "entmName": "ATX_ENTM_CAMP_Defense_GuardPost_FreeStates"
-              },
-              {
-                "szItemName": "Free States Resistance Outfit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_FreeStatesResistance"
-              },
-              {
-                "szItemName": "Freedom Forge Paint (Tesla Rifle)",
-                "entmName": "ATX_ENTM_Skin_WeaponSkin_TeslaRifle_FreedomForge"
-              },
-              {
-                "szItemName": "Free States Resistance Helmet",
-                "entmName": "ATX_ENTM_Apparel_Headwear_FreeStatesResistance"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 1260,
-              "amount": 1260,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 1260
-            },
-            "highPrice": {
-              "originalAmount": 1800,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          },
-          {
-            "itemID": 2693591,
-            "EDID": "ATX_ENTM_CAMP_Structure_SkullTower",
-            "itemName": "Skull Tower",
-            "itemNameShort": "Skull Tower",
-            "itemDesc": "Strike fear into your enemies with the Skull Tower.\n\nSkull Tower door is included and built separately.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "atx_entm_camp_structure_skulltower_l.webp",
-              "directory": "/textures/atx/storefront/camp/structures/"
-            },
-            "carouselImages": [
-              {
-                "imageName": "atx_camp_door_skull_tower_l.webp",
-                "directory": "/textures/atx/storefront/camp/doors/"
-              }
-            ],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 630,
-              "amount": 630,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 630
-            },
-            "highPrice": {
-              "originalAmount": 900,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          },
-          {
-            "itemID": 2693622,
-            "EDID": "ATX_ENTM_Apparel_Outfit_CommunistOutfit_Basic",
-            "itemName": "Communist Spy Outfit",
-            "itemNameShort": "Communist Spy Outfit",
-            "itemDesc": "Learn the secrets of the bourgeoisie by going fashionably under cover. And rejoice: all styles have been approved as non-deviant by the Party.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "atx_apparel_outfit_communistoutfit_basic_l.webp",
-              "directory": "/textures/atx/storefront/player/outfit/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 490,
-              "amount": 490
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 490
-            },
-            "highPrice": {
-              "originalAmount": 700,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          },
-          {
-            "itemID": 2693836,
-            "EDID": "ATX_ENTM_Apparel_Outfit_BlackIce",
-            "itemName": "Black Ice Outfit",
-            "itemNameShort": "Black Ice Outfit",
-            "itemDesc": "It's as black as night and twice as cold.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "06712dfcfd60e311260f868f935fe38a.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 490,
-              "amount": 490
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 490
-            },
-            "highPrice": {
-              "originalAmount": 700,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          },
-          {
-            "itemID": 2694115,
-            "EDID": "ATX_ENTM_Skin_WeaponSkin_M79_Patriotic",
-            "itemName": "Patriotic M79 Paint",
-            "itemNameShort": "Patriotic Paint",
-            "itemDesc": "Celebrate America's Independence with the Patriotic Paint for the M79.\n\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "atx_skin_weaponskin_m79_patriotic.webp",
-              "directory": "/textures/atx/storefront/player/weaponskin/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 350,
-              "amount": 350
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 350
-            },
-            "highPrice": {
-              "originalAmount": 500,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          }
-        ]
-      },
-      {
-        "name": "Mr. Fuzzy Pet Daycare \\n Pet Spa Day!",
-        "tabid": "mr-fuzzy-pet-daycare",
-        "isZeus": false,
-        "image": {
-          "directory": "textures/atomic_shop_media/",
-          "imageName": "fc3502bd9b3e119c5d0e6b3f6e2df254.webp"
-        },
-        "items": [
-          {
-            "itemID": 2683485,
-            "EDID": "ATX_BNDL_ST_PATRICKS_DAY_BUNDLE",
-            "itemName": "Pet Day Care Bundle",
-            "itemNameShort": "Pet Day Care Bundle",
-            "itemDesc": "Mr. Fuzzy is here to offer you a great way to pamper your pets and yourself with this bundle.\n\n- C.A.M.P. TITLES ARE SELECTABLE IN THE C.A.M.P. MENU ON THE MAP -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "e55b89ab707fd33800b03daf6dda0d16.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Mr. Fuzzy Pet Daycare",
-                "entmName": "atx_entm_camp_structure_pet"
-              },
-              {
-                "szItemName": "Mr. Fuzzy Pet Daycare Neon Sign",
-                "entmName": "ATX_ENTM_CAMP_FloorDecor_NeonDaycare"
-              },
-              {
-                "szItemName": "Pet Toy Crate Stashbox",
-                "entmName": "ATX_ENTM_CAMP_Stashbox_PetToyBox"
-              },
-              {
-                "szItemName": "Tracking Collar (Dog)",
-                "entmName": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_TrackerCollar"
-              },
-              {
-                "szItemName": "Mr. Fuzzy Chew Toy",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_MrFuzzyChewToy"
-              },
-              {
-                "szItemName": "\"Zoo\" C.A.M.P. Title Suffix",
-                "entmName": "ATX_ENTM_CAMPTitles_Suffix_Zoo"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 1800,
-              "amount": 1800,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 1800
-            },
-            "highPrice": {
-              "originalAmount": 1800,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2683486,
-            "EDID": "ATX_ENTM_BNDL_GREY_TABBY_PET_BUNDLE",
-            "itemName": "Pet Adoption Bundle",
-            "itemNameShort": "Pet Adoption Bundle",
-            "itemDesc": "Every C.A.M.P. could use a new pet or more. This bundle will get you started!\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "39519b8f0ab60a24bea56b62a9bd1711.webp",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Radhog",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_RadHog_Standard"
-              },
-              {
-                "szItemName": "Cat Tree",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Furniture_CatTree"
-              },
-              {
-                "szItemName": "Scratching Post",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_ScratchingPost"
-              },
-              {
-                "szItemName": "Grey Tabby Cat",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Cat_GreyTabby"
-              },
-              {
-                "szItemName": "Junkyard Food Bowl",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_JunkyardFoodBowl"
-              },
-              {
-                "szItemName": "Red Bow Collar (Dog)",
-                "entmName": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_CollarRedBow"
-              },
-              {
-                "szItemName": "Dog Dirt Mound",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Furniture_DogMound"
-              },
-              {
-                "szItemName": "Nose Ring (Rad Hog)",
-                "entmName": "WorldPets_ENTM_Radhog_COSM_01_GoldNoseRing"
-              },
-              {
-                "szItemName": "Wave Command (Cat)",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Emote_Cat_HighFive"
-              },
-              {
-                "szItemName": "German Shepherd",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Dog_GermanShepherd"
-              },
-              {
-                "szItemName": "Red Bow Collar (Cat)",
-                "entmName": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarRedBow"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 4000,
-              "amount": 4000,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 4000
-            },
-            "highPrice": {
-              "originalAmount": 4000,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 2,
-            "isClown": false
-          },
-          {
-            "itemID": 2683338,
-            "EDID": "ATX_ENTM_CAMP_Structure_PetDayCare",
-            "itemName": "Mr. Fuzzy Pet Daycare",
-            "itemNameShort": "Pet Daycare",
-            "itemDesc": "Even your animals need a place to relax and enjoy some time with Mr. Fuzzy.\n\nMr. Fuzzy Pet Daycare doors are included and built separately.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "atx_camp_structure_petdaycare_l.webp",
-              "directory": "/textures/atx/storefront/camp/structures/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 700,
-              "amount": 700,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 700
-            },
-            "highPrice": {
-              "originalAmount": 700,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2682836,
-            "EDID": "ATX_ENTM_CAMP_CAMPPets_Dog_BlackGermanShepherd",
-            "itemName": "Black Shepherd",
-            "itemNameShort": "Black Shepherd",
-            "itemDesc": "Have yourself a brilliant time with this Black Shepherd!\n\nGenerates 1, 2, or 3 Star Legendary Items\n\n- CAMP PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "atx_camp_camppets_dog_blackgermanshepherd.webp",
-              "directory": "/textures/atx/storefront/camp/floordecoration/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "highPrice": {
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2683451,
-            "EDID": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_MrFuzzyChewToy",
-            "itemName": "Mr. Fuzzy Chew Toy",
-            "itemNameShort": "Mr. Fuzzy Chew Toy",
-            "itemDesc": "Every dog needs a good chew toy.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "atx_camp_camppets_idlefurniture_mrfuzzychewtoy_l.webp",
-              "directory": "/textures/atx/storefront/camp/floordecoration/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 500,
-              "amount": 500
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 500
-            },
-            "highPrice": {
-              "originalAmount": 500,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2683393,
-            "EDID": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_TrackerCollar",
-            "itemName": "Tracking Collar (Dog)",
-            "itemNameShort": "Tracking Collar (Dog)",
-            "itemDesc": "Smart tracking for smart pups. The collar is decorative only.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
-            "primaryImage": {
-              "imageName": "atx_apparel_camppets_dog_neckwear_trackingcollar.webp",
-              "directory": "/textures/atx/storefront/player/outfit/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 500,
-              "amount": 500
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 500
-            },
-            "highPrice": {
-              "originalAmount": 500,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2683018,
-            "EDID": "ATX_ENTM_CAMP_FloorDecor_NeonDaycare",
-            "itemName": "Mr. Fuzzy Pet Daycare Neon Sign",
-            "itemNameShort": "Pet Daycare Neon Sign",
-            "itemDesc": "Let everyone know Mr. Fuzzy is here to keep an eye on your pets.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "atx_camp_floordecor_neondaycare.webp",
-              "directory": "/textures/atx/storefront/camp/floordecoration/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 350,
-              "amount": 350
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 350
-            },
-            "highPrice": {
-              "originalAmount": 350,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2682773,
-            "EDID": "ATX_ENTM_CAMP_Stashbox_PetToyBox",
-            "itemName": "Pet Toy Crate Stashbox",
-            "itemNameShort": "Pet Toy Crate Stashbox",
-            "itemDesc": "If it can hold pet toys, it can hold all your other goods.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "atx_camp_stashbox_pettoybox.webp",
-              "directory": "/textures/atx/storefront/camp/stash/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 500,
-              "amount": 500,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 500
-            },
-            "highPrice": {
-              "originalAmount": 500,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 1,
-            "isClown": false
-          },
-          {
-            "itemID": 2682968,
-            "EDID": "ATX_F1_ENTM_SurvivalTent_Skin_Motherlode",
-            "itemName": "Drill Transport (Survival Tent)",
-            "itemNameShort": "Drill Transport",
-            "itemDesc": "Why build something on top of the ground, when you could just have it come from underneath?\n\nThe Survival Tent can be placed through the Favorites Menu.\n\nThis offer is exclusive to Fallout 1st Members.\n\n- UNLOCKS A VARIANT OF THE SURVIVAL TENT. -",
-            "primaryImage": {
-              "imageName": "atx_f1_survivalttent_skin_motherlode.webp",
-              "directory": "/textures/atx/storefront/camp/tents/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "highPrice": {
-              "originalAmount": 0,
-              "amount": 0
-            },
-            "isZeus": true,
-            "isNew": 1,
-            "isClown": false
-          }
-        ]
-      },
+      
       {
         "name": "Greatest Hits \\n Best of the best!",
         "tabid": "greatest-hits",
         "isZeus": false,
         "image": {
           "directory": "textures/atomic_shop_media/",
-          "imageName": "b79a836c0d98517a28ed48d3c97d7292.dds"
+          "imageName": "b79a836c0d98517a28ed48d3c97d7292.webp"
         },
         "items": [
           {
-            "itemID": 2694169,
-            "EDID": "ATX_ENTM_BNDL_RADHOG_BUNDLE",
-            "itemName": "Whole Hog Bundle",
-            "itemNameShort": "Whole Hog Bundle",
-            "itemDesc": "If you love Radhogs, this is the bundle for you!\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
+            "itemID": 2697140,
+            "EDID": "ATX_ENTM_BNDL_ASTRONAUT_TRAINEE_BUNDLE",
+            "itemName": "Astronaut Trainee Bundle",
+            "itemNameShort": "Astronaut Trainee Bundle",
+            "itemDesc": "Get ready for a space adventure!\n\n- SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
             "primaryImage": {
-              "imageName": "f02111a47ce620d9ad1eeb2f23a44857.dds",
+              "imageName": "7e406f2e0331768180b9ab886d3a9b64.webp",
               "directory": "/textures/atomic_shop_media/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [
               {
-                "szItemName": "Gruyere",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Radhog_Gruyere"
+                "szItemName": "Space Explorer Backpack Skin",
+                "entmName": "ATX_ENTM_Skin_Backpack_SpaceExplorer"
               },
               {
-                "szItemName": "Radhog",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_RadHog_Standard"
+                "szItemName": "Captain Cosmos Jetpack",
+                "entmName": "SCORE_S1_ENTM_Skin_PowerArmor_Jetpack_CaptainCosmos"
               },
               {
-                "szItemName": "Edelweiss Nose Ring (Radhog)",
-                "entmName": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_Edelweiss_NoseRing"
+                "szItemName": "Captain Cosmos Power Armor",
+                "entmName": "SCORE_S1_ENTM_Skin_PowerArmor_Model_CaptainCosmos"
               },
               {
-                "szItemName": "Feeding Trough",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_FeedingTrough"
+                "szItemName": "Space Suit Helmet",
+                "entmName": "ATX_ENTM_Apparel_Headwear_Jumpsuit_SpaceSuitClean1"
+              },
+              {
+                "szItemName": "Untarnished Paint (Alien Blaster)",
+                "entmName": "ATX_ENTM_Skin_WeaponSkin_AlienBlaster_Untarnished"
+              },
+              {
+                "szItemName": "Space Suit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_Jumpsuit_SpaceSuitClean"
               }
             ],
             "lowPrice": {
               "isLto": true,
-              "originalAmount": 1800,
-              "amount": 1800,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 1440,
+              "amount": 1440
             },
             "lowestPurchasablePrice": {
               "originalAmount": 0,
-              "amount": 1800
+              "amount": 1440
             },
             "highPrice": {
               "originalAmount": 1800,
               "amount": 0
             },
             "isZeus": false,
-            "isNew": 2,
-            "isClown": false
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_ASTRONAUT_TRAINEE_BUNDLE",
+            "_dbOriginalDesc": "Get ready for a space adventure!",
+            "_dbOriginalDisclaimer": "- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\r\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\r\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -"
           },
           {
-            "itemID": 2694170,
-            "EDID": "ATX_ENTM_BNDL_BUNDLE_THE_MAGIC_OF_THE_SEASON",
-            "itemName": "'Tis The Season Bundle",
-            "itemNameShort": "'Tis The Season Bundle",
-            "itemDesc": "Make sure you are ready for the holidays and look the part.\n\n- BACKPACKS ARE CRAFTABLE AT ARMOR WORKBENCHES. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "itemID": 2697141,
+            "EDID": "ATX_ENTM_BNDL_BOWLING_TEAM_BUNDLE",
+            "itemName": "Bowling Team Bundle",
+            "itemNameShort": "Bowling Team Bundle",
+            "itemDesc": "Life has strikes and gutters, ups and downs. Find a way to relax with the Bowling Team Bundle.\n\nUNLOCKS A PLAYER LOOT BAG SKIN FOR ALL CHARACTERS.\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
             "primaryImage": {
-              "imageName": "913f423407740c5c4b891b2b382c6c2f.dds",
+              "imageName": "bb0e3c1eda4276d32efecb20e153bf14.webp",
               "directory": "/textures/atomic_shop_media/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [
               {
-                "szItemName": "Mrs. Claus' Bonnet",
-                "entmName": "ATX_ENTM_Apparel_Headwear_MrsClaus"
+                "szItemName": "Bowling Ball Rack Display Case",
+                "entmName": "ATX_ENTM_CAMP_Displaycase_BowlingBallRack"
               },
               {
-                "szItemName": "Mr. Claus' Beard",
-                "entmName": "ATX_ENTM_Apparel_Headwear_SantaBeard"
+                "szItemName": "Vault 76 Blue Bowling Ball",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_BowlingBall_Vault76Blue"
               },
               {
-                "szItemName": "Mr. Claus' Suit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_MrClaus"
+                "szItemName": "Gold Hornwright Bowling Ball",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_BowlingBall_GoldHornwright"
               },
               {
-                "szItemName": "Everglean Christmas Tree",
-                "entmName": "ATX_ENTM_CAMP_FloorDecor_EvergleanChristmasTree"
+                "szItemName": "Black Alley Cats Bowling Ball",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_BowlingBall_BlackAlleyCats"
               },
               {
-                "szItemName": "Santa Bag Backpack",
-                "entmName": "ATX_ENTM_Skin_Backpack_Santa_Bag"
+                "szItemName": "Red Atom Bomb Bowling Ball",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_BowlingBall_RedAtomBomb"
               },
               {
-                "szItemName": "Mr. Claus' Hat",
-                "entmName": "ATX_ENTM_Apparel_Headwear_MrClaus"
+                "szItemName": "Resin Vault Boy Bowling Ball",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_BowlingBall_ResinVaultBoy"
               },
               {
-                "szItemName": "Mrs. Claus' Dress",
-                "entmName": "ATX_ENTM_Apparel_Outfit_MrsClaus"
+                "szItemName": "Alley Cats Bowling Team Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_AlleyCatsBowlingTeam"
               },
               {
-                "szItemName": "Holiday Present Backpack",
-                "entmName": "ATX_ENTM_Skin_Backpack_Holiday_WrappedPresent"
+                "szItemName": "Bowling Ball Loot Bag",
+                "entmName": "ATX_ENTM_Skin_LootBag_BowlingBall"
               },
               {
-                "szItemName": "Majestic Santa Throne",
-                "entmName": "ATX_ENTM_CAMP_Furniture_Chair_MajesticSanta_Throne"
+                "szItemName": "Big Fill & Bigger Fill Ceiling Light",
+                "entmName": "ATX_ENTM_CAMP_Lights_Ceiling_BigFillCeilingLight"
               }
             ],
             "lowPrice": {
               "isLto": true,
-              "originalAmount": 2000,
-              "amount": 2000,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 2000
-            },
-            "highPrice": {
-              "originalAmount": 2000,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isNew": 2,
-            "isClown": false
-          },
-          {
-            "itemID": 2694171,
-            "EDID": "ATX_ENTM_BNDL_BLOOD_EAGLE_BUNDLE",
-            "itemName": "Blood Eagle Bundle",
-            "itemNameShort": "Blood Eagle Bundle",
-            "itemDesc": "Embrace the Blood Eagle way of life with the Blood Eagle Nest for you and your C.A.M.P.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "b540fa5a27ffe74403e3a4d0cea8b456.dds",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Blood Eagle Nest",
-                "entmName": "ATX_ENTM_CAMP_Structure_BloodEaglenest"
-              },
-              {
-                "szItemName": "The Quack Mask",
-                "entmName": "ATX_ENTM_Apparel_Headwear_TheQuack"
-              },
-              {
-                "szItemName": "Angry Fist Shake",
-                "entmName": "ATX_ENTM_Emotes_Angry_Fistshake"
-              },
-              {
-                "szItemName": "The Quack Outfit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_TheQuack"
-              },
-              {
-                "szItemName": "Blood Eagle Totem",
-                "entmName": "ATX_ENTM_CAMP_Statue_BloodEagle_EagleTotem"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "originalAmount": 960,
-              "amount": 960,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
-            },
-            "lowestPurchasablePrice": {
-              "originalAmount": 0,
-              "amount": 960
-            },
-            "highPrice": {
-              "originalAmount": 1200,
-              "amount": 0
-            },
-            "isZeus": false,
-            "isClown": false
-          },
-          {
-            "itemID": 2694172,
-            "itemName": "Wild Cat Bundle",
-            "itemNameShort": "Wild Cat Bundle",
-            "itemDesc": "This cat is a bit wild, but it should be fine in your C.A.M.P.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
-            "primaryImage": {
-              "imageName": "0ac89432c799cd3d2d0fbd847cb5df0c.dds",
-              "directory": "/textures/atomic_shop_media/"
-            },
-            "carouselImages": [],
-            "dynamicBundleItems": [
-              {
-                "szItemName": "Wild Cat",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Cat_Wild"
-              },
-              {
-                "szItemName": "Wave Command (Cat)",
-                "entmName": "ATX_ENTM_CAMP_CAMPPets_Emote_Cat_HighFive"
-              },
-              {
-                "szItemName": "Leather Collar (Cat)",
-                "entmName": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarLeather"
-              }
-            ],
-            "lowPrice": {
-              "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
               "originalAmount": 960,
               "amount": 960
             },
@@ -1738,56 +1211,59 @@
               "amount": 0
             },
             "isZeus": false,
-            "isClown": false
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_BOWLING_TEAM_BUNDLE",
+            "_dbOriginalDesc": "Life has strikes and gutters, ups and downs. Find a way to relax with the Bowling Team Bundle.",
+            "_dbOriginalDisclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\r\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
           },
           {
-            "itemID": 2694173,
-            "EDID": "ATX_ENTM_BNDL_BUNDLE_COMIN_TO_TOWN",
-            "itemName": "Bundle: Comin' To Town",
-            "itemNameShort": "Bundle: Comin' to Town",
-            "itemDesc": "Guess who's comin' to town! It's Mr. and Mrs. Claus and their favorite stuffed radstag!",
+            "itemID": 2697142,
+            "EDID": "ATX_ENTM_BNDL_GOOD_FORTUNES_BUNDLE",
+            "itemName": "Good Fortunes Bundle",
+            "itemNameShort": "Good Fortunes Bundle",
+            "itemDesc": "Fortune favors the bold! Set up your own fortune teller C.A.M.P. with the Good Fortunes Bundle.\n\nC.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE.\nAPPAREL IS CRAFTABLE AT ARMOR WORKBENCHES.\nSKIN IS CRAFTABLE AT WEAPON WORKBENCHES.",
             "primaryImage": {
-              "imageName": "09365065cb53003374ba6ea15c3c139e.dds",
+              "imageName": "3b950d15ad5130c840edbe234e9aa377.webp",
               "directory": "/textures/atomic_shop_media/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [
               {
-                "szItemName": "Stuffed Radstag",
-                "entmName": "ATX_ENTM_CAMP_Statue_StuffedRadstag_Rudolph"
+                "szItemName": "Fortune Teller Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_FortuneTeller"
               },
               {
-                "szItemName": "Mrs. Claus' Bonnet",
-                "entmName": "ATX_ENTM_Apparel_Headwear_MrsClaus"
+                "szItemName": "Fortune Teller Headband",
+                "entmName": "ATX_ENTM_Apparel_Headwear_FortuneTeller"
               },
               {
-                "szItemName": "Mr. Claus' Beard",
-                "entmName": "ATX_ENTM_Apparel_Headwear_SantaBeard"
+                "szItemName": "Fortune Teller Cart",
+                "entmName": "ATX_ENTM_CAMP_Vendor_PlayerVendingMachine_FortuneTellerCart"
               },
               {
-                "szItemName": "Mr. Claus Player Icon",
-                "entmName": "ATX_ENTM_PlayerIcon_Holiday_12"
+                "szItemName": "Neon Palm Reader Sign",
+                "entmName": "ATX_ENTM_CAMP_Lights_NeonPalmReaderSign"
               },
               {
-                "szItemName": "Mr. Claus' Suit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_MrClaus"
+                "szItemName": "8 Ball Backpack Flair",
+                "entmName": "ATX_ENTM_Skin_BackpackFlair_8Ball"
               },
               {
-                "szItemName": "Mr. Claus' Hat",
-                "entmName": "ATX_ENTM_Apparel_Headwear_MrClaus"
+                "szItemName": "Message Board Trail Kiosk",
+                "entmName": "ATX_ENTM_CAMP_Decoration_MessageBoardKiosk_B"
               },
               {
-                "szItemName": "Mrs. Claus' Dress",
-                "entmName": "ATX_ENTM_Apparel_Outfit_MrsClaus"
+                "szItemName": "Sage Torch",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_SageTorch"
               },
               {
-                "szItemName": "Mrs. Claus Player Icon",
-                "entmName": "ATX_ENTM_PlayerIcon_Holiday_03"
+                "szItemName": "Wicker Mr. Fuzzy Plushie",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_Plushie_WickerMrFuzzy"
               }
             ],
             "lowPrice": {
               "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
               "originalAmount": 1040,
               "amount": 1040
             },
@@ -1800,23 +1276,43 @@
               "amount": 0
             },
             "isZeus": false,
-            "isClown": false
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_GOOD_FORTUNES_BUNDLE",
+            "_dbOriginalDesc": "Fortune favors the bold! Set up your own fortune teller C.A.M.P. with the Good Fortunes Bundle.",
+            "_dbOriginalDisclaimer": ""
           },
           {
-            "itemID": 2693764,
-            "EDID": "ATX_ENTM_Skin_PowerArmor_Paint_LibertyPrime_Black",
-            "itemName": "Shadow Prime Power Armor Skin",
-            "itemNameShort": "Shadow Prime Power Armor Skin",
-            "itemDesc": "DEMOCRACY WILL NEVER BE DEFEATED. Become a covert agent of democracy and justice with the Shadow Prime Power Armor!\n\nThe Power Armor Skin includes two helmet variations: one with voice sound effects and one without.\n\nThis is a unique skin that completely alters the appearance of your Power Armor. It can be equipped on all main Power Armors.\n\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -",
+            "itemID": 2697143,
+            "EDID": "ATX_ENTM_BNDL_BROTHERHOOD_BUNDLE",
+            "itemName": "Brotherhood Bundle",
+            "itemNameShort": "Brotherhood Bundle",
+            "itemDesc": "Build an arsenal that would make the Brotherhood jealous with this Brotherhood of Steel Bundle!\n\nAPPAREL IS CRAFTABLE AT ARMOR WORKBENCHES.\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
             "primaryImage": {
-              "imageName": "atx_skin_powerarmor_paint_libertyprime_black_l.dds",
-              "directory": "/textures/atx/storefront/player/powerarmor/"
+              "imageName": "31f36e13564c30e8fbfee9bf15852df5.webp",
+              "directory": "/textures/atomic_shop_media/"
             },
             "carouselImages": [],
-            "dynamicBundleItems": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Steel Reign Power Armor Paint",
+                "entmName": "ATX_ENTM_Skin_PowerArmor_Paint_SteelReign"
+              },
+              {
+                "szItemName": "Brotherhood of Steel Headwraps",
+                "entmName": "ATX_ENTM_Apparel_Headwear_BOSHeadwrap"
+              },
+              {
+                "szItemName": "Brotherhood of Steel Armory",
+                "entmName": "ATX_ENTM_CAMP_Structure_BoSArmory"
+              },
+              {
+                "szItemName": "Brotherhood High Tech Stash Box",
+                "entmName": "ATX_ENTM_CAMP_StashBox_BoSHighTech"
+              }
+            ],
             "lowPrice": {
               "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
               "originalAmount": 900,
               "amount": 900
             },
@@ -1829,23 +1325,60 @@
               "amount": 0
             },
             "isZeus": true,
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_BROTHERHOOD_BUNDLE",
+            "_dbOriginalDesc": "Build an arsenal that would make the Brotherhood jealous with this Brotherhood of Steel Bundle!",
+            "_dbOriginalDisclaimer": "- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+          },
+          {
+            "itemID": 2696444,
+            "EDID": "ATX_ENTM_Apparel_Headwear_HolidayMorningCowboy",
+            "itemName": "Holiday Morning Bathrobe Outfit",
+            "itemNameShort": "Holiday Morning Outfit",
+            "itemDesc": "Look your holiday morning cowboy best with the Holiday Morning Bathrobe Outfit.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "atx_apparel_outfit_holidaymorningbathrobe_l.webp",
+              "directory": "/textures/atx/storefront/player/outfit/"
+            },
+            "carouselImages": [
+              {
+                "imageName": "atx_apparel_headwear_holidaymorningcowboy_l.webp",
+                "directory": "/textures/atx/storefront/player/headwear/"
+              }
+            ],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 720,
+              "amount": 720
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 720
+            },
+            "highPrice": {
+              "originalAmount": 900,
+              "amount": 0
+            },
+            "isZeus": false,
             "isClown": false
           },
           {
-            "itemID": 2693934,
-            "EDID": "ATX_ENTM_CAMP_CAMPPets_Dog_Rottweiler",
-            "itemName": "Rottweiler",
-            "itemNameShort": "Rottweiler",
-            "itemDesc": "Rottweilers are great companions, even if they sometimes have drooling issues.\n\nGenerates 1, 2, or 3 Star Legendary Items\n\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
+            "itemID": 2696492,
+            "EDID": "ATX_ENTM_CAMP_CAMPPets_Cat_Sphynx",
+            "itemName": "Sphynx Cat",
+            "itemNameShort": "Sphynx Cat",
+            "itemDesc": "All cats need a good home, even the ones with no fur.\n\nGenerates 1, 2, or 3 Star Legendary Items\n\n- C.A.M.P. PETS  APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -",
             "primaryImage": {
-              "imageName": "atx_camp_camppets_dog_rottweiler_l.dds",
+              "imageName": "atx_camp_camppets_cat_sphynx.webp",
               "directory": "/textures/atx/storefront/camp/floordecoration/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
               "originalAmount": 640,
               "amount": 640
             },
@@ -1861,13 +1394,42 @@
             "isClown": false
           },
           {
-            "itemID": 2694174,
+            "itemID": 2696904,
+            "EDID": "ATX_ENTM_Apparel_CAMPPets_Dog_Neckwear_RespondersBandana",
+            "itemName": "Responders Bandana (Dog)",
+            "itemNameShort": "Responders Bandana (Dog)",
+            "itemDesc": "Dogs are heroes too.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "atx_apparel_camppets_dog_neckwear_respondersbandana.webp",
+              "directory": "/textures/atx/storefront/player/outfit/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 200,
+              "amount": 200
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 200
+            },
+            "highPrice": {
+              "originalAmount": 250,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2697144,
             "EDID": "ATX_ENTM_BNDL_HAPPY_KWANZAA_BUNDLE",
             "itemName": "Happy Kwanzaa Bundle",
             "itemNameShort": "Happy Kwanzaa Bundle",
             "itemDesc": "Celebrate Kwanzaa in your C.A.M.P. with this vibrant Happy Kwanzaa Bundle!\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
             "primaryImage": {
-              "imageName": "0c9a150cc06a5d95c8044ef491e551d1.dds",
+              "imageName": "0c9a150cc06a5d95c8044ef491e551d1.webp",
               "directory": "/textures/atomic_shop_media/"
             },
             "carouselImages": [],
@@ -1903,7 +1465,7 @@
             ],
             "lowPrice": {
               "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
               "originalAmount": 560,
               "amount": 560
             },
@@ -1916,36 +1478,42 @@
               "amount": 0
             },
             "isZeus": false,
-            "isClown": false
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_HAPPY_KWANZAA_BUNDLE",
+            "_dbOriginalDesc": "Celebrate Kwanzaa in your C.A.M.P. with this vibrant Happy Kwanzaa Bundle!",
+            "_dbOriginalDisclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
           },
           {
-            "itemID": 2693921,
-            "EDID": "ATX_ENTM_CAMP_WallDecor_MountedRadhogHead",
-            "itemName": "Mounted Radhog Head",
-            "itemNameShort": "Mounted Radhog Head",
-            "itemDesc": "Add this Radhog Head to your collection of hunting accomplishments!\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "itemID": 2697009,
+            "EDID": "ATX_ENTM_Apparel_Headwear_RedRocket_Helmet",
+            "itemName": "Red Rocket Robot Helmet",
+            "itemNameShort": "RR Robot Helmet",
+            "itemDesc": "You're good to go with the Red Rocket Robot Helmet.\n\nAPPAREL IS CRAFTABLE AT ARMOR WORKBENCHES.",
             "primaryImage": {
-              "imageName": "atx_entm_camp_walldecor_mountedradhoghead_l.dds",
-              "directory": "/textures/atx/storefront/camp/walldecoration/"
+              "imageName": "atx_apparel_headwear_redrocket_helmet_l.webp",
+              "directory": "/textures/atx/storefront/player/headwear/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
-              "ltoTimer": "2026-12-22T12:00:00.000Z",
-              "originalAmount": 240,
-              "amount": 240
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 400,
+              "amount": 400
             },
             "lowestPurchasablePrice": {
               "originalAmount": 0,
-              "amount": 240
+              "amount": 400
             },
             "highPrice": {
-              "originalAmount": 300,
+              "originalAmount": 500,
               "amount": 0
             },
             "isZeus": false,
-            "isClown": false
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_Apparel_Headwear_RedRocket_Helmet",
+            "_dbOriginalDesc": "You're good to go with the Red Rocket Robot Helmet.",
+            "_dbOriginalDisclaimer": "APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES."
           }
         ]
       },
@@ -1955,26 +1523,26 @@
         "isZeus": false,
         "image": {
           "directory": "textures/atomic_shop_media/",
-          "imageName": "5497fbedeb20d26a2e5cb79c8a7d2802.dds"
+          "imageName": "5497fbedeb20d26a2e5cb79c8a7d2802.webp"
         },
         "items": [
           {
-            "itemID": 2694113,
-            "EDID": "ATX_ENTM_CAMP_Utility_Collectron_Santa",
-            "itemName": "Santatron Collectron Station",
-            "itemNameShort": "Santatron Station",
-            "itemDesc": "Ho Ho Ho! Have you been naughty or nice? Santatron will give you toys, sweets, and if you're on the bad list, coal. All items are deposited into the container attached to its station.\n\nThis item cannot be built inside of a Shelter.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "itemID": 2696917,
+            "EDID": "ATX_ENTM_Apparel_Outfit_PrewarShortSleevesAndSlacks_BlueAndTan",
+            "itemName": "Blue and Tan Shirt and Slacks",
+            "itemNameShort": "Blue Shirt and Slacks",
+            "itemDesc": "Business casual survives the apocalypse with this Blue and Tan Shirt and Slacks.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
             "primaryImage": {
-              "imageName": "atx_camp_utility_scavengestation_santa_l.dds",
-              "directory": "/textures/atx/storefront/camp/utility/"
+              "imageName": "atx_apparel_outfit_prewarshortsleevesandslacks_blueandtan_l.webp",
+              "directory": "/textures/atx/storefront/player/outfit/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
               "originalAmount": 0,
-              "amount": 0,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
+              "amount": 0
             },
             "lowestPurchasablePrice": {
               "originalAmount": 0,
@@ -1989,17 +1557,18 @@
           },
           {
             "itemID": 2316946,
-            "itemName": "Free Lunchbox",
-            "itemNameShort": "Free Lunchbox",
-            "itemDesc": "Open a Lunchbox for you and your friends! You and players nearby receive an XP Boost and a random Buff Effect for a hour!\n\nFor Odds and Effects Information, visit Help > Lunchboxes.\n\n- LUNCHBOXES ARE UNDER AID IN THE PIP-BOY. LUNCHBOXES WILL BE GRANTED TO THE CHOSEN CHARACTER.-",
+            "itemName": "Free Vault-Tec Supply Package (Level 2)",
+            "itemNameShort": "Free Supply Package (Level 2)",
+            "itemDesc": "A collection of useful materials to help you survive in the Wasteland, from your friends at Vault-Tec.\n\n- SCRAP THIS AT A WORKBENCH TO ACCESS THE MATERIALS. -",
             "primaryImage": {
-              "imageName": "atx_store_lunchbox001_l.dds",
+              "imageName": "atx_utility_scrapball_level2_l.webp",
               "directory": "/textures/atx/storefront/utility/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
+              "ltoTimer": 86277,
               "originalAmount": 0,
               "amount": 0
             },
@@ -2016,18 +1585,32 @@
           },
           {
             "itemID": 101,
-            "itemName": "Super Angry Emote",
-            "itemNameShort": "Super Angry",
-            "itemDesc": "Ever get so angry that you turn huge and green?\r\n\r\n- UNLOCKS AN EMOTE OPTION. -",
+            "EDID": "ATX_ENTM_Photomode_Frame_VaultSafety",
+            "itemName": "Safety First Frame",
+            "itemNameShort": "Safety First",
+            "itemDesc": "It's a dangerous world! This unique Photomode frame is a good reminder to always play it safe.\n\n- UNLOCKS A PHOTOMODE FRAME. -",
             "primaryImage": {
-              "directory": "",
-              "imageName": "Angry1"
+              "imageName": "atx_photomode_frame_vaultsafety01_l.webp",
+              "directory": "/textures/atx/storefront/player/photoframe/"
             },
-            "carouselImages": [],
+            "carouselImages": [
+              {
+                "imageName": "atx_photomode_frame_vaultsafety01_c1.webp",
+                "directory": "/textures/atx/storefront/player/photoframe/"
+              },
+              {
+                "imageName": "atx_photomode_frame_vaultsafety01_c2.webp",
+                "directory": "/textures/atx/storefront/player/photoframe/"
+              },
+              {
+                "imageName": "atx_photomode_frame_vaultsafety01_c3.webp",
+                "directory": "/textures/atx/storefront/player/photoframe/"
+              }
+            ],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
-              "ltoTimer": 85863,
+              "ltoTimer": 86277,
               "originalAmount": 125,
               "amount": 125
             },
@@ -2040,25 +1623,25 @@
               "amount": 0
             },
             "isZeus": false,
-            "isNew": false
+            "isClown": false
           },
           {
-            "itemID": 2694128,
+            "itemID": 2697100,
             "EDID": "ATX_ENTM_CAMP_FloorDecor_Plushie_StoneAxolotl",
             "itemName": "Stone Alotolotl Plushie",
             "itemNameShort": "Stone Alotolotl",
             "itemDesc": "Collect this Stone Alotolotl as part of the Axolotl of the month club.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
             "primaryImage": {
-              "imageName": "atx_camp_floordecor_plushie_stoneaxolotl.dds",
+              "imageName": "atx_camp_floordecor_plushie_stoneaxolotl.webp",
               "directory": "/textures/atx/storefront/camp/floordecoration/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
+              "ltoTimer": "2027-01-05T12:00:00.000Z",
               "originalAmount": 0,
-              "amount": 0,
-              "ltoTimer": "2027-01-05T12:00:00.000Z"
+              "amount": 0
             },
             "lowestPurchasablePrice": {
               "originalAmount": 0,
@@ -2069,25 +1652,26 @@
               "amount": 0
             },
             "isZeus": false,
+            "isNew": 1,
             "isClown": false
           },
           {
-            "itemID": 2693650,
+            "itemID": 2696623,
             "EDID": "ATX_F1_ENTM_SurvivalTent_Skin_Motherlode",
             "itemName": "Drill Transport (Survival Tent)",
             "itemNameShort": "Drill Transport",
             "itemDesc": "Why build something on top of the ground, when you could just have it come from underneath?\n\nThe Survival Tent can be placed through the Favorites Menu.\n\nThis offer is exclusive to Fallout 1st Members.\n\n- UNLOCKS A VARIANT OF THE SURVIVAL TENT. -",
             "primaryImage": {
-              "imageName": "atx_f1_survivalttent_skin_motherlode.dds",
+              "imageName": "atx_f1_survivalttent_skin_motherlode.webp",
               "directory": "/textures/atx/storefront/camp/tents/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [],
             "lowPrice": {
               "isLto": true,
+              "ltoTimer": "2027-01-05T12:00:00.000Z",
               "originalAmount": 0,
-              "amount": 0,
-              "ltoTimer": "2027-01-05T12:00:00.000Z"
+              "amount": 0
             },
             "lowestPurchasablePrice": {
               "originalAmount": 0,
@@ -2102,66 +1686,77 @@
             "isClown": false
           },
           {
-            "itemID": 2694182,
-            "EDID": "ATX_ENTM_BNDL_RAID_RUNNERS_BUNDLE",
-            "itemName": "Raid Runners Bundle",
-            "itemNameShort": "Raid Runners Bundle",
-            "itemDesc": "Time to suit up. Only the toughest survive.\n\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "itemID": 2697150,
+            "EDID": "ATX_ENTM_BNDL_LIVE_LAUGH_MOTHMAN_BUNDLE",
+            "itemName": "Live, Laugh, Mothman Bundle",
+            "itemNameShort": "Live, Laugh, Mothman Bundle",
+            "itemDesc": "Live, Laugh... love? Find out with the Live, Laugh, Mothman Bundle.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n[h]This bundle contains previously released content, packaged together as new.[/h]",
             "primaryImage": {
-              "imageName": "4c6684b0f463cc8316db9b522bc48114.dds",
+              "imageName": "fa2e195da1346a7d9707302b593df6c3.webp",
               "directory": "/textures/atomic_shop_media/"
             },
             "carouselImages": [],
             "dynamicBundleItems": [
               {
-                "szItemName": "Epsilon Squad Paint (Plasma Caster)",
-                "entmName": "ATX_ENTM_Skin_WeaponSkin_PlasmaCaster_HitSquad"
+                "szItemName": "Weather Control Station (Mothman)",
+                "entmName": "ATX_ENTM_CAMP_Utility_WeatherStation_Mothman"
               },
               {
-                "szItemName": "Raid Runner Power Armor Paint",
-                "entmName": "ATX_ENTM_Skin_PowerArmor_Paint_RaidRunner"
+                "szItemName": "Mothman Wing Clipper Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_MothmanCultistWingClipper"
               },
               {
-                "szItemName": "Enclave Signalman Hat",
-                "entmName": "ATX_ENTM_Apparel_Headwear_EnclaveSignalmanAlternate"
+                "szItemName": "Mothman Wing Clipper Helmet",
+                "entmName": "ATX_ENTM_Apparel_Headwear_MothmanCultistWingClipper"
               },
               {
-                "szItemName": "Epsilon Squad Chamber Chassis Display Frame",
-                "entmName": "ATX_ENTM_CAMP_Display_ChassisDisplayFrame_HitSquad"
+                "szItemName": "Mothman Nest",
+                "entmName": "ATX_ENTM_CAMP_Utility_MothmanNest"
               },
               {
-                "szItemName": "Enclave Signalman Headwear",
-                "entmName": "ATX_ENTM_Apparel_Headwear_EnclaveSignalman"
+                "szItemName": "Mothman Poster",
+                "entmName": "ATX_ENTM_CAMP_WallDeco_Poster_Mothman"
               },
               {
-                "szItemName": "Enclave Signalman Outfit",
-                "entmName": "ATX_ENTM_Apparel_Outfit_EnclaveSignalman"
+                "szItemName": "Mothman Egg in a Jar",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_MothmanEgginaJar"
               },
               {
-                "szItemName": "Ultracite Crystal Set",
-                "entmName": "ATX_ENTM_CAMP_FloorDecor_UltraciteCrystal_Set"
+                "szItemName": "Mothman Cuckoo Clock",
+                "entmName": "ATX_ENTM_CAMP_WallDeco_Clock_CuckooMothman"
               },
               {
-                "szItemName": "Enclave Data Center",
-                "entmName": "ATX_ENTM_CAMP_Collector_EnclaveDataCenter"
+                "szItemName": "Hands Over Heart Pose",
+                "entmName": "ATX_ENTM_Photomode_Pose_ValentinesDay_2023_Couples_Pose2"
+              },
+              {
+                "szItemName": "Kneeling For Love Pose",
+                "entmName": "ATX_ENTM_Photomode_Pose_ValentinesDay_2023_Couples_Pose1"
+              },
+              {
+                "szItemName": "Hearts and Rainbows Frame",
+                "entmName": "ATX_ENTM_Photomode_Frame_RainbowHearts"
               }
             ],
             "lowPrice": {
               "isLto": true,
-              "originalAmount": 1200,
-              "amount": 1200,
-              "ltoTimer": "2026-12-22T12:00:00.000Z"
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 900,
+              "amount": 900
             },
             "lowestPurchasablePrice": {
               "originalAmount": 0,
-              "amount": 1200
+              "amount": 0
             },
             "highPrice": {
-              "originalAmount": 2400,
+              "originalAmount": 1800,
               "amount": 0
             },
             "isZeus": true,
-            "isClown": false
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_LIVE_LAUGH_MOTHMAN_BUNDLE",
+            "_dbOriginalDesc": "Live, Laugh... love? Find out with the Live, Laugh, Mothman Bundle.",
+            "_dbOriginalDisclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n [h]This bundle contains previously released content, packaged together as new.[/h]"
           }
         ]
       },
