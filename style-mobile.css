@@ -36,13 +36,6 @@
     box-sizing: border-box !important;
     z-index: 10000 !important;
   }
-.overlay-title::after {
-  content: "\AMobile Design is P.I.T.A.! Probably won't make it better any time soon." !important;
-  font-size: 0.8em !important;
-  color: #e65050 !important;
-  white-space: pre-line;
-}
-
   /* Tablet and smaller screens */
    .shop-grid {
     display: grid !important;
@@ -279,25 +272,56 @@
     text-align: left !important;
     display: block !important;
   }
+
+  #item-overlay:has(#overlay-faq:not(.hidden)) .overlay-content {
+    display: none !important;
+  }
+
+  #item-overlay:has(#overlay-faq:not(.hidden)) .faq-overlay-title {
+    position: relative;
+    top: 0;
+    left: auto;
+    transform: none;
+    margin: 0 0 16px !important;
+  }
+
+  .faq-overlay-title::after {
+    content: none !important;
+  }
 .c-variant-indicator {
   color: transparent; /* hides original text */
+  font-size: 0 !important;
+  line-height: 0 !important;
+  height: 14px !important;
+  overflow: visible !important;
+  margin: 0 !important;
 }
 
 .c-variant-indicator::after {
-  content: "\aSwipe image to navigate! (up, down, left, right)" !important; /* new text with line breaks */
+  content: "Swipe up/down/left/right to change image" !important;
+  display: block !important;
   color: #ffe59faf; /* visible text */
-  white-space: pre; /* or pre-line */
+  white-space: normal;
   font-weight: bold !important;
-  font-size: 0.8em !important;
+  font-size: 0.7rem !important;
+  line-height: 1.2 !important;
 }
   .overlay-title {
     font-size: 1.7rem !important;
-    margin: 0 0 16px !important;
+    top: 0 !important;
+    margin: 0 0 0 !important;
     text-align: center !important;
   }
 
   .overlay-title.has-owned-msg {
     margin-bottom: 4px !important;
+  }
+
+  .overlay-owned-msg {
+    top: 0 !important;
+    margin: 0 !important;
+    font-size: 0.9rem !important;
+    line-height: 1.2 !important;
   }
 
   .overlay-description {
@@ -316,7 +340,7 @@
   .gallery-wrapper {
     position: relative !important;
     width: 100% !important;
-    height: 450px !important;
+    height: min(90vw, 400px) !important;
     display: flex !important;
     flex-direction: row !important;
     flex-wrap: nowrap !important;
@@ -371,13 +395,13 @@
     top: auto !important;
     left: auto !important;
     transform: none !important;
-    width: 450px!important;
-    max-width: 450px !important;
+    width: min(90vw, 400px) !important;
+    max-width: min(90vw, 400px) !important;
     height: auto !important;
     object-fit: cover !important;
     flex-shrink: 0 !important;
     z-index: 2 !important;
-    margin: 0 -16px !important;
+    margin: 0 !important;
   }
 
   .strip {
@@ -405,10 +429,15 @@
     left: 0 !important;
     right: 0 !important;
     top: auto !important;
-    margin: 10px 0 !important;
+    margin: 4px 0 !important;
     min-width: auto !important;
     padding: 0 !important;
     text-align: left !important;
+  }
+
+  .overlay-disclaimer {
+    font-size: 1.15rem !important;
+    line-height: 1.3 !important;
   }
 
   .price-list li {
@@ -483,13 +512,13 @@ margin:0 !important;
     top: auto !important;
     left: auto !important;
     transform: none !important;
-    width: 400px!important;
-    max-width: 400px !important;
+    width: min(90vw, 400px) !important;
+    max-width: min(90vw, 400px) !important;
     height: auto !important;
     object-fit: cover !important;
     flex-shrink: 0 !important;
     z-index: 2 !important;
-    margin: 0 -16px !important;
+    margin: 0 !important;
   }
  
   .shop-grid {
