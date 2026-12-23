@@ -2253,6 +2253,23 @@ position:relative;
   z-index: 1000;
 }
 
+.faq-overlay-title {
+  display: none;
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+
+#item-overlay:has(#overlay-faq:not(.hidden)) {
+  justify-content: center;
+}
+
+#item-overlay:has(#overlay-faq:not(.hidden)) .faq-overlay-title {
+  display: block;
+}
+
 .overlay-faq::-webkit-scrollbar {
   width: 5px!important;
 }
