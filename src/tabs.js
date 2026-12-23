@@ -651,7 +651,15 @@ async function initTabs() {
   targetTab.classList.add('active');
   updatePageTitle(targetTab);
 
-  setTimeout(() => { targetTab.scrollIntoView({behavior: 'smooth', block: 'nearest', inline: 'center'}); }, 0);
+  setTimeout(() => {
+    const tabNavScroll = targetTab.closest('.tab-nav-scroll');
+    if (!tabNavScroll) return;
+
+    const tabRect = targetTab.getBoundingClientRect();
+    const containerRect = tabNavScroll.getBoundingClientRect();
+    const left = tabNavScroll.scrollLeft + tabRect.left - containerRect.left - (tabNavScroll.clientWidth - tabRect.width) / 2;
+    tabNavScroll.scrollTo({ left, behavior: 'smooth' });
+  }, 0);
   const ti = targetTab.getAttribute('data-tab-index');
   if (ti === 'preview') {
     renderCustomDailyTab();

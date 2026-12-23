@@ -157,14 +157,14 @@
 
   .shop-tile .tile-badge-r {
     transform: scale(0.65);
-    right: -15px;
+    right: 0;
     top: 5px;
   }
 
   .shop-tile .tile-timer {
     transform: scale(0.65);
     bottom: 32px;
-    right: -12px;
+    right: 0;
     font-size: 0.9em;
   }
 
@@ -327,7 +327,7 @@
    transform: scale(0.70)!important;
    transform-origin: right bottom!important;
    bottom: 42px!important;
-   right: -10px!important;
+  right: 0!important;
 }
 .strip-container {
   position: absolute;
