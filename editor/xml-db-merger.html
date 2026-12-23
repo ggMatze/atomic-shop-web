@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML to DB Merger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #e0e0e0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            margin-bottom: 20px;
+            color: #4ec9b0;
+        }
+        .controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 15px;
+            background: #0e639c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+        .info {
+            background: #252526;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            border-left: 3px solid #4ec9b0;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stat-box {
+            background: #252526;
+            padding: 15px;
+            border-radius: 4px;
+            border: 1px solid #3e3e42;
+        }
+        .stat-box h3 {
+            color: #4ec9b0;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .stat-box .value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .entries {
+            background: #252526;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #3e3e42;
+        }
+        .entry {
+            padding: 15px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            cursor: pointer;
+        }
+        .entry .action-btn {
+            cursor: pointer;
+        }
+        .entry:last-child {
+            border-bottom: none;
+        }
+        .entry input[type="checkbox"] {
+            margin-top: 5px;
+            cursor: pointer;
+        }
+        .entry-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .entry-edid {
+            color: #4ec9b0;
+            font-family: monospace;
+            font-size: 13px;
+            word-break: break-all;
+            margin-bottom: 8px;
+        }
+        .entry-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .entry-desc {
+            color: #ccc;
+            font-size: 13px;
+            line-height: 1.4;
+            max-height: 60px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: pre-wrap;
+        }
+        .entry-disclaimer {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+            padding-top: 5px;
+            border-top: 1px solid #3e3e42;
+            font-style: italic;
+        }
+        .actions {
+            display: flex;
+            gap: 5px;
+            white-space: nowrap;
+        }
+        .action-btn {
+            padding: 6px 10px;
+            font-size: 12px;
+            background: #0e639c;
+        }
+        .action-btn:hover {
+            background: #1177bb;
+        }
+        input[type="file"] {
+            display: none;
+        }
+        .file-input-label {
+            padding: 10px 15px;
+            background: #0e639c;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+        }
+        .file-input-label:hover {
+            background: #1177bb;
+        }
+        .file-info {
+            display: inline-block;
+            margin-left: 10px;
+            color: #4ec9b0;
+        }
+        .filter-box {
+            background: #252526;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .filter-box input {
+            flex: 1;
+            padding: 8px;
+            background: #1e1e1e;
+            color: #e0e0e0;
+            border: 1px solid #3e3e42;
+            border-radius: 3px;
+        }
+        .filter-box button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔀 XML to DB Merger</h1>
+        
+        <div class="controls">
+            <label class="file-input-label">
+                Load Description XML (SeventySix_en_desc.xml)
+                <input type="file" id="descFile" accept=".xml">
+            </label>
+            <span class="file-info" id="descInfo"></span>
+
+            <label class="file-input-label">
+                Load Name XML (SeventySix_en_name.xml)
+                <input type="file" id="nameFile" accept=".xml">
+            </label>
+            <span class="file-info" id="nameInfo"></span>
+
+            <label class="file-input-label">
+                Load items-db.json
+                <input type="file" id="dbFile" accept=".json">
+            </label>
+            <span class="file-info" id="dbInfo"></span>
+        </div>
+
+        <div class="controls">
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="updateExistingOnly">
+                Only update existing entries (ignore missing entries)
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <input type="checkbox" id="forceOverwriteExisting">
+                Force overwrite existing entries from XML
+            </label>
+        </div>
+
+        <div class="info">
+            <strong>Instructions:</strong> Upload the XML files and the items-db.json file. The tool uses <code>Source</code> values and matches by <code>EDID</code>. If you only want to update names, the description XML is optional. Existing DB items will have names/short names updated and missing descriptions added. You can download the updated DB and the missing-entry JSON file.
+        </div>
+
+        <div class="stats" id="stats" style="display: none;">
+            <div class="stat-box">
+                <h3>Total in DB</h3>
+                <div class="value" id="stat-total-db">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>Found in XMLs</h3>
+                <div class="value" id="stat-total-xml">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>New Entries</h3>
+                <div class="value" id="stat-new">0</div>
+            </div>
+            <div class="stat-box">
+                <h3>Existing Entries</h3>
+                <div class="value" id="stat-existing">0</div>
+            </div>
+        </div>
+
+        <div class="controls" id="bulkActions" style="display: none;">
+            <button id="selectAllBtn" onclick="selectAllNew()">Select All New</button>
+            <button id="deselectAllBtn" onclick="deselectAll()">Deselect All</button>
+            <button id="addSelectedBtn" onclick="addSelectedToDB()">Add Selected to DB</button>
+            <button onclick="fixEmptyPrimaryImages()">Fix Empty Primary Images</button>
+            <button onclick="downloadUpdatedDB()">Download Updated DB</button>
+            <button id="downloadMissingBtn" onclick="downloadMissingEntries()">Download Missing Entries</button>
+        </div>
+
+        <div class="filter-box" id="filterBox" style="display: none;">
+            <input type="text" id="searchFilter" placeholder="Filter by EDID or name...">
+            <button onclick="applyFilter()">Search</button>
+            <button onclick="clearFilter()">Clear</button>
+        </div>
+
+        <div class="entries" id="entriesList"></div>
+    </div>
+
+    <script>
+        let descXml = null;
+        let nameXml = null;
+        let itemsDb = null;
+        let newEntries = [];
+        let existingEntries = [];
+
+        document.getElementById('descFile').addEventListener('change', handleDescFile);
+        document.getElementById('nameFile').addEventListener('change', handleNameFile);
+        document.getElementById('dbFile').addEventListener('change', handleDbFile);
+        document.getElementById('updateExistingOnly').addEventListener('change', processData);
+
+        function handleDescFile(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    descXml = new DOMParser().parseFromString(event.target.result, 'text/xml');
+                    document.getElementById('descInfo').textContent = '✓ ' + file.name;
+                    processData();
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function handleNameFile(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    nameXml = new DOMParser().parseFromString(event.target.result, 'text/xml');
+                    document.getElementById('nameInfo').textContent = '✓ ' + file.name;
+                    processData();
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function handleDbFile(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    itemsDb = JSON.parse(event.target.result);
+                    document.getElementById('dbInfo').textContent = '✓ ' + file.name;
+                    processData();
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function processData() {
+            if ((!descXml && !nameXml) || !itemsDb) return;
+
+            newEntries = [];
+            existingEntries = [];
+
+            // Build a map of descriptions and names from XMLs
+            const xmlData = {};
+
+            function storeXmlValue(edid, rec, value) {
+                const normalized = (edid || '').trim();
+                if (!normalized) return;
+                const lower = normalized.toLowerCase();
+                if (lower.startsWith('template_entm_') || lower.startsWith('debug_atx')) return;
+                if (!xmlData[normalized]) xmlData[normalized] = {};
+                const text = (value || '').trim();
+                if (rec === 'ENTM:FULL') {
+                    xmlData[normalized].itemName = text;
+                } else if (rec === 'ENTM:NNAM') {
+                    xmlData[normalized].itemNameShort = text;
+                } else if (rec === 'ENTM:DESC') {
+                    xmlData[normalized].rawDesc = text;
+                }
+            }
+
+            if (descXml) {
+                const descStrings = descXml.querySelectorAll('String');
+                descStrings.forEach(str => {
+                    const edid = (str.querySelector('EDID')?.textContent || '').trim();
+                    const rec = (str.querySelector('REC')?.textContent || '').trim().toUpperCase();
+                    const source = (str.querySelector('Source')?.textContent || str.querySelector('Dest')?.textContent || '').trim();
+                    storeXmlValue(edid, rec, source);
+                });
+            }
+
+            if (nameXml) {
+                const nameStrings = nameXml.querySelectorAll('String');
+                nameStrings.forEach(str => {
+                    const edid = (str.querySelector('EDID')?.textContent || '').trim();
+                    const rec = (str.querySelector('REC')?.textContent || '').trim().toUpperCase();
+                    const source = (str.querySelector('Source')?.textContent || str.querySelector('Dest')?.textContent || '').trim();
+                    storeXmlValue(edid, rec, source);
+                });
+            }
+
+            const existingItemsByEdid = new Map();
+            itemsDb.forEach(item => {
+                if (item.EDID) existingItemsByEdid.set(item.EDID.toLowerCase(), item);
+            });
+
+            // Compare and categorize
+            Object.keys(xmlData).forEach(edid => {
+                // Do not copy short names into long names. Keep itemName and itemNameShort separate.
+                // If only a short name exists in XML, it should update only itemNameShort.
+
+                // Split description and disclaimer
+                let desc = xmlData[edid].rawDesc || '';
+                let disclaimer = '';
+                
+                // Look for double newline or "- " pattern to split
+                const disclaimerMatch = desc.match(/\n\n+|- (.+)/);
+                if (disclaimerMatch) {
+                    const splitIdx = desc.indexOf('\n\n');
+                    if (splitIdx !== -1) {
+                        disclaimer = desc.substring(splitIdx + 2).trim();
+                        desc = desc.substring(0, splitIdx).trim();
+                    } else {
+                        // Try splitting on "- " pattern
+                        const match = desc.match(/(.+?)\n\s*-\s*(.+)/s);
+                        if (match) {
+                            desc = match[1].trim();
+                            disclaimer = match[2].trim().replace(/^-\s*/, '').replace(/\s*-\s*$/, '');
+                        }
+                    }
+                }
+                
+                // Clean up disclaimer by removing leading/trailing dashes and spaces
+                disclaimer = disclaimer.replace(/^\s*-\s*/, '').replace(/\s*-\s*$/, '').trim();
+                
+                const existingItem = existingItemsByEdid.get(edid.toLowerCase());
+                if (existingItem) {
+                    const forceOverwriteExisting = document.getElementById('forceOverwriteExisting').checked;
+
+                    if (xmlData[edid].itemName) {
+                        existingItem.itemName = xmlData[edid].itemName;
+                    }
+                    if (xmlData[edid].itemNameShort) {
+                        existingItem.itemNameShort = xmlData[edid].itemNameShort;
+                    }
+                    if (desc && (forceOverwriteExisting || !existingItem.desc || !existingItem.desc.trim())) {
+                        existingItem.desc = desc;
+                    }
+                    if (disclaimer && (forceOverwriteExisting || !existingItem.disclaimer || !existingItem.disclaimer.trim())) {
+                        existingItem.disclaimer = disclaimer;
+                    }
+
+                    existingEntries.push({
+                        EDID: edid,
+                        itemName: xmlData[edid].itemName || existingItem.itemName || '',
+                        itemNameShort: xmlData[edid].itemNameShort || existingItem.itemNameShort || '',
+                        desc: desc || existingItem.desc || '',
+                        disclaimer: disclaimer || existingItem.disclaimer || ''
+                    });
+                } else {
+                    newEntries.push({
+                        EDID: edid,
+                        itemName: xmlData[edid].itemName || '',
+                        itemNameShort: xmlData[edid].itemNameShort || '',
+                        desc: desc,
+                        disclaimer: disclaimer,
+                        primaryImage: null,
+                        carouselImages: []
+                    });
+                }
+            });
+
+            const updateExistingOnly = document.getElementById('updateExistingOnly').checked;
+            const displayEntries = updateExistingOnly ? existingEntries : newEntries;
+            const missingCount = updateExistingOnly ? 0 : newEntries.length;
+
+            // Update stats
+            document.getElementById('stat-total-db').textContent = itemsDb.length;
+            document.getElementById('stat-total-xml').textContent = Object.keys(xmlData).length;
+            document.getElementById('stat-new').textContent = missingCount;
+            document.getElementById('stat-existing').textContent = existingEntries.length;
+            document.getElementById('stats').style.display = 'grid';
+            document.getElementById('bulkActions').style.display = 'flex';
+            document.getElementById('filterBox').style.display = 'flex';
+
+            document.getElementById('selectAllBtn').style.display = updateExistingOnly ? 'none' : 'inline-block';
+            document.getElementById('deselectAllBtn').style.display = updateExistingOnly ? 'none' : 'inline-block';
+            document.getElementById('addSelectedBtn').style.display = updateExistingOnly ? 'none' : 'inline-block';
+            document.getElementById('downloadMissingBtn').style.display = updateExistingOnly ? 'none' : 'inline-block';
+
+            renderEntries(displayEntries);
+        }
+
+        function renderEntries(entries) {
+            const list = document.getElementById('entriesList');
+            list.innerHTML = '';
+
+            if (!entries || entries.length === 0) {
+                list.innerHTML = '<div style="padding: 20px; text-align: center; color: #999;">No entries found</div>';
+                return;
+            }
+
+            entries.forEach(entry => {
+                const div = document.createElement('div');
+                div.className = 'entry';
+                div.onclick = () => toggleEntry(entry.EDID);
+                div.innerHTML = `
+                    <input type="checkbox" class="entry-checkbox" data-edid="${escapeHtml(entry.EDID)}" checked onclick="event.stopPropagation()">
+                    <div class="entry-info">
+                        <div class="entry-edid">${escapeHtml(entry.EDID)}</div>
+                        <div class="entry-name">${escapeHtml(entry.itemName)}</div>
+                        ${entry.itemNameShort ? `<div class="entry-name">Short: ${escapeHtml(entry.itemNameShort)}</div>` : ''}
+                        <div class="entry-desc">${escapeHtml(entry.desc)}</div>
+                        ${entry.disclaimer ? `<div class="entry-disclaimer">Disclaimer: ${escapeHtml(entry.disclaimer)}</div>` : ''}
+                    </div>
+                    <div class="actions">
+                        <button class="action-btn" onclick="event.stopPropagation(); toggleEntry(this.closest('.entry').querySelector('.entry-checkbox').dataset.edid)">Toggle</button>
+                    </div>
+                `;
+                list.appendChild(div);
+            });
+        }
+
+        function selectAllNew() {
+            document.querySelectorAll('.entry-checkbox').forEach(cb => cb.checked = true);
+        }
+
+        function deselectAll() {
+            document.querySelectorAll('.entry-checkbox').forEach(cb => cb.checked = false);
+        }
+
+        function addSelectedToDB() {
+            const selectedEdids = new Set();
+            document.querySelectorAll('.entry-checkbox:checked').forEach(cb => {
+                const edid = cb.dataset.edid;
+                if (edid) selectedEdids.add(edid);
+            });
+            const selected = newEntries.filter(entry => selectedEdids.has(entry.EDID));
+
+            if (selected.length === 0) {
+                alert('No entries selected');
+                return;
+            }
+
+            itemsDb.push(...selected);
+            alert(`Added ${selected.length} new entries to DB`);
+            
+            // Update stats
+            document.getElementById('stat-total-db').textContent = itemsDb.length;
+            
+            // Remove added entries from display
+            newEntries = newEntries.filter(entry => !selectedEdids.has(entry.EDID));
+            renderEntries(newEntries);
+        }
+
+        function downloadUpdatedDB() {
+            const dataStr = JSON.stringify(itemsDb, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'items-db-updated.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadMissingEntries() {
+            const dataStr = JSON.stringify(newEntries, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'items-db-missing-entries.json';
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function applyFilter() {
+            const searchTerm = document.getElementById('searchFilter').value.toLowerCase();
+            const updateExistingOnly = document.getElementById('updateExistingOnly').checked;
+            const sourceEntries = updateExistingOnly ? existingEntries : newEntries;
+            const filtered = sourceEntries.filter(entry => 
+                entry.EDID.toLowerCase().includes(searchTerm) || 
+                (entry.itemName || '').toLowerCase().includes(searchTerm) || 
+                (entry.itemNameShort || '').toLowerCase().includes(searchTerm)
+            );
+            renderEntries(filtered);
+        }
+
+        function clearFilter() {
+            document.getElementById('searchFilter').value = '';
+            const updateExistingOnly = document.getElementById('updateExistingOnly').checked;
+            renderEntries(updateExistingOnly ? existingEntries : newEntries);
+        }
+
+        function fixEmptyPrimaryImages() {
+            const fixItem = (item) => {
+                if (!item || typeof item !== 'object') return;
+                if (item.primaryImage && typeof item.primaryImage === 'object') {
+                    const imageName = String(item.primaryImage.imageName || '').trim();
+                    const directory = String(item.primaryImage.directory || '').trim();
+                    if (!imageName && !directory) {
+                        item.primaryImage = null;
+                    }
+                }
+            };
+
+            if (Array.isArray(itemsDb)) {
+                itemsDb.forEach(fixItem);
+            }
+            if (Array.isArray(newEntries)) {
+                newEntries.forEach(fixItem);
+            }
+            if (Array.isArray(existingEntries)) {
+                existingEntries.forEach(fixItem);
+            }
+
+            alert('Fixed empty primaryImage fields in the loaded DB and new entries.');
+        }
+
+        function clearFilter() {
+            document.getElementById('searchFilter').value = '';
+            renderEntries(newEntries);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>

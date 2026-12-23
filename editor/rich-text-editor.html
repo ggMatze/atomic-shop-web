@@ -150,7 +150,7 @@
     <button class="rte-btn" onclick="rteApplyFormat('B')">B</button>
     <button class="rte-btn" onclick="rteApplyFormat('U')">U</button>
     <button class="rte-btn" onclick="rteApplyLink()">Link</button>
-    <button class="rte-btn" onclick="rteAddDisclaimers()">Disc</button>
+    <button class="rte-btn" onclick="rteAddDisclaimers()" title="Resolve item and bundle IDs, add database disclaimers, then use image paths as a fallback.">Disc</button>
     <button class="rte-btn" onclick="rteInsertBreak()">\n</button>
     <button class="rte-btn" onclick="rteInsertPara()">\n\n</button>
   </div>
@@ -178,11 +178,16 @@
   let rawTextarea;
   let disclaimersData = [];
 
-  // Load disclaimers from JSON
-  fetch('../data/disclaimers.json')
-    .then(response => response.json())
-    .then(data => { disclaimersData = data; })
-    .catch(err => logDebug('Failed to load disclaimers:', err));
+  const disclaimersLoadPromise = fetch('../data/disclaimers.json')
+    .then(response => {
+      if (!response.ok) throw new Error(`Failed to load disclaimers (${response.status})`);
+      return response.json();
+    })
+    .then(data => { disclaimersData = Array.isArray(data) ? data : []; })
+    .catch(err => {
+      disclaimersData = [];
+      logDebug('Failed to load disclaimers:', err);
+    });
 
   function logDebug(...args) {
     if (RTE_DEBUG) console.debug('[RTE]', ...args);
@@ -294,6 +299,16 @@
     const combined = descCodes + (discCodes ? '\n\n' + discCodes : '');
     return combined;
   }
+
+  window.setBundleNewDisclaimer = function(enabled) {
+    const discDiv = document.getElementById('rte-disclaimer');
+    const note = '[h]*This Bundle contains previously released items, packaged together as "NEW".[/h]';
+    const existing = htmlToCodes(discDiv.innerHTML).replace(/\r\n/g, '\n');
+    let disclaimer = existing.split(note).join('').replace(/\n{3,}/g, '\n\n').trim();
+    if (enabled) disclaimer = [disclaimer, note].filter(Boolean).join('\n\n');
+    discDiv.innerHTML = transformShortTags(disclaimer).replace(/\n/g, '<br>');
+    updateRaw();
+  };
 
   function updateRaw() {
     // If the user is actively editing the raw textarea, do not overwrite their input.
@@ -496,71 +511,104 @@
     });
   }
 
-  function rteAddDisclaimers() {
+  async function rteAddDisclaimers() {
     logDebug('rteAddDisclaimers called');
-    if (disclaimersData.length === 0) {
-      logDebug('Disclaimers not loaded yet');
-      return;
-    }
+    await disclaimersLoadPromise;
 
-    logDebug('disclaimersData loaded:', disclaimersData.length, 'items');
-
-    // Get images from parent
-    let images = [];
+    let editorItem = null;
+    let dbItems = [];
     try {
-      if (window.parent && typeof window.parent.getTempImages === 'function') {
-        images = window.parent.getTempImages();
-        logDebug('Got images from parent:', images.length);
-        images.forEach((img, idx) => {
-          logDebug(`  Image ${idx}: directory=${img.directory}`);
-        });
-      } else {
-        logDebug('getTempImages not available on parent');
+      if (window.parent && typeof window.parent.resolveCurrentEditorItemIds === 'function') {
+        await window.parent.resolveCurrentEditorItemIds();
+      }
+      if (window.parent && typeof window.parent.getCurrentEditorItem === 'function') {
+        editorItem = window.parent.getCurrentEditorItem();
+      }
+      if (window.parent && typeof window.parent.getEditorDatabase === 'function') {
+        dbItems = await window.parent.getEditorDatabase();
       }
     } catch (e) {
-      logDebug('Could not get images from parent:', e);
+      logDebug('Could not load editor item/database context:', e);
     }
 
-    // Get current disclaimer content
     const discDiv = document.getElementById('rte-disclaimer');
-    const currentHtml = discDiv.innerHTML.toLowerCase();
-    logDebug('Current disclaimer HTML:', currentHtml);
+    const normalizeDisclaimer = value => String(value || '')
+      .toLowerCase()
+      .replace(/[-\u2010-\u2015]+/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .replace(/\s+/g, ' ');
+    const existingDisclaimerElement = document.createElement('div');
+    existingDisclaimerElement.innerHTML = discDiv.innerHTML
+      .replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/(?:div|p)>/gi, '\n');
+    const existingDisclaimerText = existingDisclaimerElement.textContent || '';
+    const currentText = normalizeDisclaimer(existingDisclaimerText);
+    const existingDisclaimerLines = existingDisclaimerText
+      .split(/\r?\n/)
+      .map(normalizeDisclaimer)
+      .filter(Boolean);
+    const addedKeys = new Set();
 
-    // Collect applicable disclaimers not already present
     const applicableDisclaimers = [];
-    disclaimersData.forEach(item => {
-      const { paths, disclaimer } = item;
-      const disclaimerLower = disclaimer.toLowerCase();
-      if (currentHtml.includes(disclaimerLower)) {
-        logDebug('Disclaimer already present:', disclaimer);
-        return; // Already present
+    const addDisclaimer = (value, wrapWithDashes = false) => {
+      const disclaimer = String(value || '').trim();
+      const key = normalizeDisclaimer(disclaimer);
+      if (!key || currentText.includes(key)) return;
+      if ([...addedKeys].some(existingKey => existingKey.includes(key))) return;
+
+      for (const existingKey of addedKeys) {
+        if (!key.includes(existingKey)) continue;
+        const existingIndex = applicableDisclaimers.findIndex(entry => normalizeDisclaimer(entry.text) === existingKey);
+        if (existingIndex !== -1) applicableDisclaimers.splice(existingIndex, 1);
+        addedKeys.delete(existingKey);
       }
 
-      // Check if any path matches
-      const hasMatch = images.some(img => {
-        if (!img.directory) {
-          logDebug(`  Checking disclaimer "${disclaimer}": img has no directory`);
-          return false;
-        }
-        const dir = img.directory.toLowerCase();
-        logDebug(`  Checking disclaimer "${disclaimer}": dir=${dir}, paths=${paths.join(',')}`);
-        const matches = paths.some(path => dir.includes('/' + path + '/'));
-        if (matches) {
-          logDebug(`  ✓ Path match found for "${disclaimer}" in dir: ${dir}`);
-        }
-        return matches;
+      addedKeys.add(key);
+      applicableDisclaimers.push({ text: disclaimer, wrapWithDashes });
+    };
+
+    const itemIds = new Set();
+    const addItemIds = item => {
+      [item?.EDID, item?.edid, item?.entmName, item?.entm].forEach(value => {
+        const id = String(value || '').trim().toLowerCase();
+        if (id) itemIds.add(id);
       });
+    };
+    addItemIds(editorItem);
+    if (Array.isArray(editorItem?.dynamicBundleItems)) {
+      editorItem.dynamicBundleItems.forEach(addItemIds);
+    }
 
-      if (hasMatch) {
-        applicableDisclaimers.push(disclaimer);
+    const matchedDbItems = Array.isArray(dbItems) && itemIds.size
+      ? dbItems.filter(dbItem => {
+          const dbIds = [dbItem?.EDID, dbItem?.edid, dbItem?.entmName, dbItem?.entm]
+            .map(value => String(value || '').trim().toLowerCase())
+            .filter(Boolean);
+          return dbIds.some(id => itemIds.has(id));
+        })
+      : [];
+    const matchedImages = matchedDbItems.flatMap(dbItem => [
+      dbItem?.primaryImage,
+      ...(Array.isArray(dbItem?.carouselImages) ? dbItem.carouselImages : [])
+    ]).filter(Boolean);
+
+    disclaimersData.forEach(item => {
+      const paths = Array.isArray(item?.paths) ? item.paths : [];
+      if (Array.isArray(item?.itemIds) && item.itemIds.some(id => itemIds.has(String(id || '').trim().toLowerCase()))) {
+        addDisclaimer(item.disclaimer);
       }
+
+      const hasMatch = matchedImages.some(img => {
+        const dir = String(img?.directory || '').toLowerCase();
+        return !!dir && paths.some(path => dir.includes('/' + String(path).toLowerCase() + '/'));
+      });
+      if (hasMatch) addDisclaimer(item.disclaimer, true);
     });
 
     logDebug('Applicable disclaimers found:', applicableDisclaimers.length);
 
     if (applicableDisclaimers.length === 0) {
-      logDebug('No new applicable disclaimers');
-      // Show brief feedback that button worked but nothing new was added
       const btn = document.querySelector('button[onclick="rteAddDisclaimers()"]');
       if (btn) {
         const originalText = btn.textContent;
@@ -574,12 +622,34 @@
       return;
     }
 
-    // Format disclaimers
-    const disclaimerTexts = applicableDisclaimers.map(text => `- ${text.replace(/\n/g, '<br>')} -`);
-    const disclaimerHtml = disclaimerTexts.join('<br>') + '<br><br>';
+    const emittedLines = new Set(existingDisclaimerLines);
+    const disclaimerTexts = [];
+    applicableDisclaimers.forEach(({ text, wrapWithDashes }) => {
+      const uniqueLines = [];
+      String(text).split(/\r?\n/).forEach(line => {
+        const key = normalizeDisclaimer(line);
+        if (!key) {
+          if (uniqueLines.length && uniqueLines[uniqueLines.length - 1] !== '') uniqueLines.push('');
+          return;
+        }
+        if (emittedLines.has(key)) return;
+        emittedLines.add(key);
+        uniqueLines.push(line.trim());
+      });
+      const uniqueText = uniqueLines.join('\n').trim();
+      if (!uniqueText) return;
 
-    // Prepend to disclaimer div
-    discDiv.innerHTML = disclaimerHtml + discDiv.innerHTML;
+      const escaped = document.createElement('div');
+      escaped.textContent = uniqueText;
+      const formatted = transformShortTags(escaped.innerHTML).replace(/\n/g, '<br>');
+      disclaimerTexts.push(wrapWithDashes ? `- ${formatted} -` : formatted);
+    });
+    const disclaimerHtml = disclaimerTexts.join('<br>');
+    const existingHtml = discDiv.innerHTML;
+    const hasExistingText = Boolean((discDiv.textContent || '').trim());
+    discDiv.innerHTML = hasExistingText
+      ? `${disclaimerHtml}<br>${existingHtml}`
+      : disclaimerHtml;
 
     updateRaw();
   }

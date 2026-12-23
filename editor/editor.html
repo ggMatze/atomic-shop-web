@@ -22,7 +22,8 @@
   </div>
   <div style="display:inline-flex; align-items:center; gap:10px; margin:0.5em 0; flex-wrap:wrap; width:auto;">
     <div class="bundle-list"></div>
-    <button id="resolve-ids-btn" style="padding: 6px 12px; background: #9333ea; color: #fff; border: none; cursor: pointer; border-radius: 3px; flex-shrink: 0;">Resolve Bundle / EDID IDs</button>
+      <button id="resolve-ids-btn" title="IDs are resolved automatically when the file loads. Use this to retry the selected item." style="padding: 6px 12px; background: #9333ea; color: #fff; border: none; cursor: pointer; border-radius: 3px; flex-shrink: 0;">Retry ID Resolution</button>
+      <button id="replace-from-db-btn" type="button" title="Replace names, IDs, images, descriptions, disclaimers, and bundle contents from an exact DB match. Keeps shop IDs, prices, and timers.">Replace from DB</button>
   </div>
   <div id="bundle-details"></div>
   <div class="output"></div>
@@ -84,6 +85,43 @@ function normalizeDir(dir) {
   return d;
 }
 
+function getTabExpiryPreset(pageName, now = new Date()) {
+  const isSalesPage = /\b(?:weekend\s+)?sales?\b/i.test(String(pageName || ''));
+  const isWeeklyPage = /greatest\s+hits/i.test(String(pageName || ''));
+  const usesNextTuesday = isSalesPage || isWeeklyPage;
+  const daysSinceTuesday = (now.getUTCDay() - 2 + 7) % 7;
+  const cycleTuesday = new Date(Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate() - daysSinceTuesday,
+    12, 0, 0, 0
+  ));
+  const threshold = usesNextTuesday
+    ? now.getTime()
+    : cycleTuesday.getTime() + 20 * 24 * 60 * 60 * 1000;
+  const thresholdDate = new Date(threshold);
+  const daysUntilTuesday = (2 - thresholdDate.getUTCDay() + 7) % 7;
+  const expiry = new Date(Date.UTC(
+    thresholdDate.getUTCFullYear(),
+    thresholdDate.getUTCMonth(),
+    thresholdDate.getUTCDate() + daysUntilTuesday,
+    12, 0, 0, 0
+  ));
+
+  if (expiry.getTime() < threshold) {
+    expiry.setUTCDate(expiry.getUTCDate() + 7);
+  }
+
+  return {
+    date: expiry,
+    label: isSalesPage
+      ? 'Sales page: next Tuesday'
+      : isWeeklyPage
+        ? 'Weekly page: next Tuesday'
+        : 'Shop page: Tuesday after 20 days from this week’s reset'
+  };
+}
+
 // Rich-text editor helpers (uses rich-text-editor.html via iframe)
 function getRichTextFrame() {
   return document.getElementById('rte-frame');
@@ -142,6 +180,12 @@ function saveTempImagesToItem() {
   });
 }
 
+function isIsoLtoTimer(value) {
+  return typeof value === 'string'
+    && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(value)
+    && Number.isFinite(Date.parse(value));
+}
+
 // Persist UI fields (timer, type, new/flags) into the previously shown item
 function persistUiToLastItem() {
   if (!lastItem) return;
@@ -162,7 +206,7 @@ function persistUiToLastItem() {
         if (!lastItem.lowPrice) lastItem.lowPrice = {};
         lastItem.lowPrice.ltoTimer = dUtc.toISOString();
       }
-    } else if (lastItem.lowPrice && lastItem.lowPrice.hasOwnProperty('ltoTimer')) {
+    } else if (lastItem.lowPrice && lastItem.lowPrice.hasOwnProperty('ltoTimer') && isIsoLtoTimer(lastItem.lowPrice.ltoTimer)) {
       delete lastItem.lowPrice.ltoTimer;
     }
 
@@ -242,12 +286,14 @@ function showItems() {
   select.addEventListener('change', function() {
     const [pageIdx, itemIdx] = this.value.split(',').map(Number);
     showItemDetails(pageIdx, itemIdx);
+    void resolveSelectedItemIds(storeData.StorePageData.pages[pageIdx].items[itemIdx]);
   });
   listDiv.appendChild(document.createTextNode('Select item: '));
   listDiv.appendChild(select);
   // Show first by default
   const [pageIdx, itemIdx] = select.value.split(',').map(Number);
   showItemDetails(pageIdx, itemIdx);
+  void resolveSelectedItemIds(storeData.StorePageData.pages[pageIdx].items[itemIdx]);
 }
 
 function showItemDetails(pageIdx, itemIdx) {
@@ -313,7 +359,7 @@ function showItemDetails(pageIdx, itemIdx) {
   // Lese ltoTimer aus allen möglichen Feldern
   let ltoRaw = item.lowPrice && item.lowPrice.ltoTimer;
   let ltoDateObj = null;
-  if (typeof ltoRaw === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/.test(ltoRaw)) {
+  if (isIsoLtoTimer(ltoRaw)) {
     ltoDateObj = new Date(ltoRaw);
   }
   // Convert a Date (UTC instant) to a string suitable for <input type="datetime-local"> (local wall-clock)
@@ -409,7 +455,8 @@ function showItemDetails(pageIdx, itemIdx) {
     <div class="field-row full" style="margin-top: 12px;">
       <b>Ablaufzeit (ltoTimer):</b>
       <input type="datetime-local" id="ltotimer-input" value="${localValue}" style="margin-left: 10px;" />
-      <button id="save-ltotimer-btn" style="margin-left: 10px;">Speichern</button>
+      <button id="apply-tab-expiry-preset-btn" type="button" title="Sales pages end next Tuesday; other pages end on the first Tuesday at least 20 days after this week’s Tuesday.">Set expiry from tab</button>
+      <button id="clear-ltotimer-btn" type="button" title="Explicitly remove the stored timer value.">Clear Timer</button>
       <span id="ltotimer-status" style="margin-left:8px;color:#1177bb;"></span>
     </div>
     <div class="editor-row">
@@ -450,12 +497,33 @@ function showItemDetails(pageIdx, itemIdx) {
         </div>
       </div>
     </div>
-    <div><b>Images:</b></div>
+    <div style="display:flex; align-items:center; gap:10px; margin-top:10px;">
+      <b>Images:</b>
+      <button type="button" onclick="removeAllCarouselImages()" title="Remove all carousel images; keeps the primary if one is marked.">Remove Carousel Images</button>
+    </div>
    
     <div class="img-list" id="img-list"></div>
   `;
   renderImages();
   setRichTextContent(item.itemDesc || '');
+
+  const isNewSelect = document.getElementById('is-new-select');
+  if (isNewSelect) {
+    const syncNewDisclaimer = () => {
+      const frame = getRichTextFrame();
+      const setDisclaimer = frame?.contentWindow?.setBundleNewDisclaimer;
+      if (typeof setDisclaimer === 'function') {
+        setDisclaimer(isNewSelect.value === '2');
+      }
+    };
+    isNewSelect.addEventListener('change', syncNewDisclaimer);
+    const rteFrame = getRichTextFrame();
+    if (rteFrame?.contentWindow?.setBundleNewDisclaimer) {
+      syncNewDisclaimer();
+    } else if (rteFrame) {
+      rteFrame.addEventListener('load', syncNewDisclaimer, { once: true });
+    }
+  }
 
   // Attach search input event listener now that the HTML is rendered
   const searchInput = document.getElementById('db-image-search');
@@ -510,24 +578,12 @@ function showItemDetails(pageIdx, itemIdx) {
     saveAllToDbBtn.onclick = () => saveAllEditedItemsToDatabase();
   }
   const resolveIdsBtn = document.getElementById('resolve-ids-btn');
-  const resolveIdsStatus = document.getElementById('resolve-ids-status');
   if (resolveIdsBtn) {
-    resolveIdsBtn.onclick = async () => {
-      resolveIdsBtn.disabled = true;
-      if (resolveIdsStatus) resolveIdsStatus.textContent = 'Resolving IDs…';
-      if (!Array.isArray(dbImageData)) await loadImageDatabase();
-      const result = await resolveItemIds(item);
-      if (resolveIdsStatus) resolveIdsStatus.textContent = result.message;
-      resolveIdsBtn.disabled = false;
-      showItemDetails(pageIdx, itemIdx);
-      setTimeout(() => {
-        const bundleSelect = document.querySelector('.bundle-list select');
-        if (bundleSelect) {
-          bundleSelect.focus();
-          bundleSelect.selectedIndex = bundleSelect.selectedIndex;
-        }
-      }, 0);
-    };
+    resolveIdsBtn.onclick = () => { void resolveSelectedItemIds(item); };
+  }
+  const replaceFromDbBtn = document.getElementById('replace-from-db-btn');
+  if (replaceFromDbBtn) {
+    replaceFromDbBtn.onclick = () => { void replaceItemFromDatabase(item, pageIdx, itemIdx); };
   }
   if (undoLoadBtn) {
     undoLoadBtn.onclick = () => undoLoadFromDB();
@@ -688,6 +744,10 @@ function showItemDetails(pageIdx, itemIdx) {
   // --- TIMER EVENTS ---
   const ltotimerInput = document.getElementById('ltotimer-input');
   const relSpan = document.getElementById('ltotimer-rel');
+  const ltoTimerStatus = document.getElementById('ltotimer-status');
+  if (ltoTimerStatus && ltoRaw != null && ltoRaw !== 0 && !isIsoLtoTimer(ltoRaw)) {
+    ltoTimerStatus.textContent = `Stored timer value (${String(ltoRaw)}) is not a UTC date and will be preserved.`;
+  }
   // Helper: convert a local Date instance (constructed from datetime-local input) to the canonical UTC ISO string
   function convertLocalToUtcIso(localDate) {
     // We treat the datetime-local input as UTC instant, so localDate is already in UTC.
@@ -695,7 +755,15 @@ function showItemDetails(pageIdx, itemIdx) {
     return new Date(localDate.getTime()).toISOString();
   }
 
+  let lastLtoDate = ltotimerInput.value.split('T')[0] || '';
+
   ltotimerInput.addEventListener('input', () => {
+    const currentLtoDate = ltotimerInput.value.split('T')[0] || '';
+    if (currentLtoDate && currentLtoDate !== lastLtoDate) {
+      ltotimerInput.value = `${currentLtoDate}T12:00`;
+    }
+    lastLtoDate = currentLtoDate;
+
     const dLocal = parseLocalDatetimeLocalValue(ltotimerInput.value);
     if (!dLocal) return;
     const iso = convertLocalToUtcIso(dLocal);
@@ -706,7 +774,36 @@ function showItemDetails(pageIdx, itemIdx) {
     const localEl = document.getElementById('ltotimer-saved-local');
     if (isoEl) isoEl.textContent = iso;
     if (localEl) localEl.textContent = new Date(iso).toLocaleString();
+    if (!item.lowPrice) item.lowPrice = {};
+    item.lowPrice.ltoTimer = iso;
+    if (ltoTimerStatus) ltoTimerStatus.textContent = 'Saved automatically';
   });
+
+  const expiryPresetButton = document.getElementById('apply-tab-expiry-preset-btn');
+  if (expiryPresetButton) {
+    expiryPresetButton.onclick = () => {
+      const pageName = storeData?.StorePageData?.pages?.[pageIdx]?.name || '';
+      const preset = getTabExpiryPreset(pageName);
+      ltotimerInput.value = toDatetimeLocalValue(preset.date);
+      ltotimerInput.dispatchEvent(new Event('input', { bubbles: true }));
+      const status = document.getElementById('ltotimer-status');
+      if (status) status.textContent = `${preset.label}: ${preset.date.toISOString()}`;
+    };
+  }
+
+  document.getElementById('clear-ltotimer-btn').onclick = function() {
+    if (!item.lowPrice || !item.lowPrice.hasOwnProperty('ltoTimer')) return;
+    if (!confirm('Clear the stored LTO timer value?')) return;
+
+    delete item.lowPrice.ltoTimer;
+    ltotimerInput.value = '';
+    lastLtoDate = '';
+    if (relSpan) relSpan.textContent = '';
+    document.getElementById('ltotimer-tzlabel').textContent = '';
+    document.getElementById('ltotimer-saved-iso').textContent = '';
+    document.getElementById('ltotimer-saved-local').textContent = '';
+    if (ltoTimerStatus) ltoTimerStatus.textContent = 'Timer cleared';
+  };
 
   if (window._ltotimerInterval) clearInterval(window._ltotimerInterval);
   window._ltotimerInterval = setInterval(() => {
@@ -721,79 +818,6 @@ function showItemDetails(pageIdx, itemIdx) {
     if (isoEl) isoEl.textContent = iso;
     if (localEl) localEl.textContent = new Date(iso).toLocaleString();
   }, 1000);
-
-  document.getElementById('save-ltotimer-btn').onclick = function() {
-    // Persist current UI state (including description) before saving timer/flags
-    persistUiToLastItem();
-    const val = document.getElementById('ltotimer-input').value;
-    if (!val) {
-      if (item.lowPrice && item.lowPrice.hasOwnProperty('ltoTimer')) delete item.lowPrice.ltoTimer;
-      const tzLabelEl = document.getElementById('ltotimer-tzlabel');
-      const isoEl = document.getElementById('ltotimer-saved-iso');
-      const localEl = document.getElementById('ltotimer-saved-local');
-      if (relSpan) relSpan.textContent = '';
-      if (tzLabelEl) tzLabelEl.textContent = '';
-      if (isoEl) isoEl.textContent = '';
-      if (localEl) localEl.textContent = '';
-      document.getElementById('ltotimer-status').textContent = "Gelöscht!";
-      setTimeout(() => document.getElementById('ltotimer-status').textContent = '', 1500);
-      try {
-        saveTempImagesToItem();
-      } catch (e) { /* ignore */ }
-      try {
-        showItemDetails(pageIdx, itemIdx);
-      } catch (e) { /* ignore */ }
-      return;
-    }
-    const dLocal = parseLocalDatetimeLocalValue(val);
-    if (dLocal && !isNaN(dLocal.getTime())) {
-      // Convert local Date to UTC ISO for storage
-      const iso = convertLocalToUtcIso(dLocal);
-      if (!item.lowPrice) item.lowPrice = {};
-      item.lowPrice.ltoTimer = iso;
-      // save ltoType from the select (1/none/2)
-      const ltotypeVal = document.getElementById('lto-type-select').value;
-      if (ltotypeVal === 'none' || ltotypeVal === '') {
-        if (item.lowPrice && item.lowPrice.hasOwnProperty('ltoType')) delete item.lowPrice.ltoType;
-      } else if (ltotypeVal === '1') {
-        item.lowPrice.ltoType = 1;
-      } else if (ltotypeVal === '2') {
-        item.lowPrice.ltoType = 2;
-      }
-      // save isNew from dropdown (1/2/none)
-      const isNewVal = document.getElementById('is-new-select').value;
-      if (isNewVal === 'none' || isNewVal === '') {
-        if (item.hasOwnProperty('isNew')) delete item.isNew;
-      } else if (isNewVal === '1') {
-        item.isNew = 1;
-      } else if (isNewVal === '2') {
-        item.isNew = 2;
-      }
-      // save 1st and clown checkboxes
-      item.isZeus = document.getElementById('is-1st').checked;
-      item.isClown = document.getElementById('is-clown').checked;
-      document.getElementById('ltotimer-status').textContent = "Gespeichert!";
-      setTimeout(() => document.getElementById('ltotimer-status').textContent = '', 1500);
-      // Update relative display
-      if (relSpan) relSpan.textContent = getRelativeTimeString(iso);
-      const tzLabelEl = document.getElementById('ltotimer-tzlabel');
-      if (tzLabelEl) tzLabelEl.textContent = getTZLabel(new Date(iso));
-      const isoEl = document.getElementById('ltotimer-saved-iso');
-      const localEl = document.getElementById('ltotimer-saved-local');
-      if (isoEl) isoEl.textContent = iso;
-      if (localEl) localEl.textContent = new Date(iso).toLocaleString();
-      // Persist any image edits to the item and re-render details so saved
-      // values become visible in the UI without requiring a full page reload.
-      try {
-        saveTempImagesToItem();
-      } catch (e) { /* ignore */ }
-      try {
-        showItemDetails(pageIdx, itemIdx);
-      } catch (e) { /* ignore */ }
-    } else {
-      document.getElementById('ltotimer-status').textContent = "Ungültiges Datum!";
-    }
-  };
 
   function isDateInDST(date) {
     if (!date || !(date instanceof Date)) return false;
@@ -1006,6 +1030,16 @@ window.removeImage = function(idx) {
   if (typeof idx !== 'number') idx = Number(idx);
   if (!isFinite(idx)) return;
   tempImages.splice(idx, 1);
+  renderImages();
+};
+
+window.removeAllCarouselImages = function() {
+  const carouselCount = tempImages.filter(image => !image._isPrimary).length;
+  if (!carouselCount) return;
+
+  tempImages = tempImages.filter(image => image._isPrimary).slice(0, 1);
+  if (tempImages.length) setPrimaryImage(0);
+  saveTempImagesToItem();
   renderImages();
 };
 
@@ -1462,6 +1496,125 @@ async function resolveItemIds(item) {
   return { message: parts.join(', ') };
 }
 
+let selectedIdResolutionRun = 0;
+async function resolveSelectedItemIds(item) {
+  if (!item) return { message: 'No item selected.' };
+
+  const run = ++selectedIdResolutionRun;
+  const retryButton = document.getElementById('resolve-ids-btn');
+  const status = document.getElementById('resolve-ids-status');
+  if (retryButton) retryButton.disabled = true;
+  if (status) status.textContent = 'Resolving IDs for selected item...';
+
+  try {
+    const result = await resolveItemIds(item);
+    if (run === selectedIdResolutionRun && currentItem === item && status) status.textContent = result.message;
+    return result;
+  } catch (error) {
+    console.error('Selected item ID resolution failed:', error);
+    if (run === selectedIdResolutionRun && currentItem === item && status) status.textContent = 'ID resolution failed. Check items-db.json and retry.';
+    return { message: 'ID resolution failed.' };
+  } finally {
+    if (run === selectedIdResolutionRun && retryButton) retryButton.disabled = false;
+  }
+}
+
+function findExactDatabaseEntry(item) {
+  if (!Array.isArray(dbImageData)) return null;
+
+  const idCandidates = [item?.EDID, item?.edid, item?.entmName, item?.entm]
+    .map(value => String(value || '').trim().toLowerCase())
+    .filter(Boolean);
+  const idMatches = dbImageData.filter(entry =>
+    [entry?.EDID, entry?.edid, entry?.entmName, entry?.entm]
+      .some(value => idCandidates.includes(String(value || '').trim().toLowerCase()))
+  );
+
+  const name = normalizeSearchString(item?.itemName);
+  const shortName = normalizeSearchString(item?.itemNameShort);
+  if (!name && !shortName) return idMatches.length === 1 ? idMatches[0] : null;
+
+  const nameMatches = dbImageData.filter(entry =>
+    [entry?.itemName, entry?.itemNameShort]
+      .some(value => {
+        const normalized = normalizeSearchString(value);
+        return normalized && (normalized === name || normalized === shortName);
+      })
+  );
+  if (nameMatches.length === 1) return nameMatches[0];
+
+  const exactNameMatches = nameMatches.filter(entry => normalizeSearchString(entry.itemName) === name);
+  if (exactNameMatches.length === 1) return exactNameMatches[0];
+
+  const isBundle = isBundleLikeDbItem(item);
+  const preferredMatches = nameMatches.filter(entry => isBundleLikeDbItem(entry) === isBundle);
+  if (preferredMatches.length === 1) return preferredMatches[0];
+  if (nameMatches.length) return null;
+
+  return idMatches.length === 1 ? idMatches[0] : null;
+}
+
+async function replaceItemFromDatabase(item, pageIdx, itemIdx) {
+  const replaceButton = document.getElementById('replace-from-db-btn');
+  if (!item) return;
+  if (replaceButton) replaceButton.disabled = true;
+
+  try {
+    if (!Array.isArray(dbImageData)) await loadImageDatabase();
+    if (currentItem !== item) return;
+
+    const dbEntry = findExactDatabaseEntry(item);
+    const status = document.getElementById('resolve-ids-status');
+    if (!dbEntry) {
+      if (status) status.textContent = 'No unique exact DB match; item was not changed.';
+      return;
+    }
+
+    persistUiToLastItem();
+    saveTempImagesToItem();
+
+    item.itemName = dbEntry.itemName || item.itemName;
+    item.itemNameShort = dbEntry.itemNameShort || dbEntry.itemName || item.itemNameShort;
+    const dbId = dbEntry.EDID || dbEntry.edid || dbEntry.entmName || dbEntry.entm;
+    if (dbId) item.EDID = dbId;
+    item._dbEDID = dbId || item._dbEDID;
+
+    const originalDescription = String(dbEntry.desc || '').trim();
+    const originalDisclaimer = String(dbEntry.disclaimer || '').trim();
+    const customDescription = String(dbEntry.customdesc || '').trim();
+    const customDisclaimer = String(dbEntry.customdisclaimer || '').trim();
+    const description = customDescription || originalDescription;
+    const disclaimer = customDisclaimer || originalDisclaimer;
+    item.itemDesc = [description, disclaimer].filter(Boolean).join('\n\n');
+    item._dbOriginalDesc = originalDescription;
+    item._dbOriginalDisclaimer = originalDisclaimer;
+
+    if (Object.prototype.hasOwnProperty.call(dbEntry, 'primaryImage')) {
+      item.primaryImage = dbEntry.primaryImage ? { ...dbEntry.primaryImage } : null;
+    }
+    if (Object.prototype.hasOwnProperty.call(dbEntry, 'carouselImages')) {
+      item.carouselImages = Array.isArray(dbEntry.carouselImages)
+        ? dbEntry.carouselImages.map(image => ({ ...image }))
+        : [];
+    }
+    if (Array.isArray(dbEntry.dynamicBundleItems)) {
+      item.dynamicBundleItems = dbEntry.dynamicBundleItems.map(entry => ({ ...entry }));
+    }
+
+    lastItem = null;
+    showItemDetails(pageIdx, itemIdx);
+    const idResult = await resolveSelectedItemIds(item);
+    const updatedStatus = document.getElementById('resolve-ids-status');
+    if (updatedStatus) updatedStatus.textContent = `Replaced from DB: ${dbEntry.EDID || dbEntry.itemName}. ${idResult.message}`;
+  } catch (error) {
+    console.error('Failed to replace item from DB:', error);
+    const status = document.getElementById('resolve-ids-status');
+    if (status) status.textContent = 'DB replacement failed; item was not fully updated.';
+  } finally {
+    if (replaceButton) replaceButton.disabled = false;
+  }
+}
+
 window.selectDbImage = function(idx) {
   selectedDbImageIndex = idx;
   
@@ -1634,6 +1787,16 @@ document.getElementById('jsonfile').addEventListener('change', function(e) {
 
 // Expose tempImages to iframe
 window.getTempImages = () => tempImages;
+window.getCurrentEditorItem = () => currentItem;
+window.getEditorDatabase = async () => {
+  if (!Array.isArray(dbImageData)) await loadImageDatabase();
+  return Array.isArray(dbImageData) ? dbImageData : [];
+};
+window.resolveCurrentEditorItemIds = async () => {
+  if (!currentItem) return { message: 'No item selected.' };
+  if (!Array.isArray(dbImageData)) await loadImageDatabase();
+  return resolveItemIds(currentItem);
+};
 
 // Reload page from disk
 document.getElementById('reload-disk').addEventListener('click', function() {

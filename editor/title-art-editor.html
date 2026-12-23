@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Title Image Editor</title>
+  <style>
+    @font-face {
+      font-family: "LTC Caslon Pro Bold";
+      src: url("LTCCaslonPro-Bold.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: "Faraco Hand";
+      src: url("Faraco_Hand.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+    }
+    :root {
+      color-scheme: dark;
+      font-family: "Berlin Sans FB", sans-serif;
+      color: #f3f1e8;
+      background: #171b1b;
+      --panel: #222827;
+      --line: #46514e;
+      --accent: #d7b76b;
+      --muted: #a7b0aa;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    button, input, select { font: inherit; }
+    .app { display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); min-height: 100vh; }
+    .controls { padding: 24px; background: var(--panel); border-right: 1px solid var(--line); }
+    h1 { margin: 0 0 6px; font-size: 22px; font-weight: 400; }
+    .intro { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
+    .field { display: grid; gap: 8px; margin: 20px 0; }
+    .field label { color: #d8d8ca; font-size: 13px; }
+    input[type="text"], select {
+      width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 3px;
+      padding: 8px 10px; color: #f2f1e8; background: #171c1b;
+    }
+    .small-note, .status { color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .preview-area { display: grid; grid-template-rows: 1fr auto; min-width: 0; padding: 24px; }
+    .preview-wrap {
+      display: grid; place-items: center; min-height: 320px; overflow: auto;
+      background-color: #1c2221;
+      background-image: linear-gradient(45deg, #242b29 25%, transparent 25%), linear-gradient(-45deg, #242b29 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #242b29 75%), linear-gradient(-45deg, transparent 75%, #242b29 75%);
+      background-size: 24px 24px; background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    canvas { display: block; max-width: 100%; max-height: calc(100vh - 130px); width: auto; height: auto; }
+    .export-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; }
+    .export-button {
+      min-height: 40px; min-width: 150px; padding: 0 16px; border: 1px solid var(--accent);
+      border-radius: 3px; color: #171b1b; background: var(--accent); font-weight: 700; cursor: pointer;
+    }
+    .export-button:disabled { opacity: .45; cursor: not-allowed; }
+    .status.error { color: #ff9a89; }
+    @media (max-width: 700px) {
+      .app { grid-template-columns: 1fr; }
+      .controls { border-right: 0; border-bottom: 1px solid var(--line); }
+      .preview-area { min-height: 55vh; padding: 14px; }
+      .preview-wrap { min-height: 260px; }
+      canvas { max-height: 60vh; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <aside class="controls">
+      <h1>Title Image Editor</h1>
+      <p class="intro">Choose a template, enter the title, and export a WebP.</p>
+
+      <div class="field">
+        <label for="template">Template</label>
+        <select id="template">
+          <option value="camp-prefix">Camp title: Prefix</option>
+          <option value="camp-suffix">Camp title: Suffix</option>
+          <option value="player-prefix">Player title: Prefix</option>
+          <option value="player-suffix">Player title: Suffix</option>
+          <option value="player-prefix-suffix">Player title: Prefix + Suffix</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="title-text">Title text</label>
+        <input id="title-text" type="text" placeholder="Your title" maxlength="50" autocomplete="off">
+      </div>
+    </aside>
+
+    <section class="preview-area" aria-label="Artwork preview">
+      <div class="preview-wrap">
+        <canvas id="preview" width="512" height="512" aria-label="Title artwork preview"></canvas>
+      </div>
+      <div class="export-row">
+        <div id="status" class="status" role="status">Loading template...</div>
+        <button id="export" class="export-button" type="button" disabled>Download WebP</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const templates = {
+      'camp-prefix': { image: 'camptitles_prefix.webp', family: 'LTC Caslon Pro Bold', weight: '400', color: '#E9E5C7', size: 50, x: 258, y: 288, letterSpacing: 0, shadowColor: '#5B4234' },
+      'camp-suffix': { image: 'camptitles_suffix.webp', family: 'LTC Caslon Pro Bold', weight: '400', color: '#E9E5C7', size: 49, x: 256, y: 287, letterSpacing: 0, shadowColor: '#5B4234' },
+      'player-prefix': { image: 'playertitles_prefix.webp', family: 'Faraco Hand', weight: '400', color: '#000000', size: 61, x: 256, y: 293, letterSpacing: 0 },
+      'player-suffix': { image: 'playertitles_suffix.webp', family: 'Faraco Hand', weight: '400', color: '#000000', size: 66, x: 253, y: 293, letterSpacing: -2.75 },
+      'player-prefix-suffix': { image: 'playertitles_prefix_suffix.webp', family: 'Faraco Hand', weight: '400', color: '#000000', size: 61, x: 256, y: 293, letterSpacing: 0 },
+    };
+    const canvas = document.getElementById('preview');
+    const context = canvas.getContext('2d');
+    const templateSelect = document.getElementById('template');
+    const titleText = document.getElementById('title-text');
+    const status = document.getElementById('status');
+    const exportButton = document.getElementById('export');
+    let activeTemplate = null;
+    let activeImage = null;
+
+    function setStatus(message, isError = false) {
+      status.textContent = message;
+      status.classList.toggle('error', isError);
+    }
+
+    function render() {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      if (!activeImage || !activeTemplate) return;
+
+      context.drawImage(activeImage, 0, 0, canvas.width, canvas.height);
+
+      const scale = canvas.width / 512;
+      const maxWidth = canvas.width * 0.76;
+      const text = titleText.value.trim();
+      const fontSize = activeTemplate.size * scale;
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.fillStyle = activeTemplate.color;
+      context.shadowColor = activeTemplate.shadowColor || 'transparent';
+      context.shadowBlur = 0;
+      context.shadowOffsetX = activeTemplate.shadowColor ? scale : 0;
+      context.shadowOffsetY = activeTemplate.shadowColor ? scale : 0;
+      context.letterSpacing = `${activeTemplate.letterSpacing * scale}px`;
+      context.font = `${activeTemplate.weight} ${fontSize}px "${activeTemplate.family}"`;
+      context.fillText(text, activeTemplate.x * scale, activeTemplate.y * scale, maxWidth);
+      exportButton.disabled = false;
+    }
+
+    function loadTemplate() {
+      const template = templates[templateSelect.value];
+      activeTemplate = template;
+      activeImage = null;
+      exportButton.disabled = true;
+      setStatus('Loading template...');
+      const image = new Image();
+      image.onload = async () => {
+        activeImage = image;
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        await document.fonts.load(`${template.weight} ${template.size}px "${template.family}"`);
+        render();
+        setStatus(`${image.naturalWidth} × ${image.naturalHeight}`);
+      };
+      image.onerror = () => setStatus(`Could not load ${template.image}.`, true);
+      image.src = new URL(template.image, window.location.href).href;
+    }
+
+    templateSelect.addEventListener('change', loadTemplate);
+    titleText.addEventListener('input', render);
+    exportButton.addEventListener('click', () => {
+      if (!activeImage) return;
+      canvas.toBlob((blob) => {
+        if (!blob) {
+          setStatus('WebP export failed in this browser.', true);
+          return;
+        }
+        const safeTitle = titleText.value.trim().replace(/[^a-z0-9]/gi, '').toLowerCase() || 'title';
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        const templateName = activeTemplate.image.replace(/\.webp$/i, '');
+        link.download = `dev_atx_${templateName}_${safeTitle}.webp`;
+        link.click();
+        URL.revokeObjectURL(link.href);
+        setStatus(`Exported ${canvas.width} × ${canvas.height} WebP.`);
+      }, 'image/webp');
+    });
+
+    loadTemplate();
+  </script>
+</body>
+</html>

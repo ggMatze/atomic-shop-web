@@ -69,7 +69,11 @@
       if (!obj || typeof obj !== "object") return undefined;
       const result = {};
       Object.keys(obj).forEach(key => {
-        if (allowedImageKeys.includes(key)) result[key] = obj[key];
+        if (allowedImageKeys.includes(key)) {
+          result[key] = key === "imageName" && typeof obj[key] === "string"
+            ? obj[key].replace(/\.dds$/i, ".webp")
+            : obj[key];
+        }
       });
       return result;
     }

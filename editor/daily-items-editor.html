@@ -52,7 +52,7 @@
       <div style="flex: 1;">
         <h3>DB Search</h3>
         <label>Search query</label>
-        <input id="db-search-input" placeholder="Search item name, EDID or description" style="width: 100%; margin-bottom: 8px;" />
+        <input id="db-search-input" placeholder="Search item name, EDID, or description" style="width: 100%; margin-bottom: 8px;" />
         <div class="list-box" id="db-search-results" style="height: 300px;"></div>
       </div>
     </div>
@@ -67,11 +67,11 @@
         </div>
         <div id="details-content" class="collapsible-content open">
           <div class="fields-grid">
-            <div hidden class="field-row">
-              <label hidden>Item ID:</label>
+            <div class="field-row">
+              <label>Item ID:</label>
               <input type="number" id="itemID" />
             </div>
-            <div hidden class="field-row">
+            <div class="field-row">
               <label>Replace ID:</label>
               <input type="number" id="replaceItemID" />
             </div>
@@ -357,6 +357,7 @@ async function resolveItemIds(item) {
   let bundleResolvedCount = 0;
   let bundleUnmatchedCount = 0;
   let nonBundleResolved = 0;
+  let nonBundleUnmatched = 0;
 
   if (Array.isArray(item.dynamicBundleItems)) {
     item.dynamicBundleItems.forEach(entry => {
@@ -365,8 +366,9 @@ async function resolveItemIds(item) {
 
       const name = entry.szItemName || entry.itemName || entry.name || '';
       const matched = findDbEntryForText(name);
-      if (matched) {
-        entry.entmName = matched.EDID || matched.entmName || matched.edid;
+      const resolvedId = matched && (matched.EDID || matched.entmName || matched.edid);
+      if (resolvedId) {
+        entry.entmName = resolvedId;
         bundleResolvedCount += 1;
       } else {
         bundleUnmatchedCount += 1;
@@ -377,12 +379,12 @@ async function resolveItemIds(item) {
   if (!Array.isArray(item.dynamicBundleItems) || item.dynamicBundleItems.length === 0) {
     const nameCandidate = item.itemName || item.itemNameShort || item.szItemName || item.name || '';
     const matched = findDbEntryForText(nameCandidate);
-    if (matched) {
-      const resolvedId = matched.EDID || matched.entmName || matched.edid;
-      if (resolvedId && !item.EDID && !item.edid) {
-        item.EDID = resolvedId;
-        nonBundleResolved += 1;
-      }
+    const resolvedId = matched && (matched.EDID || matched.entmName || matched.edid);
+    if (resolvedId && !item.EDID && !item.edid) {
+      item.EDID = resolvedId;
+      nonBundleResolved += 1;
+    } else if (!resolvedId && nameCandidate) {
+      nonBundleUnmatched += 1;
     }
   }
 
@@ -390,8 +392,13 @@ async function resolveItemIds(item) {
   if (bundleResolvedCount) parts.push(`resolved ${bundleResolvedCount} bundle IDs`);
   if (nonBundleResolved) parts.push(`set ${nonBundleResolved} item EDID`);
   if (bundleUnmatchedCount) parts.push(`${bundleUnmatchedCount} bundle names unmatched`);
-  if (!parts.length) parts.push('No IDs resolved');
-  return { message: parts.join(', ') };
+  if (nonBundleUnmatched) parts.push(`${nonBundleUnmatched} item names unmatched`);
+  if (!parts.length) parts.push('No IDs needed resolving');
+  return {
+    message: parts.join(', '),
+    resolved: bundleResolvedCount + nonBundleResolved,
+    unmatched: bundleUnmatchedCount + nonBundleUnmatched
+  };
 }
 
 function searchDbItems() {
@@ -450,7 +457,7 @@ function renderDbSearchResults(results) {
   });
 }
 
-function addDbItemToCurrentWeek() {
+async function addDbItemToCurrentWeek() {
   if (!currentWeek || !dailyData.DailySalesByWeek[currentWeek]) {
     showStatus('Select a week first.', 'error');
     return;
@@ -472,6 +479,7 @@ function addDbItemToCurrentWeek() {
     itemID: generateRandomItemID(),
     replaceItemID: 0,
     isZeus: false,
+    ...(dbItem.EDID ? { EDID: dbItem.EDID } : {}),
     itemName: itemName,
     itemNameShort: itemName,
     itemDesc: combineDbDescription(dbItem),
@@ -487,16 +495,20 @@ function addDbItemToCurrentWeek() {
     carouselImages: Array.isArray(dbItem.carouselImages) ? dbItem.carouselImages.map(img => ({
       directory: normalizeDir(img.directory || ''),
       imageName: String(img.imageName || '').toLowerCase()
-    })) : []
+    })) : [],
+    ...(Array.isArray(dbItem.dynamicBundleItems) ? {
+      dynamicBundleItems: dbItem.dynamicBundleItems.map(bundleItem => ({ ...bundleItem }))
+    } : {})
   };
   items.push(item);
+  const resolution = await resolveItemIds(item);
   currentItemIdx = items.length - 1;
   showItemsList();
   selectItem(currentItemIdx);
-  showStatus('Added "' + itemName + '" from DB to current week.');
+  showStatus(`Added "${itemName}" from DB to current week. ${resolution.message}.`);
 }
 
-function replaceCurrentItemWithSelectedDbItem() {
+async function replaceCurrentItemWithSelectedDbItem() {
   if (!currentWeek || !dailyData.DailySalesByWeek[currentWeek]) {
     showStatus('Select a week first.', 'error');
     return;
@@ -530,6 +542,7 @@ function replaceCurrentItemWithSelectedDbItem() {
     itemID: existing.itemID || generateRandomItemID(),
     replaceItemID: existing.replaceItemID || 0,
     isZeus: existing.isZeus || false,
+    ...(dbItem.EDID ? { EDID: dbItem.EDID } : {}),
     itemName: itemName,
     itemNameShort: itemName,
     itemDesc: combineDbDescription(dbItem),
@@ -545,12 +558,16 @@ function replaceCurrentItemWithSelectedDbItem() {
     carouselImages: Array.isArray(dbItem.carouselImages) ? dbItem.carouselImages.map(img => ({
       directory: normalizeDir(img.directory || ''),
       imageName: String(img.imageName || '').toLowerCase()
-    })) : []
+    })) : [],
+    ...(Array.isArray(dbItem.dynamicBundleItems) ? {
+      dynamicBundleItems: dbItem.dynamicBundleItems.map(bundleItem => ({ ...bundleItem }))
+    } : {})
   };
   items[currentItemIdx] = replacement;
+  const resolution = await resolveItemIds(replacement);
   showItemsList();
   selectItem(currentItemIdx);
-  showStatus('Replaced current item with "' + itemName + '" from DB.');
+  showStatus(`Replaced current item with "${itemName}" from DB. ${resolution.message}.`);
 }
 
 function combineDbDescription(dbItem) {
@@ -989,14 +1006,20 @@ function saveTempImagesToItem() {
   });
 }
 
-function saveItem() {
+async function saveItem() {
   if (currentItemIdx === null || !currentWeek) {showStatus('No item selected', 'error'); return;}
   saveTempImagesToItem();
   const items = dailyData.DailySalesByWeek[currentWeek];
   const item = items[currentItemIdx];
   
-  item.itemID = parseInt(document.getElementById('itemID').value) || item.itemID;
-  item.replaceItemID = parseInt(document.getElementById('replaceItemID').value) || item.replaceItemID;
+  const itemIDValue = document.getElementById('itemID').value.trim();
+  const replaceItemIDValue = document.getElementById('replaceItemID').value.trim();
+  if (itemIDValue !== '' && Number.isFinite(Number(itemIDValue))) {
+    item.itemID = Number(itemIDValue);
+  }
+  if (replaceItemIDValue !== '' && Number.isFinite(Number(replaceItemIDValue))) {
+    item.replaceItemID = Number(replaceItemIDValue);
+  }
   item.itemName = document.getElementById('itemName').value;
   item.itemNameShort = document.getElementById('itemNameShort').value;
   item.itemDesc = getRichTextContent();
@@ -1015,9 +1038,10 @@ function saveItem() {
   item.lowPrice.isLto = !!ltoTimer;
   
   item.isZeus = document.getElementById('isZeus').checked;
+  const resolution = await resolveItemIds(item);
   
   showItemsList();
-  showStatus('Item saved', 'success');
+  showStatus(`Item saved. ${resolution.message}.`);
 }
 
 window.addNewItem = function() {
@@ -1078,8 +1102,17 @@ function reorderDailyItemsEdid(data) {
   reordered.DailySalesByWeek = {};
 
   Object.keys(data.DailySalesByWeek).forEach(week => {
+    const weekNumber = week.match(/^Week(\d+)$/);
     const items = Array.isArray(data.DailySalesByWeek[week])
-      ? data.DailySalesByWeek[week].map(item => moveEDIDAfterItemID(item))
+      ? data.DailySalesByWeek[week].map((item, index) => {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) return item;
+        const normalizedItem = { ...item };
+        if (weekNumber) {
+          normalizedItem.itemID = Number(weekNumber[1]) * 100 + index + 1;
+          normalizedItem.replaceItemID = 101;
+        }
+        return moveEDIDAfterItemID(normalizedItem);
+      })
       : data.DailySalesByWeek[week];
     reordered.DailySalesByWeek[week] = items;
   });
@@ -1087,8 +1120,27 @@ function reorderDailyItemsEdid(data) {
   return reordered;
 }
 
-window.exportJson = function() {
+window.exportJson = async function() {
   saveTempImagesToItem();
+  if (!dailyData) {
+    showStatus('Load dailyitems.json before exporting.', 'error');
+    return;
+  }
+  if (!Array.isArray(dbItems) || !dbItems.length) {
+    await loadDbData();
+  }
+  const resolutionItems = [];
+  Object.values(dailyData.DailySalesByWeek || {}).forEach(items => {
+    if (Array.isArray(items)) resolutionItems.push(...items);
+  });
+  if (Array.isArray(dailyData.DailyReplacements)) {
+    resolutionItems.push(...dailyData.DailyReplacements);
+  }
+  const results = Array.isArray(dbItems) && dbItems.length
+    ? await Promise.all(resolutionItems.map(item => resolveItemIds(item)))
+    : [];
+  const resolvedCount = results.reduce((total, result) => total + (result.resolved || 0), 0);
+  const unmatchedCount = results.reduce((total, result) => total + (result.unmatched || 0), 0);
   const normalized = reorderDailyItemsEdid(dailyData);
   const json = JSON.stringify(normalized, null, 2);
   const blob = new Blob([json], { type: 'application/json' });
@@ -1098,7 +1150,13 @@ window.exportJson = function() {
   a.download = 'dailyitems.json';
   a.click();
   URL.revokeObjectURL(url);
-  showStatus('JSON exported', 'success');
+  const resolutionSummary = !dbItems.length
+    ? '; could not resolve IDs because items-db.json is unavailable'
+    : resolvedCount
+    ? `; resolved ${resolvedCount} IDs`
+    : '; no missing IDs resolved';
+  const unresolvedSummary = unmatchedCount ? `; ${unmatchedCount} names unmatched` : '';
+  showStatus(`JSON exported${resolutionSummary}${unresolvedSummary}`, unmatchedCount || !dbItems.length ? 'info' : 'success');
 };
 
 document.getElementById('jsonfile').addEventListener('change', (e) => {
