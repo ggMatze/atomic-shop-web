@@ -620,6 +620,7 @@
 
   function updatePanelPositions() {
     const togglePanel = document.getElementById('owned-db-toggle-panel');
+    
     const panel = document.getElementById('owned-db-panel');
     const bulkPanel = document.getElementById('owned-db-bulk-panel');
     const toggleRect = togglePanel ? togglePanel.getBoundingClientRect() : { bottom: 10 };
@@ -793,6 +794,7 @@
     const togglePanel = document.createElement('div');
     togglePanel.id = 'owned-db-toggle-panel';
     togglePanel.className = 'menu-right owned-db-panel';
+    togglePanel.title = 'Open/close item tracking management panel';
     togglePanel.style.top = '20px';
     const buttonText = ownedControlsVisible ? 'item tracking ⛛' : 'item tracking ⛛';
     togglePanel.innerHTML = `

@@ -2729,7 +2729,7 @@ html, body {
   position: fixed;
   box-sizing: border-box;
   isolation: isolate;
-  padding: 15px 30px 27px;
+  padding: 15px 26px 27px 34px;
   border: none;
   background: transparent;
   color: var(--tooltip-ink);
@@ -2750,6 +2750,22 @@ html, body {
   overflow-wrap: anywhere;
   filter: none;
   z-index: 10001;
+}
+
+.tooltip.tooltip-below {
+  --tooltip-shape: polygon(0 calc(10% + 8px), calc(50% - 18px) calc(5% + 10px), 50% 5%, calc(50% + 18px) calc(5% + 10px), 100% 10px, 95% calc(100% - 10px), 62% calc(98.06% - 9.612px), 38% calc(96.65% - 9.33px), 10% calc(95% - 9px));
+  --tooltip-shadow-shape: polygon(1px calc(10% + 10px), calc(50% - 18px) calc(5% + 10px), calc(50% + 1px) calc(5% + 0.55px), calc(50% + 18px) calc(5% + 10px), 100% 10px, 95% calc(100% - 10px), 62% calc(98.06% - 9.612px), 44% calc(96.65% - 9.33px), 10% calc(95% - 9px));
+  padding: 19px 26px 23px 34px;
+}
+
+.tooltip.tooltip-multiline {
+  padding-left: 34px;
+  padding-right: 26px;
+}
+
+.tooltip.tooltip-below::before,
+.tooltip.tooltip-below::after {
+  inset: -10px 0 0;
 }
 
 .tooltip::before,
@@ -2782,7 +2798,16 @@ html, body {
 @media (max-width: 768px) {
   .tooltip {
     font-size: 0.75em;
-    padding: 16px 42px 28px;
+    padding: 16px 26px 28px 34px;
+  }
+
+  .tooltip.tooltip-below {
+    padding: 20px 26px 24px 34px;
+  }
+
+  .tooltip.tooltip-multiline {
+    padding-left: 30px;
+    padding-right: 22px;
   }
 }
 

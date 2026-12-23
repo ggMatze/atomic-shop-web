@@ -41,6 +41,48 @@ const validCategories = new Set([
 
 const CURRENT_SHOP_CATEGORY = 'Currently in Shop';
 const currentShopEdids = new Set();
+const categoryTooltipTexts = {
+    [CURRENT_SHOP_CATEGORY]: 'Items currently available in the Atomic Shop, including daily offers',
+    'Owned': 'Items you have marked as owned',
+    'Favorites/Wished': 'Items you have marked as favorites or wished for',
+    'Support Item List': 'Items that can be requested for purchase through Bethesdas Support ticket system',
+    'Appalachian Outlaws': 'Items from the April 2025 mini-season',
+    'Marvelous Fishing Excursion': 'Items from the August 2025 mini-season',
+    'Night at the Morgue': 'Items from the October 2025 mini-season',
+    'Weapons Expert Extraordinaire': 'Items from the April 2026 mini-season',
+    'Sunset Stranger': 'Items from the December 2025 mini-season',
+    'Love Hurts': 'Items from the February 2026 mini-season',
+    'Sock Hop': 'Items from the July 2026 mini-season',
+
+    'Season 1': '2020 - The Legendary Run',
+    'Season 2': '2020 - Armor Ace and the Power Patrol',
+    'Season 3': '2020-2021 - The Scribe of Avalon',
+    'Season 4': '2021 - Armor Ace and the Power Patrol in Cold Steel',
+    'Season 5': '2021 - Escape from the 42nd Century',
+    'Season 6': '2021 - The Unstoppables! vs the Diabolicals',
+    'Season 7': '2021-2022 - Zorbo\'s Revenge',
+    'Season 8': '2022 - A Better Life Underground',
+    'Season 9': '2022 - Heart of Steel: A Dread Island Tale',
+    'Season 10': "2022 - Red Rocket 'Across America' Presents: The City of Steel",
+    'Season 11': '2022-2023 - Nuka-World',
+    'Season 12': '2023 - Rip Daring and the Cryptid Hunt',
+    'Season 13': '2023 - Shoot for the Stars',
+    'Season 14': '2023 - Fight for Freedom',
+    'Season 15': '2023-2024 - The Big Score',
+    'Season 16': '2024 - Duel with the Devil',
+    'Season 17': '2024 - Pioneer Scouts: Skyline Valley',
+    'Season 18': '2024 - Milepost Zero: Country Road',
+    'Season 19': '2024-2025 - Gleaming Depths: The Scientific Forge',
+    'Season 20': '2025 - Glow of the Ghoul',
+    'Season 21': '2025 - Gone Fission',
+    'Season 22': '2025 - Appalachian Modern Living',
+    'Season 23': '2025-2026 - Blood x Rust',
+    'Season 24': '2026 - Cryptids from Beyond the Cosmos',
+    'Season 25': '2026 - Appalachia Under Siege',
+    'Season 26': '2026 - Beware the Blood Moon',
+    'Season 27': "2026-2027 - You're S.P.E.C.I.A.L.",
+    
+};
 
 function normalizeEdidValue(value) {
     return String(value || '').trim().toLowerCase();
@@ -105,9 +147,9 @@ const filterGroups = {
     'Apparel': ['Outfits', 'Headwear', 'Underarmor', 'Armor','PipBoy', 'Flairs', 'Backpack'],
     'Player Appearance': ['Hairstyle', 'Tattoos', 'Facepaint'],
     'Photo Mode': [ 'Frames', 'Pose', 'Vanity Lights'],
-    'Seasons': ['Season 1', 'Season 2', 'Season 3', 'Season 4', 'Season 5', 'Season 6', 'Season 7', 'Season 8', 'Season 9', 'Season 10', 'Season 11', 'Season 12', 'Season 13', 'Season 14', 'Season 15', 'Season 16', 'Season 17', 'Season 18', 'Season 19', 'Season 20', 'Season 21', 'Season 22', 'Season 23', 'Season 24', 'Season 25', 'Season 26'],
+    'Seasons': ['Season 1', 'Season 2', 'Season 3', 'Season 4', 'Season 5', 'Season 6', 'Season 7', 'Season 8', 'Season 9', 'Season 10', 'Season 11', 'Season 12', 'Season 13', 'Season 14', 'Season 15', 'Season 16', 'Season 17', 'Season 18', 'Season 19', 'Season 20', 'Season 21', 'Season 22', 'Season 23', 'Season 24', 'Season 25', 'Season 26', 'Season 27'],
     'Mini Seasons': ['Appalachian Outlaws', 'Marvelous Fishing Excursion', 'Night at the Morgue', 'Weapons Expert Extraordinaire', 'Sunset Stranger', 'Love Hurts', 'Sock Hop' ],
-    'Other': ['Player Icons', 'Titles', 'Emotes', 'Bundles', 'Sets', '\u200BCut Content','Misc','Bobbers', 'Support Item List','P2W', 'No Image', 'Currently in Shop'],
+    'Other': ['World Pets','Player Icons', 'Titles', 'Emotes', 'Bundles', 'Sets', '\u200BCut Content','Misc','Bobbers', 'Support Item List','P2W', 'No Image', 'Currently in Shop'],
     'My Items': ['Owned', 'Favorites/Wished'],
 };
 
@@ -339,6 +381,7 @@ function getItemCategories(item) {
         'Foundations': ['_foundation_'],
         'Floors': ['_floor_'],
         'Utility': ['_camp_utility_'],
+        'World Pets': ['worldpets_'],
         'P2W': ['SCORE_COEN_','atx_entm_bndl_fallout_1st_weekly_consumable_bundle'],
         'Beds': ['_bed_'],
         'Misc': ['_account_'],
@@ -378,6 +421,8 @@ function getItemCategories(item) {
         'Season 24': ['score_s24_'],
         'Season 25': ['score_s25_'],
         'Season 26': ['score_s26_'],
+        'Season 27': ['score_s27_'],
+        
 
         'Appalachian Outlaws': ['_appalachianoutlaws_'],
         'Marvelous Fishing Excursion': ['_mmmfe_'],
@@ -718,6 +763,9 @@ function populateFilters() {
         
         categories.forEach(cat => {
             const label = document.createElement('label');
+            if (categoryTooltipTexts[cat]) {
+                label.title = categoryTooltipTexts[cat];
+            }
             
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';

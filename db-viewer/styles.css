@@ -95,6 +95,22 @@ header {
     min-height: 80px; /* ensure space for panel */
 }
 
+header h1 {
+    font-family: 'Berlin Sans FB', sans-serif;
+    text-transform: uppercase;
+    margin: 0;
+    font-size: 28px;
+    color: #ffd350;
+    text-shadow: 2px 2px 0px #080808;
+}
+
+header #subtitle {
+    font-family: 'Cabin', sans-serif;
+    font-size: 16px;
+    color: #fdde82d8;
+    margin-top: 5px;
+}
+
 #go-ufas {
     position: sticky!important;
     top: 10px;

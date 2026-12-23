@@ -155,7 +155,20 @@ class TooltipSystem {
     }
 
     tooltip.className = 'tooltip';
+  tooltip.style.width = '';
     tooltip.textContent = data.text;
+    const textRange = document.createRange();
+    textRange.selectNodeContents(tooltip);
+    const lineHeight = parseFloat(getComputedStyle(tooltip).lineHeight);
+    const isMultiline = textRange.getBoundingClientRect().height > lineHeight * 1.5;
+    tooltip.classList.toggle('tooltip-multiline', isMultiline);
+    if (isMultiline) {
+      const lineWidths = Array.from(textRange.getClientRects(), (rect) => rect.width);
+      const widestLine = Math.max(...lineWidths);
+      const styles = getComputedStyle(tooltip);
+      const horizontalPadding = parseFloat(styles.paddingLeft) + parseFloat(styles.paddingRight);
+      tooltip.style.width = Math.ceil(widestLine + horizontalPadding) + 'px';
+    }
     tooltip.classList.add('tooltip-visible');
     this.activeTooltipNode = tooltip;
 
@@ -186,6 +199,7 @@ class TooltipSystem {
       const spaceBelow = window.innerHeight - rect.bottom - margin;
       const placeBelow = spaceAbove < tooltipRect.height + gap
         && (spaceBelow >= tooltipRect.height + gap || spaceBelow > spaceAbove);
+      tooltip.classList.toggle('tooltip-below', placeBelow);
       const maxTop = Math.max(margin, window.innerHeight - tooltipRect.height - margin);
       const desiredTop = placeBelow
         ? rect.bottom + gap

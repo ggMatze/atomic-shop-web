@@ -45,7 +45,8 @@
     <button id="scrollTopBtn" onclick="scrollToTop()">&nbsp;</button>
     <div class="container">
         <header>
-            <h1>⚛ Atomic Shop DB Browser</h1>
+            <h1>⚛ Atomic Shop Database</h1>
+            <span id="subtitle">Browse entire catalog of the atomic shop</span>
             
             <div class="search-box">
                 
@@ -60,7 +61,7 @@
                     >
                     <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" style="display: none;">✕</button>
                 </div>
-                <button id="filter-toggle">Filters ▼</button>
+                <button id="filter-toggle" title="Show / hide filter categories">Filters ▼</button>
             </div>
             <div id="filter-panel" class="filter-panel hidden">
                 <!-- Checkboxes will be populated here -->
@@ -159,6 +160,7 @@
         </div>
     </div>
 
+    <script src="/src/tooltip-system.js"></script>
     <script src="owned-db.js"></script>
     <script src="script.js"></script>
 </body>
