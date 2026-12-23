@@ -310,8 +310,8 @@ async function initTabs() {
 
   // support three-state isNew: true/1 = NEW, 2 = newish (different styling)
   let newLabel = '';
-  if (item?.isNew === 1 || item?.isNew === true) newLabel = '<span class="new-label" title="This item is new to the shop.">NEW</span>';
-  else if (item?.isNew === 2) newLabel = '<span class="newish-label"  title="First time this item is for purchase in this configuration.">NEW<a class="asterisk">*</a></span>';
+  if (item?.isNew === 1 || item?.isNew === true) newLabel = '<span class="new-label" title="This item is new to the shop">NEW</span>';
+  else if (item?.isNew === 2) newLabel = '<span class="newish-label"  title="New Bundle containing old items">NEW<a class="asterisk">*</a></span>';
 
     // For preview pages (options.useEndTime === true) show a date-range label.
     // For normal tabs show a limited-time timer if the item has an LTO.
@@ -625,7 +625,6 @@ async function initTabs() {
   // Handle tab from URL (prefer slug/id, fallback to numeric index for legacy links)
   const urlParams = new URLSearchParams(window.location.search);
   let tabParam = urlParams.get('tab');
-  const itemParam = urlParams.get('item');
 
   let targetTab = tabs[0];
   if (tabParam) {
@@ -662,19 +661,6 @@ async function initTabs() {
     }
   } else {
     renderTab(Number(ti));
-  }
-
-  // If item param present open overlay after small delay
-  if (itemParam) {
-    setTimeout(() => {
-      const tiles = document.querySelectorAll('.shop-tile');
-      for (let tile of tiles) {
-        const dataItemAttr = tile.getAttribute('data-item');
-        if (!dataItemAttr) continue;
-        const data = JSON.parse(dataItemAttr.replace(/&apos;/g, "'"));
-        if (String(data.itemID) === itemParam) { tile.click(); break; }
-      }
-    }, 300);
   }
 
   // Ensure tab key handlers (A/D) are initialized
@@ -737,6 +723,79 @@ function initTabKeyHandlers() {
 if (typeof window !== 'undefined') {
   window.__tabs = window.__tabs || {};
   window.__tabs.initTabKeyHandlers = initTabKeyHandlers;
+}
+
+function initTabSelectionIndicator() {
+  if (typeof document === 'undefined') return;
+  const tabNavScroll = document.querySelector('.tab-nav-scroll');
+  if (!tabNavScroll) return;
+
+  const arrow = document.createElement('div');
+  Object.assign(arrow.style, {
+    position: 'fixed',
+    width: '0',
+    height: '0',
+    borderLeft: '30px solid transparent',
+    borderRight: '30px solid transparent',
+    borderTop: '16px solid #ffd454',
+    zIndex: '100',
+    pointerEvents: 'none',
+    display: 'none',
+    transform: 'translateX(-50%)',
+  });
+  document.body.appendChild(arrow);
+
+  let rafId = null;
+  const refreshArrow = () => {
+    rafId = null;
+    const activeTab = tabNavScroll.querySelector('.tab.active');
+    if (!activeTab) {
+      arrow.style.display = 'none';
+      return;
+    }
+    const tabRect = activeTab.getBoundingClientRect();
+    const containerRect = tabNavScroll.getBoundingClientRect();
+    const tabCenter = tabRect.left + tabRect.width / 2;
+    const isCenterVisible = tabCenter > containerRect.left && tabCenter < containerRect.right;
+    if (!isCenterVisible) {
+      arrow.style.display = 'none';
+      return;
+    }
+    arrow.style.left = `${tabCenter}px`;
+    arrow.style.top = `${tabRect.bottom + 0}px`;
+    arrow.style.display = '';
+  };
+
+  const scheduleRefreshArrow = () => {
+    if (rafId !== null) cancelAnimationFrame(rafId);
+    arrow.style.display = 'none';
+    rafId = requestAnimationFrame(refreshArrow);
+  };
+
+  const observer = new MutationObserver(mutations => {
+    if (mutations.some(m => m.type === 'attributes' && m.attributeName === 'class')) {
+      scheduleRefreshArrow();
+    }
+  });
+
+  observer.observe(tabNavScroll, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ['class'],
+  });
+
+  tabNavScroll.addEventListener('scroll', scheduleRefreshArrow, { passive: true });
+  window.addEventListener('resize', scheduleRefreshArrow);
+  window.addEventListener('scroll', scheduleRefreshArrow, { passive: true });
+  refreshArrow();
+}
+
+if (typeof window !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTabSelectionIndicator);
+  } else {
+    initTabSelectionIndicator();
+  }
 }
 
   function renderCustomDailyTab() {

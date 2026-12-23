@@ -39,6 +39,7 @@
   <script src="src/legacyStoreSwitcher.js" defer></script>
   <script src="src/weekFilter.js" defer></script>
   <script src="src/owned-tracker.js" defer></script>
+  <script src="src/tooltip-system.js" defer></script>
   <script src="script.js" defer></script>
   <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e451e84f629042549e5be8aeaa49db00"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
@@ -81,8 +82,8 @@
     <input type="range" id="volume-slider" min="0" max="1" step="0.005" value="0.2">
   </div>
 
-  <div class="week-filter-controls" id="week-filter-controls" style="display: none;">
-    <div class="week-filter-box">
+  <div class="week-filter-controls" id="week-filter-controls" style="display: none;" >
+    <div class="week-filter-box" >
       <label class="week-filter-title">Show Weeks:</label>
       <div class="week-checkboxes" id="week-checkboxes-container"></div>
     </div>
@@ -90,7 +91,7 @@
 </div>
 
 <div class="menu-right">
-      <div class="currency-selector">
+      <div class="currency-selector" title="Select your preferred currency for prices">
 <label for="currency-select">💵&#xFE0E;</label>
 <select id="currency-select">
   <option value="usd">US Dollar $</option>
@@ -112,13 +113,13 @@
   <option value="atoms">Atoms ⚛</option>
 </select>
 </div>
-<div class="information-box" title="Updates to the site can take several hours,depending on the amount of changes to the shop.">
+<div class="information-box" title="Updates to the site can take several hours,depending on the amount of changes to the shop">
   <div class="info-item">
     <span class="info-label">last updated:<br>
     <span id="last-updated"></span><br>    <small id="last-updated-iso" style="display:none; opacity:.7; font-size:0.85em;"></small>  </span>
   </div>
 </div>
-<div class="information-box2" title="Next scheduled update for the website (Tuesday).">
+<div class="information-box2" title="Next scheduled update for the user-friendly Atomic Shop">
   <div class="info-item">
     <span class="info-label">Next update:<br>
     <span id="last-updated"></span><br>

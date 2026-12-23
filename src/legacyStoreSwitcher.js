@@ -263,9 +263,10 @@ async function createLegacyDropdown() {
 
   const wrapper = document.createElement("div");
   wrapper.className = "legacy-store-selector";
+  wrapper.title = "travel back in time to view old shop data"; // <-- moved here
 
   wrapper.innerHTML = `
-    <label></label>
+    <label for="legacy-data-select"></label>
     <select id="legacy-data-select">
       <option value="">Now / Live</option>
     </select>
