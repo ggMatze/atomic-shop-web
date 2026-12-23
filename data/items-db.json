@@ -994,23 +994,27 @@
     "highPriceOriginal": 1500,
     "dynamicBundleItems": [
       {
-        "szItemName": "Raider Snowman"
+        "szItemName": "Raider Snowman",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_RaiderSnowman"
       },
       {
-        "szItemName": "Christmas Radstags"
+        "szItemName": "Christmas Radstags",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_XmasRadstag"
       },
       {
-        "szItemName": "Tree of Spoils"
+        "szItemName": "Tree of Spoils",
+        "entmName": "ATX_ENTM_CAMP_Collector_TreeOfSpoils"
       },
       {
-        "szItemName": "\"Krampus\" Player Title Suffix"
+        "szItemName": "\"Krampus\" Player Title Suffix",
+        "entmName": "ATX_ENTM_PlayerTitles_Suffix_Krampus"
       },
       {
-        "szItemName": "Christmas Raider Cages"
+        "szItemName": "Christmas Raider Cages",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_XmasCages"
       }
     ]
   },
-  
   {
     "EDID": "ATX_ENTM_BNDL_ROBCO_CHRISTMAS_BUNDLE",
     "desc": "Happy holidays from your friends at RobCo.",
@@ -1026,16 +1030,20 @@
     "highPriceOriginal": 1500,
     "dynamicBundleItems": [
       {
-        "szItemName": "RobCo Mall Santa"
+        "szItemName": "RobCo Mall Santa",
+        "entmName": "ATX_ENTM_CAMP_Collector_MallSanta"
       },
       {
-        "szItemName": "Christmas Presents"
+        "szItemName": "Christmas Presents",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_XmasPresents"
       },
       {
-        "szItemName": "Candy Cane Velvet Ropes"
+        "szItemName": "Candy Cane Velvet Ropes",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_VelvetRopes"
       },
       {
-        "szItemName": "\"Festive\" C.A.M.P. Title Prefix"
+        "szItemName": "\"Festive\" C.A.M.P. Title Prefix",
+        "entmName": "ATX_ENTM_CAMPTitles_Prefix_Festive"
       }
     ]
   },
@@ -15192,13 +15200,16 @@
     "highPriceOriginal": 800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Raider Waster Underarmor"
+        "szItemName": "Raider Waster Underarmor",
+        "entmName": "ATX_ENTM_Apparel_Underarmor_Raider_Waster"
       },
       {
-        "szItemName": "Waster Eyepiece"
+        "szItemName": "Waster Eyepiece",
+        "entmName": "ATX_ENTM_Apparel_Headwear_Raider_Waster"
       },
       {
-        "szItemName": "Raider Waster Outfit"
+        "szItemName": "Raider Waster Outfit",
+        "entmName": "ATX_ENTM_Apparel_Outfit_Raider_Waster"
       }
     ]
   },
@@ -17113,7 +17124,7 @@
       "directory": "/textures/atx/storefront/player/weaponmodel/"
     },
     "carouselImages": [],
-    "itemName": "Cold Shoulder",
+    "itemName": "Cold Shoulder Crafting",
     "highPriceOriginal": 700,
     "itemNameShort": "Cold Shoulder"
   },
@@ -22163,7 +22174,7 @@
     },
     "carouselImages": [],
     "highPriceOriginal": 500,
-    "itemName": "Black Knight Paint",
+    "itemName": "Black Knight Paint (Gatling Gun)",
     "itemNameShort": "Black Knight Paint"
   },
   {
@@ -55510,7 +55521,7 @@
     },
     "carouselImages": [],
     "itemName": "Nuka-Launcher Crafting",
-    "itemNameShort": "Nuka-Launcher Crafting"
+    "itemNameShort": "Nuka-Launcher"
   },
   {
     "EDID": "ATX_ENTM_CAMP_FloorDecor_Rug_Runner_Stars",
@@ -62725,7 +62736,7 @@
       "directory": "/textures/atx/storefront/player/weaponmodel/"
     },
     "carouselImages": [],
-    "itemName": "Cremator",
+    "itemName": "Cremator Crafting",
     "itemNameShort": "Cremator"
   },
   {
@@ -72336,7 +72347,7 @@
       "directory": "/textures/atx/storefront/player/weaponmodel/"
     },
     "carouselImages": [],
-    "itemName": "Dom Pedro",
+    "itemName": "Dom Pedro Crafting",
     "itemNameShort": "Dom Pedro"
   },
   {
@@ -73849,7 +73860,7 @@
       "directory": "/textures/atx/storefront/player/weaponmodel/"
     },
     "carouselImages": [],
-    "itemName": "Circuit Breaker",
+    "itemName": "Circuit Breaker Crafting",
     "itemNameShort": "Circuit Breaker"
   },
   {
@@ -77969,7 +77980,7 @@
     "carouselImages": [],
     "itemName": "Auto Axe Crafting",
     "highPriceOriginal": 700,
-    "itemNameShort": "Auto Axe Crafting"
+    "itemNameShort": "Auto Axe"
   },
   {
     "EDID": "ATX_ENTM_CAMP_Machinery_Workbench_PowerArmor_TheRack",
@@ -81675,7 +81686,7 @@
       "directory": "/textures/atx/storefront/player/weaponmodel/"
     },
     "carouselImages": [],
-    "itemName": "Ice Breaker",
+    "itemName": "Ice Breaker Crafting",
     "itemNameShort": "Ice Breaker"
   },
   {
@@ -82990,7 +83001,7 @@
       "directory": "/textures/atx/storefront/player/weaponmodel/"
     },
     "carouselImages": [],
-    "itemName": "Tesla Cannon",
+    "itemName": "Tesla Cannon Crafting",
     "itemNameShort": "Tesla Cannon"
   },
   {
@@ -87889,13 +87900,16 @@
         "entmName": "ATX_ENTM_Apparel_Outfit_TheQuack"
       },
       {
-        "szItemName": "The Quack Mask"
+        "szItemName": "The Quack Mask",
+        "entmName": "ATX_ENTM_Apparel_Headwear_TheQuack"
       },
       {
-        "szItemName": "Angry Fist Shake"
+        "szItemName": "Angry Fist Shake",
+        "entmName": "ATX_ENTM_Emotes_Angry_Fistshake"
       },
       {
-        "szItemName": "The Quack Outfit"
+        "szItemName": "The Quack Outfit",
+        "entmName": "ATX_ENTM_Apparel_Outfit_TheQuack"
       }
     ],
     "carouselImages": [
@@ -96087,10 +96101,12 @@
         "entmName": "ATX_ENTM_CAMP_FloorDecor_HolidayVillage_PeopleSet"
       },
       {
-        "szItemName": "Frosty Holiday Village House"
+        "szItemName": "Frosty Holiday Village House",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_HolidayVillage_HouseBlue"
       },
       {
-        "szItemName": "Everglean Christmas Tree"
+        "szItemName": "Everglean Christmas Tree",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_EvergleanChristmasTree"
       }
     ],
     "carouselImages": [
@@ -104635,7 +104651,8 @@
         "entmName": "ATX_ENTM_Apparel_Headwear_EnclaveSignalmanAlternate"
       },
       {
-        "szItemName": "Enclave Data Center"
+        "szItemName": "Enclave Data Center",
+        "entmName": "ATX_ENTM_CAMP_Collector_EnclaveDataCenter"
       }
     ],
     "carouselImages": [
@@ -111545,7 +111562,8 @@
         "entmName": "ATX_ENTM_CAMP_Lights_FloorLamps_RustedBrazier"
       },
       {
-        "szItemName": "\"Rusty\" Player Title Prefix"
+        "szItemName": "\"Rusty\" Player Title Prefix",
+        "entmName": "ATX_ENTM_PlayerTitles_Prefix_Rusty"
       }
     ]
   },
@@ -113428,7 +113446,7 @@
         "entmName": "ATX_F1_ENTM_SurvivalTent_Skin_AbandonedShack"
       },
       {
-        "szItemName": "Alien Statis Chamber",
+        "szItemName": "Alien Stasis Chamber",
         "entmName": "atx_f1_entm_camp_bed_alienstasischamber"
       },
       {
@@ -113889,7 +113907,8 @@
         "entmName": "ATX_F1_ENTM_SurvivalTent_Skin_AbandonedShack"
       },
       {
-        "szItemName": "Alien Statis Chamber"
+        "szItemName": "Alien Stasis Chamber",
+        "entmName": "atx_f1_entm_camp_bed_alienstasischamber"
       },
       {
         "szItemName": "Abstract Painting",
@@ -120342,7 +120361,8 @@
         "entmName": "SCORE_S15_ENTM_Weapons_CircuitBreaker"
       },
       {
-        "szItemName": "Cold Shoulder Crafting"
+        "szItemName": "Cold Shoulder Crafting",
+        "entmName": "score_s12_entm_weapons_coldshoulder"
       },
       {
         "szItemName": "Cremator",
@@ -120353,7 +120373,8 @@
         "entmName": "SCORE_S10_ENTM_Weapons_AutoAxe"
       },
       {
-        "szItemName": "Nuka-Launcher"
+        "szItemName": "Nuka-Launcher",
+        "entmName": "score_s11_entm_weapons_nukalauncher"
       }
     ]
   },
@@ -120612,7 +120633,8 @@
         "entmName": "ATX_ENTM_CAMP_WallDecor_WVGothicPainting"
       },
       {
-        "szItemName": "Black Knight Paint (Gatling Gun)"
+        "szItemName": "Black Knight Paint (Gatling Gun)",
+        "entmName": "atx_entm_skin_weaponskin_gatlinggun_blackknight"
       },
       {
         "szItemName": "Spider Webs Suite",
@@ -121677,7 +121699,8 @@
         "entmName": "ATX_Upgrade2018_Tricen_ENTM_Apparel_Headwear_VaultBoy_Tricen"
       },
       {
-        "szItemName": "Patriotic Paint (The Fixer)"
+        "szItemName": "Patriotic Paint (The Fixer)",
+        "entmName": "atx_entm_skin_weaponskin_combatrifle_thefixer_patriotic"
       },
       {
         "szItemName": "Patriotic Uncle Sam Outfit",
@@ -122124,16 +122147,20 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Lykoi Cat"
+        "szItemName": "Lykoi Cat",
+        "entmName": "SCORE_S23_ENTM_CAMP_CAMPPets_Lykoi"
       },
       {
-        "szItemName": "Bombay Cat"
+        "szItemName": "Bombay Cat",
+        "entmName": "SCORE_S19_ENTM_CAMP_CAMPPets_Cat_BlackCat"
       },
       {
-        "szItemName": "Rusty Nails Collar (Cat)"
+        "szItemName": "Rusty Nails Collar (Cat)",
+        "entmName": "SCORE_S23_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarNailsCat"
       },
       {
-        "szItemName": "Skeletal Scratching Post"
+        "szItemName": "Skeletal Scratching Post",
+        "entmName": "SCORE_S23_ENTM_CAMP_CAMPPets_IdleFurniture_ScratchingPost_Skeletal"
       }
     ]
   },
@@ -122152,16 +122179,20 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Sable Shepherd"
+        "szItemName": "Sable Shepherd",
+        "entmName": "SCORE_S22_ENTM_CAMP_CAMPPets_Dog_Sable"
       },
       {
-        "szItemName": "Rusty Nails Collar (Dog)"
+        "szItemName": "Rusty Nails Collar (Dog)",
+        "entmName": "SCORE_S23_ENTM_Apparel_CAMPPets_Dog_Neckwear_CollarNailsDog"
       },
       {
-        "szItemName": "Dog Leaf Pile"
+        "szItemName": "Dog Leaf Pile",
+        "entmName": "SCORE_S19_ENTM_CAMP_CAMPPets_IdleFurniture_DogLeafPile"
       },
       {
-        "szItemName": "White Shepherd"
+        "szItemName": "White Shepherd",
+        "entmName": "SCORE_S19_ENTM_CAMP_CAMPPets_Dog_WhiteGermanShepherd"
       }
     ]
   },
@@ -122180,16 +122211,20 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Gruyere"
+        "szItemName": "Gruyere",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_Radhog_Gruyere"
       },
       {
-        "szItemName": "Radhog"
+        "szItemName": "Radhog",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_RadHog_Standard"
       },
       {
-        "szItemName": "Edelweiss Nose Ring (Radhog)"
+        "szItemName": "Edelweiss Nose Ring (Radhog)",
+        "entmName": "ATX_ENTM_Apparel_CAMPPets_Radhog_Headwear_Edelweiss_NoseRing"
       },
       {
-        "szItemName": "Feeding Trough"
+        "szItemName": "Feeding Trough",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_RadHog_FeedingTrough"
       }
     ]
   },
@@ -122208,22 +122243,28 @@
     "highPriceOriginal": 1200,
     "dynamicBundleItems": [
       {
-        "szItemName": "Black Skull Military Beret"
+        "szItemName": "Black Skull Military Beret",
+        "entmName": "ATX_ENTM_Apparel_Headwear_Beret_BlackSkull"
       },
       {
-        "szItemName": "Tactical Ops Underarmor"
+        "szItemName": "Tactical Ops Underarmor",
+        "entmName": "atx_entm_apparel_underarmor_tacticalops"
       },
       {
-        "szItemName": "Black Shovel Backpack"
+        "szItemName": "Black Shovel Backpack",
+        "entmName": "ATX_ENTM_Skin_Backpack_Shovel_Black"
       },
       {
-        "szItemName": "Black Paint"
+        "szItemName": "Black Paint",
+        "entmName": "ATX_ENTM_Skin_PipBoySkin_Black"
       },
       {
-        "szItemName": "Matte Black Paint (Handmade Rifle)"
+        "szItemName": "Matte Black Paint (Handmade Rifle)",
+        "entmName": "ATX_ENTM_Skin_WeaponSkin_HandmadeGun_MatteBlack"
       },
       {
-        "szItemName": "Tactical Combat Dagger (Combat Knife Skin)"
+        "szItemName": "Tactical Combat Dagger (Combat Knife Skin)",
+        "entmName": "ATX_ENTM_Skin_WeaponModel_Knife_Dagger_Tactical"
       }
     ]
   },
@@ -122242,22 +122283,28 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Red Turret Pack"
+        "szItemName": "Red Turret Pack",
+        "entmName": "ATX_ENTM_CAMP_Defense_Turret_Red"
       },
       {
-        "szItemName": "Concrete Hedgehog"
+        "szItemName": "Concrete Hedgehog",
+        "entmName": "ATX_ENTM_CAMP_Defense_Hedgehog"
       },
       {
-        "szItemName": "Camo Turret Set"
+        "szItemName": "Camo Turret Set",
+        "entmName": "ATX_ENTM_CAMP_Defense_Turret_Camo"
       },
       {
-        "szItemName": "Concrete Dragon's Tooth"
+        "szItemName": "Concrete Dragon's Tooth",
+        "entmName": "ATX_ENTM_CAMP_Defense_DragonsTooth"
       },
       {
-        "szItemName": "Communist Bunker"
+        "szItemName": "Communist Bunker",
+        "entmName": "ATX_ENTM_CAMP_Structure_CommunistBunker"
       },
       {
-        "szItemName": "The Stronghold"
+        "szItemName": "The Stronghold",
+        "entmName": "ATX_ENTM_CAMP_Structure_TheStronghold"
       }
     ]
   },
@@ -122293,16 +122340,20 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Mountain Base Shelter"
+        "szItemName": "Mountain Base Shelter",
+        "entmName": "ATX_Shelters_ENTM_ShelterEntrance_MountainBase"
       },
       {
-        "szItemName": "Army Barricade"
+        "szItemName": "Army Barricade",
+        "entmName": "ATX_ENTM_CAMP_Defense_Fence_ArmyBarricade"
       },
       {
-        "szItemName": "US Army Planning Table"
+        "szItemName": "US Army Planning Table",
+        "entmName": "ATX_ENTM_CAMP_Furniture_Table_Special_PlanningTable"
       },
       {
-        "szItemName": "\"Fort\" C.A.M.P. Title Prefix"
+        "szItemName": "\"Fort\" C.A.M.P. Title Prefix",
+        "entmName": "ATX_ENTM_CAMPTitles_Prefix_Fort"
       }
     ]
   },
@@ -122321,31 +122372,40 @@
     "highPriceOriginal": 2000,
     "dynamicBundleItems": [
       {
-        "szItemName": "Mrs. Claus' Bonnet"
+        "szItemName": "Mrs. Claus' Bonnet",
+        "entmName": "ATX_ENTM_Apparel_Headwear_MrsClaus"
       },
       {
-        "szItemName": "Mr. Claus' Beard"
+        "szItemName": "Mr. Claus' Beard",
+        "entmName": "ATX_ENTM_Apparel_Headwear_SantaBeard"
       },
       {
-        "szItemName": "Mr. Claus' Suit"
+        "szItemName": "Mr. Claus' Suit",
+        "entmName": "ATX_ENTM_Apparel_Outfit_MrClaus"
       },
       {
-        "szItemName": "Everglean Christmas Tree"
+        "szItemName": "Everglean Christmas Tree",
+        "entmName": "ATX_ENTM_CAMP_FloorDecor_EvergleanChristmasTree"
       },
       {
-        "szItemName": "Santa Bag Backpack"
+        "szItemName": "Santa Bag Backpack",
+        "entmName": "ATX_ENTM_Skin_Backpack_Santa_Bag"
       },
       {
-        "szItemName": "Mr. Claus' Hat"
+        "szItemName": "Mr. Claus' Hat",
+        "entmName": "ATX_ENTM_Apparel_Headwear_MrClaus"
       },
       {
-        "szItemName": "Mrs. Claus' Dress"
+        "szItemName": "Mrs. Claus' Dress",
+        "entmName": "ATX_ENTM_Apparel_Outfit_MrsClaus"
       },
       {
-        "szItemName": "Holiday Present Backpack"
+        "szItemName": "Holiday Present Backpack",
+        "entmName": "ATX_ENTM_Skin_Backpack_Holiday_WrappedPresent"
       },
       {
-        "szItemName": "Majestic Santa Throne"
+        "szItemName": "Majestic Santa Throne",
+        "entmName": "ATX_ENTM_CAMP_Furniture_Chair_MajesticSanta_Throne"
       }
     ]
   },
@@ -122364,13 +122424,16 @@
     "highPriceOriginal": 1200,
     "dynamicBundleItems": [
       {
-        "szItemName": "Wild Cat"
+        "szItemName": "Wild Cat",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_Cat_Wild"
       },
       {
-        "szItemName": "Wave Command (Cat)"
+        "szItemName": "Wave Command (Cat)",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_Emote_Cat_HighFive"
       },
       {
-        "szItemName": "Leather Collar (Cat)"
+        "szItemName": "Leather Collar (Cat)",
+        "entmName": "ATX_ENTM_Apparel_CAMPPets_Cat_Neckwear_CollarLeather"
       }
     ]
   },
@@ -122389,19 +122452,24 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Mr. Fuzzy Power Armor Helmet"
+        "szItemName": "Mr. Fuzzy Power Armor Helmet",
+        "entmName": "ATX_ENTM_Skin_PowerArmor_Helmet_MrFuzzy"
       },
       {
-        "szItemName": "Mr. Fuzzy Balloon Station"
+        "szItemName": "Mr. Fuzzy Balloon Station",
+        "entmName": "ATX_ENTM_CAMP_Utility_BalloonStation_MrFuzzy"
       },
       {
-        "szItemName": "Mr. Fuzzy Tinker's Workbench"
+        "szItemName": "Mr. Fuzzy Tinker's Workbench",
+        "entmName": "ATX_ENTM_CAMP_Machinery_Workbench_Tinkers_MrFuzzy"
       },
       {
-        "szItemName": "Mr. Fuzzy Kiddie Ride"
+        "szItemName": "Mr. Fuzzy Kiddie Ride",
+        "entmName": "ATX_ENTM_CAMP_Furniture_CoinOp_MrFuzzy"
       },
       {
-        "szItemName": "RoboPaw Steel Cat"
+        "szItemName": "RoboPaw Steel Cat",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_Cat_RoboPaw"
       }
     ]
   },
@@ -122420,19 +122488,24 @@
     "highPriceOriginal": 1800,
     "dynamicBundleItems": [
       {
-        "szItemName": "Junkyard Dog Collectron Station"
+        "szItemName": "Junkyard Dog Collectron Station",
+        "entmName": "ATX_ENTM_CAMP_Utility_Collectron_JunkyardDog"
       },
       {
-        "szItemName": "RobCo Trucker Cap"
+        "szItemName": "RobCo Trucker Cap",
+        "entmName": "ATX_ENTM_Apparel_Headwear_TruckerHat_RobCo"
       },
       {
-        "szItemName": "RoboPaw Steel Dog"
+        "szItemName": "RoboPaw Steel Dog",
+        "entmName": "ATX_ENTM_CAMP_CAMPPets_Dog_RoboPaw"
       },
       {
-        "szItemName": "Robot Beer Steins Display Case"
+        "szItemName": "Robot Beer Steins Display Case",
+        "entmName": "ATX_ENTM_CAMP_Displaycase_RobotBeerSteins"
       },
       {
-        "szItemName": "Street Corner Salesman"
+        "szItemName": "Street Corner Salesman",
+        "entmName": "ATX_ENTM_CAMP_Vendor_PlayerVendingMachine_StreetCornerSalesman"
       }
     ]
   }
