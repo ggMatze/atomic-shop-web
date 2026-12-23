@@ -81,7 +81,6 @@ NEWISH                #15d89e (teal)
 
 html,
 body {
-  scrollbar-width: none;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -1282,13 +1281,14 @@ filter: saturate(0.5);
   font-size: 24px;
 }
 
-.asterisk:hover {
-  color: rgb(97, 255, 168);
+.newish-label:hover .asterisk {
+  color: rgb(231, 255, 97);
   text-decoration: none;
+  transition: color 100ms 500ms;
 }
 
 .newish-label {
-  background: #2f6cd4;
+  background: #9146a8;
   color: #ffffff;
   padding: 9px 11px 9px 18px;
   letter-spacing: 0.00em;
@@ -2659,10 +2659,6 @@ body.uah-currency .price-label-final::after {
   filter: blur(4px);
 }
 
-.atomic-shop {
-  overflow-x: hidden;
-}
-
 .atomic-shop>*:not(.bg-video) {
   position: relative;
   z-index: 1;
@@ -2683,6 +2679,7 @@ body.uah-currency .price-label-final::after {
 
 .legal-footer {
   width: 100%;
+  box-sizing: border-box;
   background: #18181848;
   text-align: center;
   font-size: 0.95em;
@@ -2715,11 +2712,6 @@ body.uah-currency .price-label-final::after {
   font-size: 0.9em;
   vertical-align: middle;
 }
-/* Prevent horizontal scrolling on the entire site */
-html, body {
-  overflow-x: hidden !important;
-}
-
 /* ######## Custom Tooltip System CSS ####### */
 
 .tooltip {

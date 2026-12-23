@@ -168,6 +168,10 @@
     font-size: 0.9em;
   }
 
+  .shop-tile.small .tile-timer {
+    right: 0;
+  }
+
   .shop-tile .free-badge {
     transform: scale(0.7);
     left: -18px;
@@ -469,6 +473,11 @@ margin:0 !important;
 }
 
 @media (max-width: 480px) {
+  .tile-fo1st-overlay::before {
+    width: 100%;
+    height: 100%;
+  }
+
      .center-image {
     position: absolute !important;
     top: auto !important;
