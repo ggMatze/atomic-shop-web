@@ -1,4 +1,6 @@
 const LEGACY_STORE_FILES = [];
+let legacyDailyFilesPromise;
+const legacyDailyDataCache = new Map();
 
 function parseLegacyFileName(fileName) {
   const m = fileName.match(/^storepagedata(\d{2})w(\d{2})([ab])?\.json$/i);
@@ -14,6 +16,72 @@ function getLegacyFileDate(fileName) {
   const parsed = parseLegacyFileName(fileName);
   if (!parsed) return null;
   return isoWeekStart(parsed.year, parsed.week);
+}
+
+function parseLegacyDailyFileName(fileName) {
+  const m = fileName.match(/^dailyitems\s*(\d{2})w(\d{2})\.json$/i);
+  if (!m) return null;
+  return {
+    year: 2000 + Number(m[2]),
+    week: Number(m[1])
+  };
+}
+
+function getLegacyPreviewCoverage(data) {
+  const items = Object.values(data?.DailySalesByWeek || {}).flat();
+  const starts = items.map(item => Date.parse(item?.startTime)).filter(Number.isFinite);
+  const ends = items.map(item => Date.parse(item?.endTime)).filter(Number.isFinite);
+  if (!starts.length || !ends.length) return null;
+  return {
+    start: new Date(Math.min(...starts)),
+    end: new Date(Math.max(...ends))
+  };
+}
+
+function hasLegacyPreviewForDate(data, timestamp) {
+  return Object.values(data?.DailySalesByWeek || {}).flat().some(item => {
+    const start = Date.parse(item?.startTime);
+    const end = Date.parse(item?.endTime);
+    return Number.isFinite(start) && Number.isFinite(end) && start <= timestamp && timestamp < end;
+  });
+}
+
+async function fetchLegacyDailyFileList() {
+  if (!legacyDailyFilesPromise) {
+    legacyDailyFilesPromise = fetch('/old-data/legacy-daily-files.json', { cache: 'no-store' })
+      .then(res => res.ok ? res.json() : [])
+      .then(list => Array.isArray(list) ? list.filter(file => parseLegacyDailyFileName(file)) : [])
+      .catch(err => {
+        console.error('Unable to load legacy Preview file manifest:', err);
+        return [];
+      });
+  }
+  return legacyDailyFilesPromise;
+}
+
+async function loadLegacyDailyData(storeFileName) {
+  const storeDate = getLegacyFileDate(storeFileName);
+  if (!storeDate) return null;
+
+  const files = await fetchLegacyDailyFileList();
+  const snapshots = await Promise.all(files.map(async fileName => {
+    if (!legacyDailyDataCache.has(fileName)) {
+      legacyDailyDataCache.set(fileName, fetch(`/old-data/${fileName}`)
+        .then(res => res.ok ? res.json() : null)
+        .catch(() => null));
+    }
+    const data = await legacyDailyDataCache.get(fileName);
+    const coverage = getLegacyPreviewCoverage(data);
+    return coverage && hasLegacyPreviewForDate(data, storeDate.getTime() + 12 * 60 * 60 * 1000)
+      ? { data, fileName, coverage }
+      : null;
+  }));
+
+  const matchingSnapshots = snapshots
+    .filter(Boolean)
+    .sort((a, b) => b.coverage.start.getTime() - a.coverage.start.getTime());
+
+  return matchingSnapshots[0] || null;
 }
 
 function compareLegacyFileNames(a, b) {
@@ -62,7 +130,7 @@ async function fetchLegacyFileList() {
 
 
 function formatLegacyLabel(fileName) {
-  const parsed = parseLegacyFileName(fileName);
+  const parsed = parseLegacyFileName(fileName) || parseLegacyDailyFileName(fileName);
   if (!parsed) return fileName;
 
   const dt = isoWeekStart(parsed.year, parsed.week);
@@ -231,11 +299,20 @@ async function installLegacyStoreLoader() {
     if (!legacy) return base;
 
     const cleaned = cleanupLegacyLto(legacy);
-
+    const legacyDaily = await loadLegacyDailyData(file);
+    const dailyReplacementsData = legacyDaily
+      ? { ...legacyDaily.data, showDailyTab: true }
+      : {
+        ...(base.dailyReplacementsData || {}),
+        showDailyTab: false,
+        DailySalesByWeek: {},
+        DailySalesWeekMeta: {}
+      };
     updateLegacyWarning(true);
 
     return {
       ...base,
+      dailyReplacementsData,
       storeData: cleaned
     };
   };

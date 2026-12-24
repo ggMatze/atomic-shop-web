@@ -843,6 +843,7 @@ if (typeof window !== 'undefined') {
 
     // Collect all paid sales from all weeks, respecting hidden meta AND localStorage visibility
     let paidItems = [];
+    const isHistoricalPreview = window.__legacyStoreSwitcher?.isLegacyMode === true;
     Object.entries(window.dailySalesByWeek || {}).forEach(([weekKey, weekArr]) => {
       // Check if week is hidden by default in meta
       const isHiddenInMeta = window.dailySalesWeekMeta && window.dailySalesWeekMeta[weekKey] && window.dailySalesWeekMeta[weekKey].hidden === true;
@@ -857,7 +858,7 @@ if (typeof window !== 'undefined') {
       if (userVisibility !== undefined) {
         shouldShow = userVisibility === true;
       } else {
-        shouldShow = !isHiddenInMeta;
+        shouldShow = isHistoricalPreview || !isHiddenInMeta;
       }
 
       // If there's only one week with data, force it visible (user can't hide the only week)
@@ -926,13 +927,15 @@ if (typeof window !== 'undefined') {
       // For the custom/preview tab, treat items as expired if endTime is in the past
       // Determine expiration for preview items: prefer item.endTime but fall back to lowPrice.ltoTimer
       let isExpired = false;
-      try {
-        const endSource = item.endTime || (item.lowPrice && item.lowPrice.ltoTimer);
-        if (endSource) {
-          const endTs = parseStoreTime(endSource);
-          if (!isNaN(endTs) && endTs < Date.now()) isExpired = true;
+      if (window.__legacyStoreSwitcher?.isLegacyMode !== true) {
+        try {
+          const endSource = item.endTime || (item.lowPrice && item.lowPrice.ltoTimer);
+          if (endSource) {
+            const endTs = parseStoreTime(endSource);
+            if (!isNaN(endTs) && endTs < Date.now()) isExpired = true;
+          }
+        } catch (e) { /* defensive */ }
         }
-      } catch (e) { /* defensive */ }
       const tileDisabled = (item.disabled === true || isExpired) ? 'tile-disabled' : '';
       const isHighlighted = item?.isHighlight === true;
       const highlightBadgeHTML = isHighlighted ? '<div class="tile-highlight-badge">✨︎</div>' : '';

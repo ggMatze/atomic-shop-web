@@ -61,7 +61,8 @@ function initWeekFilter() {
     } catch (e) { /* ignore */ }
 
     weeks.forEach(weekKey => {
-      const isHiddenByDefault = weekMeta[weekKey]?.hidden === true;
+      const isHistoricalPreview = window.__legacyStoreSwitcher?.isLegacyMode === true;
+      const isHiddenByDefault = !isHistoricalPreview && weekMeta[weekKey]?.hidden === true;
       const isChecked = (savedVisibility[weekKey] !== undefined) ? Boolean(savedVisibility[weekKey]) : !isHiddenByDefault;
 
       const itemDiv = document.createElement('div');
