@@ -14709,14 +14709,13 @@
       "imageName": "80bd51f34b61caf9d36e661f119e4280.webp",
       "directory": "/textures/atomic_shop_media/"
     },
-    "carouselImages": [
+    "carouselImages": [],
+    "dynamicBundleItems": [
       {
-        "imageName": "atx_camp_lights_neonbillboards_mothmanground_l.webp",
-        "directory": "/textures/atx/storefront/camp/lights/"
+        "entmName": "atx_entm_camp_lights_neonbillboards_mothmanrooftop"
       },
       {
-        "imageName": "atx_camp_lights_neonbillboards_mothmanrooftop_l.webp",
-        "directory": "/textures/atx/storefront/camp/lights/"
+        "entmName": "atx_entm_camp_lights_neonbillboards_mothmanground"
       }
     ],
     "highPriceOriginal": 500,
@@ -26746,7 +26745,7 @@
       "imageName": "51e16b1c33a16bcf8aab709634be18c3.webp",
       "directory": "/textures/atomic_shop_media/"
     },
-    "carouselImages": [],
+    "cBadge": "Set",
     "highPriceOriginal": 300,
     "dynamicBundleItems": [
       {
@@ -31107,6 +31106,7 @@
       "directory": "/textures/atx/storefront/camp/walldecoration/"
     },
     "carouselImages": [],
+    "cBadge": "Set",
     "highPriceOriginal": 200,
     "dynamicBundleItems": [
       {
@@ -34702,6 +34702,7 @@
       "imageName": "09dbbb0a0a513452b7531f15d6e6655a.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "carouselImages": [],
     "highPriceOriginal": 300,
     "dynamicBundleItems": [
@@ -44397,6 +44398,7 @@
       "imageName": "dev_atx_set_wv_billboards.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "carouselImages": [],
     "highPriceOriginal": 500,
     "dynamicBundleItems": [
@@ -46465,6 +46467,7 @@
       "directory": "/textures/atomic_shop_media/"
     },
     "carouselImages": [],
+    "cBadge": "Set",
     "highPriceOriginal": 300,
     "dynamicBundleItems": [
       {
@@ -46493,6 +46496,7 @@
       "directory": "/textures/atomic_shop_media/"
     },
     "carouselImages": [],
+    "cBadge": "Set",
     "highPriceOriginal": 300,
     "dynamicBundleItems": [
       {
@@ -46690,6 +46694,7 @@
     "customdesc": "",
     "customdisclaimer": "",
     "itemName": "Skull Totem Set",
+    "cBadge": "Set",
     "primaryImage": {
       "imageName": "dev_atx_set_skulltotems.webp",
       "directory": "/textures/atomic_shop_media/"
@@ -46723,11 +46728,12 @@
     "customdisclaimer": "",
     "itemName": "Elm Tree Set",
     "primaryImage": {
-      "imageName": "",
+      "imageName": "atx_entm_set_elm_tree_set.webp",
       "directory": "/textures/atomic_shop_media/"
     },
     "carouselImages": [],
     "highPriceOriginal": 500,
+    "cBadge": "Set",
     "dynamicBundleItems": [
       {
         "szItemName": "Fall Elm Trees",
@@ -87212,6 +87218,7 @@
       "directory": "/textures/atomic_shop_media/"
     },
     "highPriceOriginal": 700,
+    "cBadge": "Set",
     "dynamicBundleItems": [
       {
         "szItemName": "Bone Antler Headband",
@@ -88189,6 +88196,7 @@
       "imageName": "atx_entm_camp_walldecor_vines_l.webp",
       "directory": "/textures/atx/storefront/camp/walldecoration/"
     },
+    "cBadge": "Set",
     "highPriceOriginal": 500,
     "dynamicBundleItems": [
       {
@@ -89243,7 +89251,7 @@
     ]
   },
   {
-    "EDID": "ATX_ENTM_DOWN_HOME_WALLPAPER_SET",
+    "EDID": "ATX_ENTM_SET_DOWN_HOME_WALLPAPER",
     "desc": "Liven up your interior with this homey set of three wallpapers.",
     "disclaimer": "Set includes: Artificial Wood Siding Wallpaper, Joy of the Hunt Wallpaper, and Blue Flowers Wallpaper.",
     "customdesc": "",
@@ -89253,22 +89261,23 @@
       "imageName": "4407bc889eda964c673879e86e6dd427.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "highPriceOriginal": 800,
-    "dynamicBundleItems": [],
-    "carouselImages": [
+    "dynamicBundleItems": [
       {
-        "imageName": "atx_camp_wallpaper_artificialwood_l.webp",
-        "directory": "/textures/atx/storefront/camp/wallpaper/"
+        "szItemName": "Artificial Wood Siding Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_artificialwood"
       },
       {
-        "imageName": "atx_camp_wallpaper_huntingscene_l.webp",
-        "directory": "/textures/atx/storefront/camp/wallpaper/"
+        "szItemName": "Joy of the Hunt Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_huntingscene"
       },
       {
-        "imageName": "atx_camp_wallpaper_corvegaflowerblue_l.webp",
-        "directory": "/textures/atx/storefront/camp/wallpaper/"
+        "szItemName": "Blue Flowers Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_corvegaflowerblue"
       }
-    ]
+    ],
+      "carouselImages": []
   },
   {
     "EDID": "ATX_ENTM_BNDL_HAUNTED_HOUSE_CAMP_BUNDLE",
@@ -89906,6 +89915,7 @@
       "imageName": "5c6a33f775ce18c0475daa9a973a6008.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "highPriceOriginal": 1200,
     "dynamicBundleItems": [
       {
@@ -90009,7 +90019,7 @@
     ]
   },
   {
-    "EDID": "ATX_ENTM_AXOLOTL_SET",
+    "EDID": "ATX_ENTM_SET_AXOLOTL_SET",
     "desc": "I heard you like Axolot Plushies.",
     "disclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
     "customdesc": "",
@@ -90020,7 +90030,21 @@
       "directory": "/textures/atomic_shop_media/"
     },
     "highPriceOriginal": 350,
-    "dynamicBundleItems": [],
+    "cBadge": "Set",
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Fully Purple Axolotl Plushie",
+        "entmName": "atx_entm_camp_floordecor_plushie_axolotlsetpurple"
+      },
+      {
+        "szItemName": "Fully Red Axolotl Plushie",
+        "entmName": "atx_entm_camp_floordecor_plushie_axolotlsetred"
+      },
+      {
+        "szItemName": "Fully Black Axolotl Plushie",
+        "entmName": "atx_entm_camp_floordecor_plushie_axolotlsetblack"
+      }
+    ],
     "carouselImages": []
   },
   {
@@ -90209,6 +90233,7 @@
       "imageName": "94362947a95851c87a4dd51f0af9858c.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "highPriceOriginal": 800,
     "dynamicBundleItems": [
       {
@@ -103592,7 +103617,7 @@
     "carouselImages": []
   },
   {
-    "EDID": "ATX_ENTM_CAMP_WALLPAPER_SET_RUSTIC",
+    "EDID": "ATX_ENTM_SET_CAMP_WALLPAPER_RUSTIC",
     "desc": "Create an idyllic homestead with the Rustic Wallpaper Set.",
     "disclaimer": "Includes the Black Ceramic Wallpaper, White Porcelain Wallpaper, Weathered Wood Wallpaper, and the Vintage Wallpaper.",
     "customdesc": "",
@@ -103602,26 +103627,27 @@
       "imageName": "38cbaa22e3708ff4a8dd05f4a606e1d2.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "highPriceOriginal": 700,
-    "dynamicBundleItems": [],
-    "carouselImages": [
+    "dynamicBundleItems": [
       {
-        "imageName": "cf74c8e3384e047350a7f0f151d8d3d1.webp",
-        "directory": "/textures/atomic_shop_media/"
+        "szItemName": "Black Ceramic Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_ceramictile_02"
       },
       {
-        "imageName": "e1e9755f1685326867e5489d21390e8d.webp",
-        "directory": "/textures/atomic_shop_media/"
+        "szItemName": "Porcelain Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_ceramictile_01"
       },
       {
-        "imageName": "621a379b5459844190904af85b77655b.webp",
-        "directory": "/textures/atomic_shop_media/"
+        "szItemName": "Weathered Wood Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_woodpanel_01"
       },
       {
-        "imageName": "a4c2594eea47db7fedde6ceec63e6513.webp",
-        "directory": "/textures/atomic_shop_media/"
+        "szItemName": "Vintage Wallpaper",
+        "entmName": "atx_entm_camp_wallpaper_vintagepattern_01"
       }
-    ]
+    ],
+    "carouselImages": []
   },
   {
     "EDID": "ATX_ENTM_BNDL_FUN_AND_FREE_BUNDLE",
@@ -104863,7 +104889,7 @@
     ]
   },
   {
-    "EDID": "ATX_ENTM_CAMP_Display_Mannequin_Set_Swooning",
+    "EDID": "ATX_ENTM_SET_CAMP_Display_Mannequin_Swooning",
     "desc": "Swoon over your favorite outfits and display Armor, Underarmor, Outfits, and Headwear at your C.A.M.P. with this Swooning Mannequin Set!",
     "disclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
     "customdesc": "",
@@ -104873,8 +104899,18 @@
       "imageName": "f2e92586caab94fff90ae18f37ad4357.webp",
       "directory": "/textures/atomic_shop_media/"
     },
+    "cBadge": "Set",
     "highPriceOriginal": 500,
-    "dynamicBundleItems": [],
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Swooning Mannequin (Male)",
+        "entmName": "atx_entm_camp_display_mannequin_male_swooning"
+      },
+      {
+        "szItemName": "Swooning Mannequin (Female)",
+        "entmName": "atx_entm_camp_display_mannequin_female_swooning"
+      }
+    ],
     "carouselImages": []
   },
   {
@@ -106207,6 +106243,7 @@
     "disclaimer": "Includes the Yellow Shipping Container and the Yellow Open Shipping Container.",
     "customdesc": "",
     "customdisclaimer": "",
+    "cBadge": "FIX",
     "itemName": "Solid Yellow Shipping Container Set",
     "primaryImage": {
       "imageName": "atx_camp_structure_shippingcontainer_yellow_door_l.webp",
