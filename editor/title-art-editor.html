@@ -36,10 +36,11 @@
     .intro { margin: 0 0 28px; color: var(--muted); font-size: 13px; }
     .field { display: grid; gap: 8px; margin: 20px 0; }
     .field label { color: #d8d8ca; font-size: 13px; }
-    input[type="text"], select {
+    input[type="text"], select, textarea {
       width: 100%; min-height: 40px; border: 1px solid var(--line); border-radius: 3px;
       padding: 8px 10px; color: #f2f1e8; background: #171c1b;
     }
+    textarea { min-height: 64px; resize: vertical; }
     .small-note, .status { color: var(--muted); font-size: 12px; line-height: 1.5; }
     .preview-area { display: grid; grid-template-rows: 1fr auto; min-width: 0; padding: 24px; }
     .preview-wrap {
@@ -83,7 +84,7 @@
       </div>
       <div class="field">
         <label for="title-text">Title text</label>
-        <input id="title-text" type="text" placeholder="Your title" maxlength="50" autocomplete="off">
+        <textarea id="title-text" rows="2" maxlength="50" placeholder="Your title" autocomplete="off"></textarea>
       </div>
     </aside>
 
@@ -101,7 +102,7 @@
   <script>
     const templates = {
       'camp-prefix': { image: 'camptitles_prefix.webp', family: 'LTC Caslon Pro Bold', weight: '400', color: '#E9E5C7', size: 50, x: 258, y: 288, letterSpacing: 0, shadowColor: '#5B4234' },
-      'camp-suffix': { image: 'camptitles_suffix.webp', family: 'LTC Caslon Pro Bold', weight: '400', color: '#E9E5C7', size: 49, x: 256, y: 287, letterSpacing: 0, shadowColor: '#5B4234' },
+      'camp-suffix': { image: 'camptitles_suffix.webp', family: 'LTC Caslon Pro Bold', weight: '400', color: '#E9E5C7', size: 49, x: 256, y: 287, multilineX: 257, multilineXOffsets: [0.5, 0], multilineY: 282.25, multilineFontSizes: [50, 48], lineHeight: 54.5, letterSpacing: 0, shadowColor: '#5B4234' },
       'player-prefix': { image: 'playertitles_prefix.webp', family: 'Faraco Hand', weight: '400', color: '#000000', size: 61, x: 256, y: 293, letterSpacing: 0 },
       'player-suffix': { image: 'playertitles_suffix.webp', family: 'Faraco Hand', weight: '400', color: '#000000', size: 66, x: 253, y: 293, letterSpacing: -2.75 },
       'player-prefix-suffix': { image: 'playertitles_prefix_suffix.webp', family: 'Faraco Hand', weight: '400', color: '#000000', size: 61, x: 256, y: 293, letterSpacing: 0 },
@@ -128,7 +129,7 @@
 
       const scale = canvas.width / 512;
       const maxWidth = canvas.width * 0.76;
-      const text = titleText.value.trim();
+      const lines = titleText.value.split(/\r\n?|\n/).slice(0, 2);
       const fontSize = activeTemplate.size * scale;
       context.textAlign = 'center';
       context.textBaseline = 'middle';
@@ -139,7 +140,15 @@
       context.shadowOffsetY = activeTemplate.shadowColor ? scale : 0;
       context.letterSpacing = `${activeTemplate.letterSpacing * scale}px`;
       context.font = `${activeTemplate.weight} ${fontSize}px "${activeTemplate.family}"`;
-      context.fillText(text, activeTemplate.x * scale, activeTemplate.y * scale, maxWidth);
+      const lineHeight = (activeTemplate.lineHeight ?? activeTemplate.size) * scale;
+      const textCenterY = (lines.length > 1 ? activeTemplate.multilineY ?? activeTemplate.y : activeTemplate.y) * scale;
+      const firstLineY = textCenterY - ((lines.length - 1) * lineHeight) / 2;
+      lines.forEach((line, index) => {
+        const lineFontSize = lines.length > 1 ? activeTemplate.multilineFontSizes?.[index] ?? activeTemplate.size : activeTemplate.size;
+        const lineX = lines.length > 1 ? (activeTemplate.multilineX ?? activeTemplate.x) + (activeTemplate.multilineXOffsets?.[index] ?? 0) : activeTemplate.x;
+        context.font = `${activeTemplate.weight} ${lineFontSize * scale}px "${activeTemplate.family}"`;
+        context.fillText(line.trim(), lineX * scale, firstLineY + index * lineHeight, maxWidth);
+      });
       exportButton.disabled = false;
     }
 
@@ -163,7 +172,11 @@
     }
 
     templateSelect.addEventListener('change', loadTemplate);
-    titleText.addEventListener('input', render);
+    titleText.addEventListener('input', () => {
+      const lines = titleText.value.split(/\r\n?|\n/);
+      if (lines.length > 2) titleText.value = lines.slice(0, 2).join('\n');
+      render();
+    });
     exportButton.addEventListener('click', () => {
       if (!activeImage) return;
       canvas.toBlob((blob) => {
