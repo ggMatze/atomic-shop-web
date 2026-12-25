@@ -1504,6 +1504,394 @@
         ]
       },
       {
+        "name": "Weekend Sale \\n Weekend Picks & Deals!",
+        "tabid": "weekend-sale",
+        "isZeus": false,
+        "image": {
+          "directory": "textures/atomic_shop_media/",
+          "imageName": "020b201b3595dd4c555ce48cdc45a582.webp"
+        },
+        "items": [
+          {
+            "itemID": 2697145,
+            "EDID": "ATX_ENTM_BNDL_SOLOMON_HARDY_BUNDLE",
+            "itemName": "Solomon Hardy Bundle",
+            "itemNameShort": "Solomon Hardy Bundle",
+            "itemDesc": "Lucky for you, the doctor is in...cluded in this Solomon Hardy C.A.M.P. Bundle.\n\n- ALLIES APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "8982b0340bd5c8ccdc5ba18c8a99c9ec.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Lite Ally: Solomon Hardy",
+                "entmName": "SCORE_S3_ENTM_CAMP_Ally_Medic_SolomonHardy"
+              },
+              {
+                "szItemName": "Clean Hospital Bed",
+                "entmName": "SCORE_S3_ENTM_CAMP_Bed_Babylon_HospitalBed_Clean"
+              },
+              {
+                "szItemName": "Clean Office Cabinet",
+                "entmName": "SCORE_S3_ENTM_CAMP_StashBox_Babylon_OfficeFileCabinet01"
+              },
+              {
+                "szItemName": "Vault Tile White Floors",
+                "entmName": "SCORE_S3_ENTM_CAMP_Floor_Shelters_VaultTile_White"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 900,
+              "amount": 900
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 0
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": true,
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_SOLOMON_HARDY_BUNDLE",
+            "_dbOriginalDesc": "Lucky for you, the doctor is in...cluded in this Solomon Hardy C.A.M.P. Bundle.",
+            "_dbOriginalDisclaimer": "- ALLIES APPEAR ONCE THEIR FURNITURE IS PLACED IN C.A.M.P. MODE. -\r\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+          },
+          {
+            "itemID": 2697146,
+            "EDID": "ATX_ENTM_BNDL_COMPLETE_CHAOS_BUNDLE",
+            "itemName": "Complete Chaos Bundle",
+            "itemNameShort": "Complete Chaos Bundle",
+            "itemDesc": "Take on Armor Ace and the PowerPatrol with the Complete Chaos Bundle!\n\n- WALLPAPER ITEMS APPEAR WHILE IN C.A.M.P. EDIT MODE. -\n- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- UNLOCKS A PLAYER ICON. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- SKIN IS CRAFTABLE AT WEAPON STATIONS. -",
+            "primaryImage": {
+              "imageName": "e7e5f049a6b7fbacb6ea77ea1b7c3b3c.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Complete Chaos Power Armor Paint",
+                "entmName": "SCORE_S4_ENTM_Skin_PowerArmor_Model_CommissionerChaos_CompleteChaos"
+              },
+              {
+                "szItemName": "Armor Ace Paint (Gatling Plasma)",
+                "entmName": "SCORE_S4_ENTM_Skin_WeaponSkin_PlasmaGatling_ArmorAce"
+              },
+              {
+                "szItemName": "Cold Steel Wallpaper",
+                "entmName": "SCORE_S4_ENTM_CAMP_WallPaper_ColdSteel"
+              },
+              {
+                "szItemName": "Cold Steel Floors",
+                "entmName": "SCORE_S4_ENTM_CAMP_Floor_ColdSteel"
+              },
+              {
+                "szItemName": "Commissioner Chaos Player Icon",
+                "entmName": "SCORE_S4_ENTM_PlayerIcon_CommisionerChaos"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 1260,
+              "amount": 1260
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1260
+            },
+            "highPrice": {
+              "originalAmount": 1800,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_COMPLETE_CHAOS_BUNDLE",
+            "_dbOriginalDesc": "Take on Armor Ace and the PowerPatrol with the Complete Chaos Bundle!",
+            "_dbOriginalDisclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\r\n- SKIN IS CRAFTABLE AT WEAPON STATIONS. -"
+          },
+          {
+            "itemID": 2697147,
+            "EDID": "ATX_ENTM_BNDL_ROOT_CELLAR_BUNDLE",
+            "itemName": "Root Cellar Bundle",
+            "itemNameShort": "Root Cellar Bundle",
+            "itemDesc": "Get a nice, cool place to store your vegetables and your prisoners with the Root Cellar Bundle.\n\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "e6f86a1614048284f7e30b45d9f48f24.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Root Cellar Shelter",
+                "entmName": "ATX_Shelters_ENTM_ShelterEntrance_RootCellar"
+              },
+              {
+                "szItemName": "Worm Farm",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_WormFarm"
+              },
+              {
+                "szItemName": "Coffin Stash Box",
+                "entmName": "ATX_ENTM_CAMP_StashBox_Coffin"
+              },
+              {
+                "szItemName": "Light Vines",
+                "entmName": "ATX_ENTM_CAMP_WallDecor_LightVines"
+              },
+              {
+                "szItemName": "Vines",
+                "entmName": "ATX_ENTM_CAMP_WallDecor_Vines"
+              },
+              {
+                "szItemName": "Heavy Vines",
+                "entmName": "ATX_ENTM_CAMP_WallDecor_HeavyVines"
+              },
+              {
+                "szItemName": "Ritual Votive Stand",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_RitualVotiveStand"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 1400,
+              "amount": 1400
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1400
+            },
+            "highPrice": {
+              "originalAmount": 2000,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_ROOT_CELLAR_BUNDLE",
+            "_dbOriginalDesc": "Get a nice, cool place to store your vegetables and your prisoners with the Root Cellar Bundle.",
+            "_dbOriginalDisclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -"
+          },
+          {
+            "itemID": 2697148,
+            "EDID": "ATX_ENTM_BNDL_MOTHMAN_WING_CLIPPER_BUNDLE",
+            "itemName": "Mothman Wing Clipper Bundle",
+            "itemNameShort": "Mothman Wing Clipper Bundle",
+            "itemDesc": "Spread your wings and clip the non-believers with the Mothman Wing Clipper Bundle!\n\n- BACKPACKS ARE CRAFTABLE AT ARMOR WORKBENCHES. -\n- UNLOCKS A PHOTOMODE FRAME. -\n- UNLOCKS A PHOTOMODE POSE. -\n- FLAIRS ARE APPLIED AT ARMOR WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "5692b5564ff4246045d47c1fcacdec64.webp",
+              "directory": "/textures/atomic_shop_media/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [
+              {
+                "szItemName": "Mothman Wing Clipper Outfit",
+                "entmName": "ATX_ENTM_Apparel_Outfit_MothmanCultistWingClipper"
+              },
+              {
+                "szItemName": "Mothman Wing Clipper Helmet",
+                "entmName": "ATX_ENTM_Apparel_Headwear_MothmanCultistWingClipper"
+              },
+              {
+                "szItemName": "Mothman Shooting Target",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_ShootingTarget_Mothman"
+              },
+              {
+                "szItemName": "Mothman Egg in a Jar",
+                "entmName": "ATX_ENTM_CAMP_FloorDecor_MothmanEgginaJar"
+              },
+              {
+                "szItemName": "Mothman Sightings Poster",
+                "entmName": "ATX_ENTM_CAMP_WallDecor_MothmanSightingsPoster"
+              },
+              {
+                "szItemName": "Mothman Wing Clipper Backpack",
+                "entmName": "ATX_ENTM_Skin_Backpack_MothmanCultistWingClipper"
+              },
+              {
+                "szItemName": "Purple Mothman Eye Backpack Flair",
+                "entmName": "ATX_ENTM_Skin_BackpackFlair_PurpleMothmanEye"
+              },
+              {
+                "szItemName": "Mothman Found Pose",
+                "entmName": "ATX_ENTM_Photomode_Pose_MothmanFound"
+              },
+              {
+                "szItemName": "Reported Sighting Photomode Frame",
+                "entmName": "ATX_ENTM_Photomode_Frame_ReportedSighting"
+              }
+            ],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 840,
+              "amount": 840
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 840
+            },
+            "highPrice": {
+              "originalAmount": 1200,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false,
+            "_dbEDID": "ATX_ENTM_BNDL_MOTHMAN_WING_CLIPPER_BUNDLE",
+            "_dbOriginalDesc": "Spread your wings and clip the non-believers with the Mothman Wing Clipper Bundle!",
+            "_dbOriginalDisclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\r\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -"
+          },
+          {
+            "itemID": 2696664,
+            "EDID": "ATX_ENTM_CAMP_Collector_DeathclawSlowRoaster",
+            "itemName": "Deathclaw Slow Roaster",
+            "itemNameShort": "Deathclaw Slow Roaster",
+            "itemDesc": "Time for a good old fashioned Deathclaw cookout!\n\nGenerates meat based meals.\n\nThis item cannot be built inside of a Shelter.\n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_camp_collector_deathclawslowroaster_l.webp",
+              "directory": "/textures/atx/storefront/camp/utility/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 490,
+              "amount": 490
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 490
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2696939,
+            "EDID": "Shelters_ENTM_ShelterEntrance_HighStakes",
+            "itemName": "High Stakes Shelter",
+            "itemNameShort": "High Stakes Shelter",
+            "itemDesc": "Raise the stakes as you take a break from the wasteland for a while.\n\nBuild this entrance to access your Shelter. \n\n- SHELTER ENTRANCES CAN BE PLACED IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "shelters_shelterentrance_highstakes_l.webp",
+              "directory": "/textures/atx/storefront/camp/shelters/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 1400,
+              "amount": 1400
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 1400
+            },
+            "highPrice": {
+              "originalAmount": 2000,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2697007,
+            "EDID": "ATX_ENTM_CAMP_Kit_DestroyedCAMP",
+            "itemName": "Destroyed C.A.M.P. Kit",
+            "itemNameShort": "Destroyed C.A.M.P. Kit",
+            "itemDesc": "This kit lets you create the perfect destroyed C.A.M.P. vibe, just watch that second plank.\n\nThis kit does not support wallpapers, and has a unique interior look. \n\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+            "primaryImage": {
+              "imageName": "atx_camp_kit_destroyedcamp_l.webp",
+              "directory": "/textures/atx/storefront/camp/kits/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 490,
+              "amount": 490
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 490
+            },
+            "highPrice": {
+              "originalAmount": 700,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2696952,
+            "EDID": "ATX_ENTM_Skin_WeaponModel_DeathclawGauntlet_Dragonclaw",
+            "itemName": "Dragonclaw Gauntlet (Deathclaw Gauntlet)",
+            "itemNameShort": "Dragonclaw Gauntlet",
+            "itemDesc": "Give your gauntlet the look of something ancient - and angry.\n\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "atx_entm_skin_weaponmodel_deathclawgauntlet_dragonclaw.webp",
+              "directory": "/textures/atx/storefront/player/weaponmodel/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 350,
+              "amount": 350
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 350
+            },
+            "highPrice": {
+              "originalAmount": 500,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          },
+          {
+            "itemID": 2696524,
+            "EDID": "ATX_ENTM_Apparel_Outfit_VaultTecBomberJacket",
+            "itemName": "Vault-Tec Bomber Jacket",
+            "itemNameShort": "Bomber Jacket",
+            "itemDesc": "Fly the (un)friendly skies with this officially branded Bomber Jacket from your friends at Vault-Tec.\n\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+            "primaryImage": {
+              "imageName": "atx_apparel_outfit_vaulttecbomberjacket_l.webp",
+              "directory": "/textures/atx/storefront/player/outfit/"
+            },
+            "carouselImages": [],
+            "dynamicBundleItems": [],
+            "lowPrice": {
+              "isLto": true,
+              "ltoTimer": "2026-12-29T12:00:00.000Z",
+              "originalAmount": 700,
+              "amount": 700
+            },
+            "lowestPurchasablePrice": {
+              "originalAmount": 0,
+              "amount": 700
+            },
+            "highPrice": {
+              "originalAmount": 1000,
+              "amount": 0
+            },
+            "isZeus": false,
+            "isClown": false
+          }
+        ]
+      },
+      {
         "name": "S.P.E.C.I.A.L \\n Free and Special Offers",
         "tabid": "s-p-e-c-i-a-l",
         "isZeus": false,
