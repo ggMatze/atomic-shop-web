@@ -14,7 +14,7 @@ const keywordLabelOverrides = {
 };
 
 //fetching json
- fetch('/data/edidkeywords.json')
+ fetch('/data/supportlist.json')
   .then(res => res.json())
   .then(data => {
     externalEdidKeywords = data;
