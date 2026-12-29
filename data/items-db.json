@@ -521,7 +521,8 @@
       "imageName": "worldpets_reward_skin_backpackflair_radhog.webp",
       "directory": "/textures/atx/storefront/player/flair/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 300
   },
   {
     "EDID": "WorldPets_ENTM_Cat_COSM_01_TanCollar",
@@ -1239,7 +1240,8 @@
       "imageName": "atx_skin_weaponskin_gatlingplasma_sizzlingiso_l.webp",
       "directory": "/textures/atx/storefront/player/weaponskin/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 700
   },
   {
     "EDID": "ATX_ENTM_CAMP_CAMPPets_IdleFurniture_Radhog_MudBath",
@@ -1323,7 +1325,8 @@
       "imageName": "atx_entm_skin_armorskin_jetpack_sizzlingisojetpack.webp",
       "directory": "/textures/atx/storefront/player/armorskin/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 700
   },
   {
     "EDID": "ATX_ENTM_CAMP_CAMPPets_Dog_PlottHound",
@@ -1383,7 +1386,8 @@
       "imageName": "atx_camp_machinery_workbench_tinkers_quantumtinkerbench.webp",
       "directory": "/textures/atx/storefront/camp/machinery/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_Machinery_Workbench_Weapon_QuantumWeaponBench",
@@ -1395,7 +1399,8 @@
       "imageName": "atx_camp_machinery_workbench_weapon_quantumweaponbench.webp",
       "directory": "/textures/atx/storefront/camp/machinery/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_WallDeco_Display_QuantumDisplay",
@@ -1407,7 +1412,8 @@
       "imageName": "atx_camp_walldeco_display_quantumdisplay.webp",
       "directory": "/textures/atx/storefront/camp/displays/"
     },
-    "carouselImages": []
+    "carouselImages": [],
+    "highPriceOriginal": 500
   },
   {
     "EDID": "ATX_ENTM_CAMP_Utility_WeatherStation_Wildfire",
@@ -13712,6 +13718,40 @@
     "highPriceOriginal": 500,
     "itemName": "Pickaxe Pilsner Bar Sign",
     "itemNameShort": "Pickaxe Pilsner Sign"
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_QUANTUM_BUNDLE",
+    "desc": "Nuka-Cola Quantum is not just a delicious drink but it can be used in more combative ways.",
+    "disclaimer": "- SKIN IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- PLAYER TITLES ARE SELECTABLE IN THE PIP-BOY. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Quantum Bundle",
+    "primaryImage": {
+      "imageName": "0f6d32648afd3f5acc9dd65973cf488a.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1800,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Nuka-Cola Quantum Weapons Workbench"
+      },
+      {
+        "szItemName": "\"Isotope\" Player Title Suffix"
+      },
+      {
+        "szItemName": "Nuka-Cola Quantum Tinker's Workbench"
+      },
+      {
+        "szItemName": "Nuka-Cola Quantum Weapon Display"
+      },
+      {
+        "szItemName": "Sizzling Isotope Jetpack"
+      },
+      {
+        "szItemName": "Sizzling Isotope Paint (Gatling Plasma)"
+      }
+    ]
   },
   {
     "EDID": "ATX_ENTM_CAMP_Lights_SignNukaColaQuantum",
@@ -34154,7 +34194,15 @@
     "carouselImages": [],
     "itemName": "Sawtooth Outfit",
     "itemNameShort": "Sawtooth Outfit",
-    "highPriceOriginal": 700
+    "highPriceOriginal": 700,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Sawtooth Outfit"
+      },
+      {
+        "szItemName": "Sawtooth Mask"
+      }
+    ]
   },
   {
     "EDID": "ATX_ENTM_CAMP_Utility_RedRocket_CoffeeMachine",
@@ -51911,10 +51959,23 @@
     "customdisclaimer": "",
     "itemName": "Military Huddle Pose Set",
     "primaryImage": {
-      "imageName": "DEV_ATX_SET_Military_Huddle_Poses.webp",
+      "imageName": "60806653fa9e242c81a616ee7542b53f.webp",
       "directory": "/textures/atomic_shop_media/"
     },
-    "carouselImages": [],
+    "carouselImages": [
+      {
+        "imageName": "ATX_Photomode_Pose_MilitaryHuddle.webp",
+        "directory": "Textures/ATX/Storefront/Player/PhotoPose/"
+      },
+      {
+        "imageName": "ATX_Photomode_Pose_MilitaryHuddle_Cheer.webp",
+        "directory": "Textures/ATX/Storefront/Player/PhotoPose/"
+      },
+      {
+        "imageName": "ATX_Photomode_Pose_MilitaryHuddle_Love.webp",
+        "directory": "Textures/ATX/Storefront/Player/PhotoPose/"
+      }
+    ],
     "highPriceOriginal": 300,
     "dynamicBundleItems": [
       {
@@ -113322,6 +113383,9 @@
       {
         "szItemName": "Rusted APC Survival Tent",
         "entmName": "ATX_F1_ENTM_SurvivalTent_Skin_APC_Rusted"
+      },
+      {
+        "szItemName": "Alien Statis Chamber"
       }
     ]
   },
@@ -121899,6 +121963,59 @@
       {
         "szItemName": "Street Corner Salesman",
         "entmName": "ATX_ENTM_CAMP_Vendor_PlayerVendingMachine_StreetCornerSalesman"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_BRIGHT_LIGHTS_BUNDLE",
+    "desc": "Show off your gear under the bright lights!",
+    "disclaimer": "- SKIN IS CRAFTABLE AT POWER ARMOR STATIONS. -\n- SKIN IS CRAFTABLE AT WEAPON WORKBENCHES. -\n- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Bright Lights Bundle",
+    "primaryImage": {
+      "imageName": "3e24c229b177b3d9449ed10f7e377de0.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1000,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Light 'Em Up Heavy Weapon Stand"
+      },
+      {
+        "szItemName": "Light 'Em Up Power Armor Station"
+      },
+      {
+        "szItemName": "Light 'Em Up Weapon Rack"
+      }
+    ]
+  },
+  {
+    "EDID": "ATX_ENTM_BNDL_GLEAMING_SODA_BUNDLE",
+    "desc": "True fans of Nuka-Cola Quantum will want to look at this bundle.",
+    "disclaimer": "- C.A.M.P. ITEMS APPEAR WHILE IN C.A.M.P. MODE. -\n- APPAREL IS CRAFTABLE AT ARMOR WORKBENCHES. -",
+    "customdesc": "",
+    "customdisclaimer": "",
+    "itemName": "Gleaming Soda Bundle",
+    "primaryImage": {
+      "imageName": "d201a9ae68b5052c16c94718bc7f38b2.webp",
+      "directory": "/textures/atomic_shop_media/"
+    },
+    "carouselImages": [],
+    "highPriceOriginal": 1200,
+    "dynamicBundleItems": [
+      {
+        "szItemName": "Nuka-Cola Quantum Jumpsuit"
+      },
+      {
+        "szItemName": "Nuka-Cola Quantum Cooler"
+      },
+      {
+        "szItemName": "Nuka-Cola Quantum Sweetie Pete Vending Machine"
+      },
+      {
+        "szItemName": "Nuka-Cola Quantum Delivery Truck"
       }
     ]
   }
